@@ -1,0 +1,17 @@
+{
+  "vocab_size": 100000,
+  "K": 32,
+  "hidden_dim": 2048,
+  "mean_dense_ms": 39.954,
+  "mean_dense_safety_ms": 40.493,
+  "mean_pbi_ms": 5.495,
+  "speedup_vs_greedy_x": 7.27,
+  "speedup_vs_safety_x": 7.37,
+  "top1_fidelity": 1.0,
+  "top5_fidelity": 1.0,
+  "mean_lm_head_pruning": 0.9688,
+  "mean_combined_pruning": 0.999476,
+  "mean_active_tokens": 52.4,
+  "adversarial_unsafe_acceptance_rate": 0.0,
+  "bifurcation_valid": true
+}

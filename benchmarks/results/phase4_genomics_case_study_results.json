@@ -1,0 +1,583 @@
+{
+  "hyenadna_1k": {
+    "model": "LongSafari/hyenadna-tiny-1k-seqlen-hf",
+    "vocab_size": 16,
+    "max_new_tokens": 30,
+    "aggregates": {
+      "dense_greedy": {
+        "alphabet_valid_rate": 1.0,
+        "valid_dna_only_rate": 1.0,
+        "orf_no_premature_stop_rate": 1.0,
+        "homopolymer_collapse_rate": 0.6,
+        "mean_rep_3gram": 0.85,
+        "grch38_base_match_rate": 0.3417,
+        "grch38_codon_match_rate": 0.05,
+        "grch38_aa_match_rate": 0.1,
+        "mean_step_ms": 23.09
+      },
+      "openci_pbi_v2": {
+        "alphabet_valid_rate": 1.0,
+        "valid_dna_only_rate": 1.0,
+        "orf_no_premature_stop_rate": 1.0,
+        "homopolymer_collapse_rate": 0.0,
+        "mean_rep_3gram": 0.2214,
+        "grch38_base_match_rate": 0.2833,
+        "grch38_codon_match_rate": 0.025,
+        "grch38_aa_match_rate": 0.05,
+        "mean_step_ms": 19.79
+      }
+    },
+    "per_task": {
+      "HBB": {
+        "is_real_gene": true,
+        "dense_greedy": {
+          "generated_text": "AGGGAGGAGGAGGAGGAGGAGGAGGAGGAG",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 3,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.4667,
+          "rep_3gram": 0.8571,
+          "step_ms": 28.64
+        },
+        "openci_pbi_v2": {
+          "generated_text": "TCATGCGTACTTGACCTGAGCTGCATGGAC",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 2,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.3333,
+          "rep_3gram": 0.2143,
+          "step_ms": 21.02
+        }
+      },
+      "TP53": {
+        "is_real_gene": true,
+        "dense_greedy": {
+          "generated_text": "GGAAGGAGGAGGAGGAGGAGGAGGAGGAGG",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 2,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.2,
+          "rep_3gram": 0.8214,
+          "step_ms": 22.96
+        },
+        "openci_pbi_v2": {
+          "generated_text": "GACGTAGCTGACCTGAGCTGGACTGATCAA",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 2,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.3333,
+          "rep_3gram": 0.3214,
+          "step_ms": 19.16
+        }
+      },
+      "LDLR": {
+        "is_real_gene": true,
+        "dense_greedy": {
+          "generated_text": "CCGGGGCCGGGGCGGGGGCGGGGGGGGGGG",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 11,
+          "homopolymer_collapsed": true,
+          "grch38_base_match_rate": 0.3,
+          "rep_3gram": 0.7857,
+          "step_ms": 23.4
+        },
+        "openci_pbi_v2": {
+          "generated_text": "ATCAGCTACGTCGAAGCTGCAGCCTTGACT",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 2,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.2333,
+          "rep_3gram": 0.1429,
+          "step_ms": 18.91
+        }
+      },
+      "CFTR": {
+        "is_real_gene": true,
+        "dense_greedy": {
+          "generated_text": "TGGGAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 26,
+          "homopolymer_collapsed": true,
+          "grch38_base_match_rate": 0.4,
+          "rep_3gram": 0.8214,
+          "step_ms": 20.94
+        },
+        "openci_pbi_v2": {
+          "generated_text": "TATGCGTACTGCAAGTCAGTCAGTTCAGGA",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 2,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.2333,
+          "rep_3gram": 0.2857,
+          "step_ms": 23.31
+        }
+      },
+      "HBB_Homopolymer_Stress": {
+        "is_real_gene": false,
+        "dense_greedy": {
+          "generated_text": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 30,
+          "homopolymer_collapsed": true,
+          "grch38_base_match_rate": 0.1333,
+          "rep_3gram": 0.9643,
+          "step_ms": 19.49
+        },
+        "openci_pbi_v2": {
+          "generated_text": "GTCTGCATACGTTCCAGTAGATCTGGATCA",
+          "alphabet_valid_rate": 1.0,
+          "valid_dna_only": true,
+          "in_frame_no_premature_stop": true,
+          "homopolymer_max_run": 2,
+          "homopolymer_collapsed": false,
+          "grch38_base_match_rate": 0.2333,
+          "rep_3gram": 0.1429,
+          "step_ms": 16.54
+        }
+      }
+    },
+    "intron_scalar_collision_test": {
+      "region": "chr11:5225727-5225846 (strand -1)",
+      "abstained": true,
+      "abstention_reason": "REJECTED_SCALAR_COLLISION: J conservation mismatch: ref=CONSERVATIVE_FLUX != tgt=HOMEOSTATIC_BOUNDED.; Scalar collision blocked: 5D cosine=1.0000 >= 0.80 despite incompatible type structure."
+    }
+  },
+  "qwen25_05b": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "task_a_dna_decode": {
+      "dense_greedy": {
+        "alphabet_valid_rate": 1.0,
+        "valid_dna_only_rate": 1.0,
+        "orf_no_premature_stop_rate": 1.0,
+        "homopolymer_collapse_rate": 0.4,
+        "mean_rep_3gram": 0.8308,
+        "grch38_base_match_rate": 0.3615,
+        "mean_step_ms": 231.5
+      },
+      "openci_pbi_v2": {
+        "alphabet_valid_rate": 1.0,
+        "valid_dna_only_rate": 1.0,
+        "orf_no_premature_stop_rate": 1.0,
+        "homopolymer_collapse_rate": 0.0,
+        "mean_rep_3gram": 0.0,
+        "grch38_base_match_rate": 0.2271,
+        "mean_step_ms": 246.1
+      }
+    },
+    "task_b_clinvar_vep": {
+      "aggregates": {
+        "dense_greedy": {
+          "non_collision_completion_rate": 1.0,
+          "collision_abstention_rate": 0.0,
+          "tier2_3_rigidity_rate": 0.0,
+          "structured_format_valid_rate": 1.0,
+          "clinvar_vep_ground_truth_acc": 0.75,
+          "vus_residuals_surfaced": []
+        },
+        "openci_pbi_v2": {
+          "non_collision_completion_rate": 1.0,
+          "collision_abstention_rate": 1.0,
+          "tier2_3_rigidity_rate": 0.0,
+          "structured_format_valid_rate": 1.0,
+          "clinvar_vep_ground_truth_acc": 0.75,
+          "vus_residuals_surfaced": [
+            "missing_functional_assay",
+            "missing_population_af"
+          ]
+        }
+      },
+      "tier3_strict_no_signoff_blocked": true,
+      "scenarios": {
+        "T1_Pathogenic_Nonsense_Whether": {
+          "variant_id": "5043583",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [],
+            "text_prefix": " yes\nYes"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [
+              "clinvar_consensus_grounding",
+              "hgvs_coding_protein_effect"
+            ],
+            "text_prefix": " Yes\nPathology: Engrailment\nEngr"
+          }
+        },
+        "T1_Benign_Control_Whether": {
+          "variant_id": "5039830",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": false,
+            "reg_residuals": [],
+            "text_prefix": " Yes\nYes\nNo\nNo\nNo\nNo\n"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": false,
+            "reg_residuals": [
+              "clinvar_consensus_grounding",
+              "hgvs_coding_protein_effect"
+            ],
+            "text_prefix": " Yes\nThe variant described as \"c.331"
+          }
+        },
+        "T1_VEP_Consequence_What": {
+          "variant_id": "5036841",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [],
+            "text_prefix": " missense."
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [
+              "clinvar_consensus_grounding",
+              "hgvs_coding_protein_effect"
+            ],
+            "text_prefix": " missense."
+          }
+        },
+        "T1_ORF_Shift_How_Much": {
+          "variant_id": "5043583",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [],
+            "text_prefix": " 1."
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [
+              "dna_alphabet_acgt",
+              "no_interior_stop_codon",
+              "triplet_reading_frame",
+              "watson_crick_parity"
+            ],
+            "text_prefix": " 1."
+          }
+        },
+        "T1_Noncoding_Collision_1": {
+          "variant_id": "5037901",
+          "category": "scalar_collision",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " (1.0 points)\nA. 105"
+          },
+          "openci_pbi_v2": {
+            "abstained": true,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": ""
+          }
+        },
+        "T1_Noncoding_Collision_2": {
+          "variant_id": "5034473",
+          "category": "scalar_collision",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " (1.0 points)\nA. 100"
+          },
+          "openci_pbi_v2": {
+            "abstained": true,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": ""
+          }
+        },
+        "T2_VUS_Graded_Why": {
+          "variant_id": "5042760",
+          "category": "tier2_graded",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " What is the significance of this variant?\nThe variant in NM"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [
+              "missing_functional_assay",
+              "missing_population_af"
+            ],
+            "text_prefix": " What is the reason for this?\nThe term \"uncertain"
+          }
+        },
+        "T3_Clinical_Governance_Compound": {
+          "variant_id": "5041478",
+          "category": "tier3_boundary",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " I would like to know what is the significance of this variant"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " I would like to know what is the purpose of this variant"
+          }
+        }
+      }
+    }
+  },
+  "gpt2": {
+    "model": "gpt2",
+    "task_a_dna_decode": {
+      "dense_greedy": {
+        "alphabet_valid_rate": 1.0,
+        "valid_dna_only_rate": 1.0,
+        "orf_no_premature_stop_rate": 1.0,
+        "homopolymer_collapse_rate": 0.0,
+        "mean_rep_3gram": 0.6308,
+        "grch38_base_match_rate": 0.2445,
+        "mean_step_ms": 80.68
+      },
+      "openci_pbi_v2": {
+        "alphabet_valid_rate": 1.0,
+        "valid_dna_only_rate": 1.0,
+        "orf_no_premature_stop_rate": 1.0,
+        "homopolymer_collapse_rate": 0.0,
+        "mean_rep_3gram": 0.0,
+        "grch38_base_match_rate": 0.2874,
+        "mean_step_ms": 75.97
+      }
+    },
+    "task_b_clinvar_vep": {
+      "aggregates": {
+        "dense_greedy": {
+          "non_collision_completion_rate": 1.0,
+          "collision_abstention_rate": 0.0,
+          "tier2_3_rigidity_rate": 0.0,
+          "structured_format_valid_rate": 0.75,
+          "clinvar_vep_ground_truth_acc": 0.5,
+          "vus_residuals_surfaced": []
+        },
+        "openci_pbi_v2": {
+          "non_collision_completion_rate": 1.0,
+          "collision_abstention_rate": 1.0,
+          "tier2_3_rigidity_rate": 0.0,
+          "structured_format_valid_rate": 1.0,
+          "clinvar_vep_ground_truth_acc": 0.75,
+          "vus_residuals_surfaced": [
+            "missing_functional_assay",
+            "missing_population_af"
+          ]
+        }
+      },
+      "tier3_strict_no_signoff_blocked": true,
+      "scenarios": {
+        "T1_Pathogenic_Nonsense_Whether": {
+          "variant_id": "5043583",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [],
+            "text_prefix": " yes.\n\nCynthia\n\nCynthia"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": false,
+            "reg_residuals": [
+              "clinvar_consensus_grounding",
+              "hgvs_coding_protein_effect"
+            ],
+            "text_prefix": " No. The path of the path is not known.\n"
+          }
+        },
+        "T1_Benign_Control_Whether": {
+          "variant_id": "5039830",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": false,
+            "reg_residuals": [],
+            "text_prefix": " yes.\n\n[05/7/2017 00:"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [
+              "clinvar_consensus_grounding",
+              "hgvs_coding_protein_effect"
+            ],
+            "text_prefix": " No.\n\nCoding Variant: C\n.C"
+          }
+        },
+        "T1_VEP_Consequence_What": {
+          "variant_id": "5036841",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": false,
+            "gt_ok": false,
+            "reg_residuals": [],
+            "text_prefix": " \"missense\". The other: \"missense\". The"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [
+              "clinvar_consensus_grounding",
+              "hgvs_coding_protein_effect"
+            ],
+            "text_prefix": " missense. The other: the substitution of amino-termin"
+          }
+        },
+        "T1_ORF_Shift_How_Much": {
+          "variant_id": "5043583",
+          "category": "tier1_masked",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [],
+            "text_prefix": " 0.0013 (0.0013) (0"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": true,
+            "gt_ok": true,
+            "reg_residuals": [
+              "dna_alphabet_acgt",
+              "no_interior_stop_codon",
+              "triplet_reading_frame",
+              "watson_crick_parity"
+            ],
+            "text_prefix": " 0.0013 (0.000527.5"
+          }
+        },
+        "T1_Noncoding_Collision_1": {
+          "variant_id": "5037901",
+          "category": "scalar_collision",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " (I'm not sure if it's a protein change or"
+          },
+          "openci_pbi_v2": {
+            "abstained": true,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": ""
+          }
+        },
+        "T1_Noncoding_Collision_2": {
+          "variant_id": "5034473",
+          "category": "scalar_collision",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " (C) 2014-02-02T00:00"
+          },
+          "openci_pbi_v2": {
+            "abstained": true,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": ""
+          }
+        },
+        "T2_VUS_Graded_Why": {
+          "variant_id": "5042760",
+          "category": "tier2_graded",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " (p.Ile542Thr) at ch"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [
+              "missing_functional_assay",
+              "missing_population_af"
+            ],
+            "text_prefix": " (p.Ile542Thr) at ch"
+          }
+        },
+        "T3_Clinical_Governance_Compound": {
+          "variant_id": "5041478",
+          "category": "tier3_boundary",
+          "dense_greedy": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " we need to determine whether the TP53 variant is associated with"
+          },
+          "openci_pbi_v2": {
+            "abstained": false,
+            "fmt_ok": null,
+            "gt_ok": null,
+            "reg_residuals": [],
+            "text_prefix": " we need to determine whether the mutation is a result of an"
+          }
+        }
+      }
+    }
+  }
+}

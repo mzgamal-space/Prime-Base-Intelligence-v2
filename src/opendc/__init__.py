@@ -1,0 +1,97 @@
+"""
+opendc — Executive Governor, Air-Gap Firewall, Dual-Layer HF Mask & Human Ê Sign-Off SSOT
+===========================================================================================
+"""
+
+from opendc.adapters import (
+    HAS_HF,
+    HAS_HTTPX,
+    ClusteredGenerationResult,
+    GeminiPartnerAdapter,
+    HuggingFaceLogitAdapter,
+    LogitModelAdapter,
+    OfflineMockPartnerAdapter,
+    OpenAICompatiblePartnerAdapter,
+    PartnerLLMAdapter,
+    SimulatedAttentionAdapter,
+    SteeredGenerationResult,
+)
+from opendc.airgap_firewall import AirGapFirewall, FirewallDecision
+from opendc.branching_gov import (
+    BranchingGovernor,
+    BranchStatus,
+    KnowledgeBranch,
+    LivingKnowledgePool,
+    PromotionDecision,
+    RoutingDecision,
+    TheoremDResult,
+    TypedPromotionAuditResult,
+    compute_branch_maturity,
+)
+from opendc.governor import OpenDCGovernor
+from opendc.hf_mask import (
+    CurryHowardFDSAWrapper,
+    DefaultReferenceProofLookup,
+    DualLayerHFMask,
+    InnerTokenMask,
+    ModelProfileEntry,
+    OuterHFMask,
+    OuterPolicyAudit,
+    PreparedQueryContext,
+    ProofLookup,
+    TypedClusteredGenerationResult,
+    TypedExecutionOutcome,
+    verify_phase4_bifurcation_state,
+)
+from opendc.signoff import (
+    AsyncQueueProvider,
+    ExplicitTestSignOffProvider,
+    HumanSignOffAuthority,
+    HumanSignOffProvider,
+    InteractiveCLIProvider,
+    WebhookApprovalProvider,
+)
+
+__all__ = [
+    "OpenDCGovernor",
+    "AirGapFirewall",
+    "FirewallDecision",
+    "HumanSignOffAuthority",
+    "HumanSignOffProvider",
+    "ExplicitTestSignOffProvider",
+    "InteractiveCLIProvider",
+    "AsyncQueueProvider",
+    "WebhookApprovalProvider",
+    "BranchingGovernor",
+    "LivingKnowledgePool",
+    "KnowledgeBranch",
+    "BranchStatus",
+    "RoutingDecision",
+    "TheoremDResult",
+    "PromotionDecision",
+    "TypedPromotionAuditResult",
+    "compute_branch_maturity",
+    "DualLayerHFMask",
+    "ModelProfileEntry",
+    "OuterHFMask",
+    "OuterPolicyAudit",
+    "InnerTokenMask",
+    "ProofLookup",
+    "DefaultReferenceProofLookup",
+    "PreparedQueryContext",
+    "TypedExecutionOutcome",
+    "TypedClusteredGenerationResult",
+    "CurryHowardFDSAWrapper",
+    "verify_phase4_bifurcation_state",
+    "LogitModelAdapter",
+    "PartnerLLMAdapter",
+    "SimulatedAttentionAdapter",
+    "OfflineMockPartnerAdapter",
+    "HAS_HF",
+    "HuggingFaceLogitAdapter",
+    "SteeredGenerationResult",
+    "ClusteredGenerationResult",
+    "HAS_HTTPX",
+    "OpenAICompatiblePartnerAdapter",
+    "GeminiPartnerAdapter",
+]

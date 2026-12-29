@@ -1,0 +1,82 @@
+{
+  "coex_antimonopoly": {
+    "prop11_max_err": 2.220446049250313e-16,
+    "n_crit_centralized": 65,
+    "omega_coex": 860.0,
+    "omega_cap_monopoly": 120.0,
+    "omega_totalitarian": 100.0,
+    "eig_sub_wall": -1.2499999999999991,
+    "eig_coex": 0.30000000000000004,
+    "max_tenant_share": 0.55,
+    "v_inf_ceiling": 0.8928571428571428,
+    "coex_compliant": true,
+    "passed": true
+  },
+  "five_basket_kkt": {
+    "weights_by_basket": {
+      "Metals": 0.200001,
+      "Currencies": 0.479265,
+      "Energy": 0.050411,
+      "Commodities": 0.033523,
+      "Services": 0.2368
+    },
+    "weights_sum": 1.0000000000000002,
+    "kkt_residual": 1.734723475976807e-18,
+    "std_5basket_pct": 5.459691535538995,
+    "min_single_std_pct": 9.0,
+    "var_reduction_vs_best_pct": 63.199713996004746,
+    "var_reduction_vs_mean_pct": 90.48268465413915,
+    "hr_caki_corr": 0.9983461027217424,
+    "passed": true
+  },
+  "fiscal_dwl_and_zakat": {
+    "dwl_integral_err": 5.684341886080802e-14,
+    "dwl_max_flow_tax": 118.30678197542095,
+    "dwl_rent_neutral": 0.0,
+    "gini_unregulated": 0.9648675775926592,
+    "gini_flow_tax": 0.5227400516562557,
+    "gini_zakat_coex": 0.2577672583309074,
+    "survival_pct_unregulated": 10.8,
+    "survival_pct_zakat_coex": 100.0,
+    "velocity_zakat_vs_flow_ratio": 2.0601201042642465,
+    "passed": true
+  },
+  "biophysical_abundance": {
+    "r_max": 100.0,
+    "r_bio_open_final": 62.293788673469074,
+    "r_bio_monopoly_final": 73.99284615825688,
+    "a_abund_monopoly_final": 0.5899797708858453,
+    "a_abund_open_final": 1.2320259385543029,
+    "omega_monopoly_final": 346.613115395434,
+    "omega_open_final": 972.5,
+    "passed": true
+  },
+  "conspiracy_sir_damping": {
+    "r0_panic_unchecked": 2.8,
+    "r0_panic_deconstructed": 0.5599999999999999,
+    "i_con_final_unchecked": 0.09729145499684347,
+    "i_con_final_deconstructed": 3.695531628228951e-17,
+    "caki_unchecked": 0.6030468069797488,
+    "caki_deconstructed": 0.9465004697148166,
+    "passed": true
+  },
+  "wisdom_economy_coupling": {
+    "p_wisdom_bits_per_s": 398.8428159291759,
+    "consumption_coex_final": 2.85698105632739,
+    "consumption_capture_final": 0.9230882445942077,
+    "consumption_ratio": 3.0950248506125515,
+    "caki_macro_p1_p7_under_8": 0.7670336112268819,
+    "caki_macro_p1_p8": 0.7931024686122543,
+    "v_inf_p1_p8": 0.8928571428571428,
+    "u_strict_p1_p8": 0.9841273200552851,
+    "sovereignty_compliant": true,
+    "is_phenomenal_qualia": false,
+    "passed": true
+  },
+  "openci_marketplace": {
+    "max_tenant_share": 0.5,
+    "v_inf_ceiling": 0.892857,
+    "friction_admitted": true,
+    "attribution_credited": true
+  }
+}

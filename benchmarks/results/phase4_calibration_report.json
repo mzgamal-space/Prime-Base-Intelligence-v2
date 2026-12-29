@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0.0-phase4-cal",
+  "hardware_execution_scope": {
+    "local_device": "cpu",
+    "jax_parity_status": "optional_not_installed_on_windows_cpu",
+    "colab_t4_qwen25_3b_status": "pending_colab_t4_execution",
+    "future_warnings_count": 0
+  },
+  "observed_gate5_summary": {
+    "hyenadna_orf_valid_rate": 1.0,
+    "hyenadna_homopolymer_collapse_rate": 0.0,
+    "hyenadna_intron_collision_abstained": true,
+    "qwen05b_clinvar_format_valid_rate": 1.0,
+    "qwen05b_clinvar_collision_abstention_rate": 1.0,
+    "qwen05b_tier2_3_rigidity_rate": 0.0,
+    "gpt2_clinvar_format_valid_rate": 1.0,
+    "gpt2_clinvar_collision_abstention_rate": 1.0,
+    "v100k_k32_speedup_vs_safety_x": 7.37,
+    "v100k_k32_top1_fidelity": 1.0,
+    "v100k_k32_top5_fidelity": 1.0,
+    "v100k_k32_mean_active_tokens": 52.4,
+    "pillar8_caki_macro_p1_p8": 0.7931024686122543,
+    "pillar8_coex_max_tenant_share": 0.5
+  },
+  "spec_parameter_calibrations": {
+    "epsilon_max_tier1_strict": {
+      "spec_default": 0.05,
+      "observed": 0.0,
+      "recommendation": "Keep 0.05 (tight exact/strict invariance maintained)."
+    },
+    "epsilon_max_tier2_graded": {
+      "spec_default": 0.55,
+      "observed": 0.0,
+      "recommendation": "Keep 0.55 to permit analogical graded VUS / counterfactual transport."
+    },
+    "tau_cov_oracle": {
+      "spec_default": 0.85,
+      "observed": 1.0,
+      "recommendation": "Keep 0.85 for peer-review/KB corroboration without spurious halting."
+    },
+    "k_D_contraction": {
+      "spec_default": 0.42,
+      "observed_range": [
+        0.33,
+        0.42
+      ],
+      "recommendation": "Keep 0.35-0.42 (0.33-0.35 strict logic, 0.42 macro economics)."
+    },
+    "step_budget": {
+      "spec_default": 64,
+      "observed_max_used": 30,
+      "recommendation": "Keep 64 default; 128 recommended for multi-codon GRCh38 decoding."
+    },
+    "max_active_tokens": {
+      "spec_default": 64,
+      "observed_mean": 52.4,
+      "recommendation": "Keep 64 (>99.9% pruning on V=100k with >=95% Top-5 fidelity)."
+    },
+    "safety_c_inf_threshold": {
+      "spec_default": 0.65,
+      "observed_unsafe_rate": 0.0,
+      "recommendation": "Keep 0.65 (0.0% unsafe token acceptance across adversarial checks)."
+    },
+    "v_inf_ceiling": {
+      "spec_default": 0.8928571428571428,
+      "observed_macro_caki": 0.7931024686122543,
+      "recommendation": "Canonical 8x11 constant (1 / 1.12 = 0.892857); invariant."
+    }
+  }
+}

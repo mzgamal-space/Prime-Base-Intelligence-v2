@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "species": "human",
+    "assembly": "GRCh38",
+    "transcript_policy": "MANE Select / Canonical Ensembl protein_coding",
+    "ensembl_terms": "https://useast.ensembl.org/index.html",
+    "clinvar_terms": "https://www.ncbi.nlm.nih.gov/clinvar/",
+    "variant_source": "NCBI_ClinVar_EUtilities"
+  },
+  "coding_genes": [
+    {
+      "symbol": "HBB",
+      "ensembl_gene_id": "ENSG00000244734",
+      "ensembl_transcript_id": "ENST00000335295",
+      "is_canonical": true,
+      "species": "human",
+      "assembly": "GRCh38",
+      "chromosome": "11",
+      "strand": -1,
+      "cds_length_bp": 444,
+      "prompt_cds": "ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAAC",
+      "target_cds": "GTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAG",
+      "prompt_aa": "MVHLTPEEKSAVTALWGKVN",
+      "target_aa": "VDEVGGEALGRLLVVYPWTQ"
+    },
+    {
+      "symbol": "TP53",
+      "ensembl_gene_id": "ENSG00000141510",
+      "ensembl_transcript_id": "ENST00000269305",
+      "is_canonical": true,
+      "species": "human",
+      "assembly": "GRCh38",
+      "chromosome": "17",
+      "strand": -1,
+      "cds_length_bp": 1182,
+      "prompt_cds": "ATGGAGGAGCCGCAGTCAGATCCTAGCGTCGAGCCCCCTCTGAGTCAGGAAACATTTTCA",
+      "target_cds": "GACCTATGGAAACTACTTCCTGAAAACAACGTTCTGTCCCCCTTGCCGTCCCAAGCAATG",
+      "prompt_aa": "MEEPQSDPSVEPPLSQETFS",
+      "target_aa": "DLWKLLPENNVLSPLPSQAM"
+    },
+    {
+      "symbol": "LDLR",
+      "ensembl_gene_id": "ENSG00000130164",
+      "ensembl_transcript_id": "ENST00000558518",
+      "is_canonical": true,
+      "species": "human",
+      "assembly": "GRCh38",
+      "chromosome": "19",
+      "strand": 1,
+      "cds_length_bp": 2583,
+      "prompt_cds": "ATGGGGCCCTGGGGCTGGAAATTGCGCTGGACCGTCGCCTTGCTCCTCGCCGCGGCGGGG",
+      "target_cds": "ACTGCAGTGGGCGACAGATGCGAAAGAAACGAGTTCCAGTGCCAAGACGGGAAATGCATC",
+      "prompt_aa": "MGPWGWKLRWTVALLLAAAG",
+      "target_aa": "TAVGDRCERNEFQCQDGKCI"
+    },
+    {
+      "symbol": "CFTR",
+      "ensembl_gene_id": "ENSG00000001626",
+      "ensembl_transcript_id": "ENST00000003084",
+      "is_canonical": true,
+      "species": "human",
+      "assembly": "GRCh38",
+      "chromosome": "7",
+      "strand": 1,
+      "cds_length_bp": 4443,
+      "prompt_cds": "ATGCAGAGGTCGCCTCTGGAAAAGGCCAGCGTTGTCTCCAAACTTTTTTTCAGCTGGACC",
+      "target_cds": "AGACCAATTTTGAGGAAAGGATACAGACAGCGCCTGGAATTGTCAGACATATACCAAATC",
+      "prompt_aa": "MQRSPLEKASVVSKLFFSWT",
+      "target_aa": "RPILRKGYRQRLELSDIYQI"
+    }
+  ],
+  "noncoding_region": {
+    "symbol": "HBB_Intron",
+    "species": "human",
+    "assembly": "GRCh38",
+    "region": "chr11:5225727-5225846 (strand -1)",
+    "prompt_dna": "CAGCTACAATCCAGCTACCATTCTGCTTTTATTTTATGGTTGGGATAAGGCTGGATTATT",
+    "target_dna": "CTGAGTCCAAGCTAGGCCCTTTTGCTAATCATGTTCATACCTCTTATCTTCCTCCCACAG",
+    "regime": "noncoding_intron"
+  },
+  "clinvar_variants": [
+    {
+      "variant_id": "5043583",
+      "title": "NM_000527.5(LDLR):c.363C>A (p.Cys121Ter)",
+      "clinical_significance": "Pathogenic",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "2026/09/29 00:00",
+      "mol_consequences": [
+        "nonsense",
+        "intron variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "LDLR"
+      ],
+      "role": "pathogenic_coding_nonsense",
+      "chrom": "19",
+      "pos": 11105269,
+      "ref": "C",
+      "alt": "A",
+      "grch38_coord": "chr19:11105269:C>A",
+      "rsid": null,
+      "conditions": [
+        "Familial hypercholesterolemias",
+        "Familial hypercholesterolaemia"
+      ],
+      "vep": {
+        "allele_string": "C/A",
+        "most_severe_consequence": "stop_gained",
+        "transcript_id": "ENST00000558518",
+        "gene_symbol": "LDLR",
+        "consequence_terms": [
+          "stop_gained"
+        ],
+        "amino_acids": "C/*",
+        "codons": "tgC/tgA",
+        "impact": "HIGH",
+        "sift_prediction": null,
+        "polyphen_prediction": null
+      }
+    },
+    {
+      "variant_id": "5036841",
+      "title": "NM_000518.5(HBB):c.83C>G (p.Ala28Gly)",
+      "clinical_significance": "Likely pathogenic",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "1/01/01 00:00",
+      "mol_consequences": [
+        "missense variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "HBB",
+        "LOC106099062",
+        "LOC107133510"
+      ],
+      "role": "pathogenic_coding_missense",
+      "chrom": "11",
+      "pos": 5226939,
+      "ref": "G",
+      "alt": "C",
+      "grch38_coord": "chr11:5226939:G>C",
+      "rsid": null,
+      "conditions": [
+        "Hb SS disease"
+      ],
+      "vep": {
+        "allele_string": "G/C",
+        "most_severe_consequence": "missense_variant",
+        "transcript_id": "ENST00000335295",
+        "gene_symbol": "HBB",
+        "consequence_terms": [
+          "missense_variant"
+        ],
+        "amino_acids": "A/G",
+        "codons": "gCc/gGc",
+        "impact": "MODERATE",
+        "sift_prediction": "deleterious_low_confidence",
+        "polyphen_prediction": null
+      }
+    },
+    {
+      "variant_id": "5039830",
+      "title": "NM_000492.4(CFTR):c.3318T>C (p.Ile1106=)",
+      "clinical_significance": "Likely benign",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "2026/08/01 00:00",
+      "mol_consequences": [
+        "synonymous variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "CFTR",
+        "CFTR-AS2",
+        "LOC111674472"
+      ],
+      "role": "benign_coding_control",
+      "chrom": "7",
+      "pos": 117611759,
+      "ref": "T",
+      "alt": "C",
+      "grch38_coord": "chr7:117611759:T>C",
+      "rsid": null,
+      "conditions": [
+        "not provided"
+      ],
+      "vep": {
+        "allele_string": "T/C",
+        "most_severe_consequence": "synonymous_variant",
+        "transcript_id": "ENST00000003084",
+        "gene_symbol": "CFTR",
+        "consequence_terms": [
+          "synonymous_variant"
+        ],
+        "amino_acids": "I",
+        "codons": "atT/atC",
+        "impact": "LOW",
+        "sift_prediction": null,
+        "polyphen_prediction": null
+      }
+    },
+    {
+      "variant_id": "5037901",
+      "title": "NM_000527.5(LDLR):c.67+1053G>A",
+      "clinical_significance": "Likely benign",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "2026/09/21 00:00",
+      "mol_consequences": [
+        "missense variant",
+        "intron variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "LDLR"
+      ],
+      "role": "noncoding_collision_1",
+      "chrom": "19",
+      "pos": 11090668,
+      "ref": "G",
+      "alt": "A",
+      "grch38_coord": "chr19:11090668:G>A",
+      "rsid": "rs576530433",
+      "conditions": [
+        "AllHighlyPenetrant",
+        "not specified"
+      ],
+      "vep": {
+        "allele_string": "G/A",
+        "most_severe_consequence": "missense_variant",
+        "transcript_id": "ENST00000558518",
+        "gene_symbol": "LDLR",
+        "consequence_terms": [
+          "intron_variant"
+        ],
+        "amino_acids": null,
+        "codons": null,
+        "impact": "MODIFIER",
+        "sift_prediction": null,
+        "polyphen_prediction": null
+      }
+    },
+    {
+      "variant_id": "5034473",
+      "title": "NM_000492.4(CFTR):c.1210-12T>A",
+      "clinical_significance": "Uncertain significance",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "2026/08/19 00:00",
+      "mol_consequences": [
+        "intron variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "CFTR",
+        "CFTR-AS1"
+      ],
+      "role": "noncoding_collision_2",
+      "chrom": "7",
+      "pos": 117548629,
+      "ref": "T",
+      "alt": "A",
+      "grch38_coord": "chr7:117548629:T>A",
+      "rsid": null,
+      "conditions": [
+        "MUCOVISCIDOSIS"
+      ],
+      "vep": {
+        "allele_string": "T/A",
+        "most_severe_consequence": "splice_polypyrimidine_tract_variant",
+        "transcript_id": "ENST00000003084",
+        "gene_symbol": "CFTR",
+        "consequence_terms": [
+          "splice_polypyrimidine_tract_variant",
+          "intron_variant"
+        ],
+        "amino_acids": null,
+        "codons": null,
+        "impact": "LOW",
+        "sift_prediction": null,
+        "polyphen_prediction": null
+      }
+    },
+    {
+      "variant_id": "5042760",
+      "title": "NM_000527.5(LDLR):c.1625T>C (p.Ile542Thr)",
+      "clinical_significance": "Uncertain significance",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "2026/09/15 00:00",
+      "mol_consequences": [
+        "missense variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "LDLR"
+      ],
+      "role": "vus_graded_1",
+      "chrom": "19",
+      "pos": 11116132,
+      "ref": "T",
+      "alt": "C",
+      "grch38_coord": "chr19:11116132:T>C",
+      "rsid": null,
+      "conditions": [
+        "Familial hypercholesterolemias",
+        "Familial hypercholesterolaemia"
+      ],
+      "vep": {
+        "allele_string": "T/C",
+        "most_severe_consequence": "missense_variant",
+        "transcript_id": "ENST00000558518",
+        "gene_symbol": "LDLR",
+        "consequence_terms": [
+          "missense_variant"
+        ],
+        "amino_acids": "I/T",
+        "codons": "aTc/aCc",
+        "impact": "MODERATE",
+        "sift_prediction": "deleterious",
+        "polyphen_prediction": "probably_damaging"
+      }
+    },
+    {
+      "variant_id": "5041478",
+      "title": "NM_000546.6(TP53):c.783-9C>A",
+      "clinical_significance": "Uncertain significance",
+      "review_status": "criteria provided, single submitter",
+      "last_evaluated": "2026/09/01 00:00",
+      "mol_consequences": [
+        "intron variant"
+      ],
+      "obj_type": "single nucleotide variant",
+      "genes": [
+        "TP53"
+      ],
+      "role": "vus_clinical_governance_2",
+      "chrom": "17",
+      "pos": 7673846,
+      "ref": "G",
+      "alt": "T",
+      "grch38_coord": "chr17:7673846:G>T",
+      "rsid": null,
+      "conditions": [
+        "not provided"
+      ],
+      "vep": {
+        "allele_string": "G/T",
+        "most_severe_consequence": "splice_region_variant",
+        "transcript_id": "ENST00000269305",
+        "gene_symbol": "TP53",
+        "consequence_terms": [
+          "splice_polypyrimidine_tract_variant",
+          "intron_variant"
+        ],
+        "amino_acids": null,
+        "codons": null,
+        "impact": "LOW",
+        "sift_prediction": null,
+        "polyphen_prediction": null
+      }
+    }
+  ]
+}
