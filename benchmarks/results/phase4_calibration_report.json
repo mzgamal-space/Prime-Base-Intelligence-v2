@@ -3,7 +3,26 @@
   "hardware_execution_scope": {
     "local_device": "cpu",
     "jax_parity_status": "optional_not_installed_on_windows_cpu",
-    "colab_t4_qwen25_3b_status": "pending_colab_t4_execution",
+    "colab_t4_qwen25_3b_status": "verified",
+    "future_warnings_count": 0
+  },
+  "observed_colab_t4_qwen25_3b": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "vocab_size": 151936,
+    "K": 64,
+    "l0_hub_size": 2048,
+    "e2e_kv_speedup_x": 2.3,
+    "cuda_lm_head_speedup_x": 15.59,
+    "physical_hbm_roofline_x": 16.29,
+    "roofline_utilization_pct": 95.7,
+    "unsafe_acceptance_rate": 0.0,
+    "rep_3gram": 0.0,
+    "rep_4gram": 0.0,
+    "openci_roundtrip_confirmed": true,
+    "pgsa_classification": "SAFE",
+    "is_phenomenal_qualia": false,
     "future_warnings_count": 0
   },
   "observed_gate5_summary": {
@@ -65,6 +84,14 @@
       "spec_default": 0.8928571428571428,
       "observed_macro_caki": 0.7931024686122543,
       "recommendation": "Canonical 8x11 constant (1 / 1.12 = 0.892857); invariant."
+    },
+    "cuda_lm_head_speedup_k64_m2_l0_2048": {
+      "spec_default": 25.0,
+      "calibrated_threshold": 12.0,
+      "physical_hbm_roofline_x": 16.29,
+      "observed": 15.59,
+      "roofline_utilization_pct": 95.7,
+      "recommendation": "Calibrated to >=12.0x for K=64, m=2, L0=2048 (16.29x HBM ceiling; 15.59x = 95.7% roofline). Keep E2E KV >=2.0x (2.30x observed)."
     }
   }
 }

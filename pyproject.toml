@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pbi-v2"
-version = "2.0.0a1"
+version = "2.0.0"
 description = "Prime-Base Intelligence v2.0.0: Modular Four-Model Cognitive OS (OpenGI, OpenDI, OpenCI, OpenDC) connected via Conceptual Prime Cross-Domain Analogy Bus and anchored to The Conciseness Framework v4.0.0 (8x11 Consilience Standard v1.4)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,7 +28,7 @@ keywords = [
   "multi-agent-consilience"
 ]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
@@ -54,6 +54,8 @@ viz = ["matplotlib>=3.8"]
 pbi-ci = "openci.cli:main"
 
 [project.urls]
+Homepage = "https://github.com/mzgamal-space/Prime-Base-Intelligence-v2"
+Repository = "https://github.com/mzgamal-space/Prime-Base-Intelligence-v2"
 Framework = "https://github.com/mzgamal-space/The-Conciseness-Framework"
 LegacyV1 = "https://github.com/mzgamal-space/Prime-Base-Intelligence"
 
@@ -64,6 +66,9 @@ where = ["src"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
+markers = [
+  "live_hf: tests that load pretrained Hugging Face models (torch + transformers)",
+]
 
 [tool.uv]
 managed = true

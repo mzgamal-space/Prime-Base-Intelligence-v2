@@ -557,6 +557,7 @@ def test_gate4_v100k_k32_scaling_10_of_10_gates_and_speedup():
     gc.collect()
 
 
+@pytest.mark.live_hf
 def test_gate4_live_cpu_gpt2_and_qwen25_05b_via_opendc_dual_mask():
     assert HAS_HF is True, "Gate 4 requires torch and transformers installed in project .venv."
 

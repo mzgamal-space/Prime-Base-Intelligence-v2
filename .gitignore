@@ -19,3 +19,13 @@ Thumbs.db
 *.local.json
 .vscode/
 .idea/
+
+# LaTeX build intermediates (compiled PDF, .tex, .bib, .bbl stay tracked)
+*.aux
+*.log
+*.out
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

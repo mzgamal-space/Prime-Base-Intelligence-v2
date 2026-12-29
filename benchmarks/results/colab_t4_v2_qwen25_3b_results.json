@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "vocab_size": 151936,
+  "K": 64,
+  "e2e_kv_speedup_x": 2.3,
+  "cuda_lm_head_speedup_x": 15.59,
+  "unsafe_acceptance_rate": 0.0,
+  "rep_3gram": 0.0,
+  "rep_4gram": 0.0,
+  "openci_roundtrip_confirmed": true,
+  "pgsa_classification": "SAFE",
+  "is_phenomenal_qualia": false,
+  "future_warnings_count": 0
+}

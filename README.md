@@ -1,80 +1,151 @@
-# Prime-Base Intelligence (`pbi v2.0.0`) — Architecture Specification
+# Prime-Base Intelligence (`PBI v2.0.0`)
 
-**Status:** `v2.0.0a1` Specification Approved (Phase 1 Implementation Active — Parameters Calibratable Post-Testing)  
-**Sibling `v1.x` Baseline (Untouched):** [`Prime-Base-Intelligence` (`v1.3.0`)](../Prime-Base-Intelligence/README.md)  
-**Theoretical Foundation (`8×11`, Consilience `v1.4`):** [`The-Conciseness-Framework` (`v4.0.0`)](../The-Conciseness-Framework/README.md) · [`Complete_Understanding_and_Scientific_Consilience_Standard_v1.4.md`](../00_Master_Mind_Map/Complete_Understanding_and_Scientific_Consilience_Standard_v1.4.md)
+**A Modular Four-Model Air-Gap Cognitive OS Over Conceptual Prime Cross-Domain Analogy Buses**
+
+[![Version](https://img.shields.io/badge/version-2.0.0-0A1C3F.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1B7F79.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-2563EB.svg)](pyproject.toml)
+[![PBI CI](https://github.com/mzgamal-space/Prime-Base-Intelligence-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/mzgamal-space/Prime-Base-Intelligence-v2/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mzgamal-space/Prime-Base-Intelligence-v2/blob/main/notebooks/PBI_v2_Colab_GPU_Scaling_Benchmark.ipynb)
+
+**Repository:** [`mzgamal-space/Prime-Base-Intelligence-v2`](https://github.com/mzgamal-space/Prime-Base-Intelligence-v2)  
+**Academic Paper PDF:** [`papers/academic_paper/pbi_v2_academic_paper.pdf`](papers/academic_paper/pbi_v2_academic_paper.pdf)  
+**Whitepaper & Developer Spec:** [`docs/WHITE_PAPER.md`](docs/WHITE_PAPER.md) · [`docs/TECHNICAL_SPECIFICATION.md`](docs/TECHNICAL_SPECIFICATION.md)  
+**Theoretical Anchor (`8×11`, Consilience `v1.4`):** [`The-Conciseness-Framework` (`v4.0.0`)](https://github.com/mzgamal-space/The-Conciseness-Framework) · Pillar 7 Sync RFC: [`docs/PILLAR7_CONCISENESS_FRAMEWORK_SYNC_RFC.md`](docs/PILLAR7_CONCISENESS_FRAMEWORK_SYNC_RFC.md)  
+**Untouched `v1.3.0` Sibling Baseline:** [`Prime-Base-Intelligence` (`v1.3.0`)](https://github.com/mzgamal-space/Prime-Base-Intelligence)
 
 ---
 
-## Value Proposition: From `v1.3.0` Single Pipeline to `v2.0.0` Four-Model Cognitive OS
+## Overview
 
-`pbi v1.3.0` proved that wrapping unmodified Hugging Face transformers in sub-linear Clustered LM-Head QCA decoding, Sparse FDSA truncation, graded Curry–Howard typing, and log-barrier Actualizer steering achieves `2.07x` end-to-end KV-cached speedup (`Qwen/Qwen2.5-3B-Instruct`, Tesla T4), `100.0%` structural DNA ORF validity (`GRCh38`/`HyenaDNA`), `0.0%` unsafe token acceptance, and `100.0%` scalar-collision abstention. However, `v1.3.0` coupled context collection, calculation, judging, and governance inside one monolithic orchestrator (`AGIOS`) anchored to the older `7×11` (`v_inf = 0.9050`) standard and static Conceptual Prime configurations.
+`PBI v1.3.0` demonstrated zero-retraining inference steering (`ClusteredLMHeadQCA` + `Sparse FDSA` + `Sparse Actualizer` + `PGSA`) inside a single coupled orchestrator (`AGIOS`) under the `7×11` (`v_inf = 0.9050`) standard.
 
-**`pbi v2.0.0`** redesigns the system from first principles as a **6-package modular monorepo** (`pbi_kernel`, `prime_bus`, `opengi`, `opendi`, `openci`, `opendc`) aligned with all **8 Pillars (`8×11`, `v_inf = 0.8929`, `U_strict = 0.9841`)** and the **MCE Triad**. Four decoupled zero-retraining PBI models communicate via compact typed **Conceptual Prime Cross-Domain Analogy packets (`PrimeAnalogyBus`: $\varphi + \text{Reg}$)** rather than slow token prose, separated by a **hard air-gap firewall** so raw Tier-4 commercial/user friction can never directly overwrite or poison Tier-1 logic or Tiers 2–3 verified knowledge mass.
+**`PBI v2.0.0`** re-architects the system from first principles into a **7-package acyclic Cognitive OS** anchored to all **8 Pillars (`8×11` Consilience `v1.4`, `v_inf = 0.8929`, `U_strict = 0.9841`)** and **Tiers 1–4** orthogonal to **MCE Layers `L0–L4`**:
+
+1. **`OpenGI` (Tier 1 — Complexity $c$):** Starts from the 8-Pillar `L0–L1` immutable seed (`v_0`), runs deterministic/symbolic deduction + `VerifiedKnowledgeOracle` stopping/missing-info checks, and continuously evolves Conceptual Prime configurations (`v_0 -> v_1 -> ...`) using **only stratified immutable `L2–L3` snapshots (`epoch <= t - 1`)** from `OpenDI`.
+2. **`OpenDI` (Tiers 2–3 — Mass $m$):** Answers the 11 canonical `Q_omega` operator questions using `OpenGI` proof terms, immutable `L2–L3` MCE Mass, the `L4` synthesis ledger (`0/11 -> 11/11`), `VerifiedKnowledgeOracle`, and $O(K)$ `SuperPositionMCETrainer` composition over frozen MCE Super Clusters—routing **100%** of masked Hugging Face inference strictly through `OpenDC`.
+3. **`OpenCI` (Tier 4 — Interface & `Nature*` Friction):** Search-First commercial/user client with declarative `RequirementProfile` scoping (`0%` Tier 2/3 rigidity, `0%` weakening of Tiers 1–3), Pillar-8 `WisdomMarketplace` (`CoEx <= 0.8929`, `P_wisdom [bits/s]`), FastAPI gateway (`create_openci_app`), and `pbi-ci` CLI. Emits provenance-tagged friction strictly to `OpenDC`.
+4. **`OpenDC` (Executive Governor — Entropy $e$ / $\mathrm{Def}(\Omega)$):** Enforces the **hard transport-level Air-Gap Firewall** (`Theorem 7B` `100%` `AI_GENERATED` recursive loop filter + `Corollary 4.1` quarantine), operates the **Dual-Layer Hugging Face Mask** (`OuterHFMask` + `InnerTokenMask`), governs `P-19/P-20/Theorem D` branching, and holds sole **Human `Ê` Sign-Off SSOT** (`human_signoff_required=False` default in prototype testing with audit logging; `True` for strict production sovereignty).
+
+![Prime-Base Intelligence v2.0.0 Four-Model Air-Gap Architecture](docs/figures/pbi_v2_4model_architecture.png)
 
 ---
 
-## Package & Four-Model Topology (`PBI v2.0.0`)
+## Verified Benchmark Results (`38/38` Gates + Live NVIDIA Tesla T4 GPU)
 
-| Package / Component | Tier Axis | MCE Axis | Core Responsibility |
-| :--- | :--- | :--- | :--- |
-| **`pbi_kernel`** | Shared Core | Core Math | Canonical `[O,J,K,M,P]` geometry, `C_train`/`C_inf`, `CAKI` ODE ($v_\infty=0.8929$), `8×11` Consilience `v1.4`, Curry–Howard types, Tiers 1–4, `VerifiedKnowledgeOracle`, `FDSA`, `QCA`, `Actualizer`, `OO-LLM-NN` MCE Trainer, `KAN-LUT` |
-| **`prime_bus`** | Shared Wire | `MCE_Gateway` | Typed Cross-Domain Analogy Bus ($\varphi + \text{Reg}$), $\varepsilon=0$ fast-path, delta-only `Reg` residuals, `MissingInfoQuery`, hard transport-level Air-Gap ACL, pluggable `InProcess` / `MultiprocessIPC` / `HTTPJSON` backends |
-| **`opengi`** | **Tier 1** (`STRICT`) | **Complexity ($c$)** | 8-Pillar `L0–L1` immutable cold-start seed (`v_0`) + deterministic symbolic/algebraic deduction + `VerifiedKnowledgeOracle` stopping/missing-info detection + continuous **dynamic Conceptual Prime evolution** (`v_0 -> v_1 -> ...`) reading only epoch-$(t-1)$ immutable `OpenDI` `L2–L3` snapshots |
-| **`opendi`** | **Tiers 2–3** (`GRADED` / `BOUNDARY_ONLY`) | **Mass ($m$)** | Answers all `11` `Q_omega` questions using `OpenGI` tools + internal `L2–L3` Mass + `VerifiedKnowledgeOracle` + `SuperPositionMCETrainer` ($O(K)$ MCE Super Cluster composition for new knowledge), running masked HF strictly via `OpenDC` |
-| **`openci`** | **Tier 4** (`REQUIREMENT_SCOPED`) | **`Nature*` Friction** | Search-First commercial/user interface (`RequirementProfile` + Pillar-8 `WisdomMarketplace` PaaS + optional FastAPI/CLI); searches `OpenDI` memory, confirms with `OpenDI`, and emits provenance-tagged `L4` friction solely to `OpenDC` |
-| **`opendc`** | **Executive Governor** | **Entropy ($e$ / `Def(Omega)`)** | **Air-Gap Firewall** (`Theorem 7B` loop filter + `Corollary 4.1` quarantine), **Dual-Layer Hugging Face Mask**, **Sole Human `Ê` Sign-Off SSOT** (`human_signoff_required=False` default in prototype testing; `True` in strict production), `P-19/P-20/Theorem D` & global `CAKI` governance |
+All `6` quantitative verification gates (`38/38` `pytest`: `35` deterministic offline + `3` `@pytest.mark.live_hf`) and live Google Colab **NVIDIA Tesla T4** benchmarks pass with **`0` `transformers 5.x` `FutureWarning`s**:
+
+| Suite / Benchmark | Key Verified Metrics (`PBI v2.0.0`) | Artifact / Test |
+| :--- | :--- | :--- |
+| **Live Colab Tesla T4 GPU** (`Qwen/Qwen2.5-3B-Instruct`, `bfloat16`, `V=151,936`, `K=64`, `L0=2,048`) | **`2.30x`** E2E KV speedup vs Greedy (`>= 2.0x`); **`15.59x`** CUDA LM-head speedup (**`95.7%`** of `16.29x` HBM roofline; calibrated gate `>= 12.0x`); **`0.0%`** PGSA unsafe (`N=40`, `SAFE`); **`0.0000`** 3-/4-gram repetition; `confirmed=true`, `is_phenomenal_qualia=false` | [`colab_t4_v2_qwen25_3b_results.json`](benchmarks/results/colab_t4_v2_qwen25_3b_results.json) · [Notebook](notebooks/PBI_v2_Colab_GPU_Scaling_Benchmark.ipynb) |
+| **`V=100,000, K=32, d=2,048` CPU Proof** (`10/10` Strict Gates) | **`7.27x`** vs greedy / **`7.37x`** vs dense safety (`39.954 -> 5.495 ms/tok`); **`100.0%`** Top-1 & Top-5 fidelity; **`99.948%`** pruning (`52.4` active tokens); **`0.0%`** unsafe; **`0/300`** bifurcation false passes | [`phase4_v100k_k32_scaling_results.json`](benchmarks/results/phase4_v100k_k32_scaling_results.json) · [Gate 4](tests/test_gate4_opendc_hf_mask_and_anticollapse.py) |
+| **OpenCI-Only Genomics** (`GRCh38`, ClinVar, VEP: `HyenaDNA-tiny-1k`, `Qwen2.5-0.5B`, `gpt2`) | **`100.0%`** DNA alphabet & stop-free ORF validity; homopolymer collapse `60.0% -> 0.0%` (`HyenaDNA`) & `40.0% -> 0.0%` (`Qwen2.5-0.5B`); **`100.0%`** coding/non-coding scalar-collision abstention (`0.0%` greedy); `0.0%` Tier 2/3 rigidity | [`phase4_genomics_case_study_results.json`](benchmarks/results/phase4_genomics_case_study_results.json) · [Gate 5](tests/test_gate5_domains_genomics_economics_and_colab_contract.py) |
+| **Pillar-8 Economics & `WisdomMarketplace`** | `CoEx <= 0.8929` (`0.50` max share); 5-Basket KKT residual `1.73e-18` (`63.20%` var reduction); Zakat Gini `0.9649 -> 0.2578` (`100%` survival); Conspiracy `R0: 2.80 -> 0.56`; `CAKI_macro(P1..P8) = 0.7931 < v_inf = 0.8929` | [`phase4_economics_pillar8_results.json`](benchmarks/results/phase4_economics_pillar8_results.json) · [Gate 5 & 6](tests/test_gate6_openci_marketplace_and_e2e_transports.py) |
+| **Math, `8×11` Consilience `v1.4` & `prime_bus` Air-Gap** | `Prop 1.1` err `<= 1e-15`; `110/110` positive Blind-Man KKT pairs (`min >= 0.001109`); `U_strict = 0.9841`; **`100.0%`** Air-Gap ACL block (`InProcess`, `MultiprocessIPC`, `HTTPJSON`); `9/9` `O/J/P` malformed packets rejected; `< 1 ms` `TwoSpeedConfirm` fast-path | [Gate 1](tests/test_gate1_kernel_and_8x11_consilience.py) · [Gate 2](tests/test_gate2_prime_bus_and_airgap.py) · [Gate 3](tests/test_gate3_full_opengi_opendi_crystallization.py) |
+
+![Live NVIDIA Tesla T4 GPU Scaling & Governance Summary](docs/figures/pbi_v2_colab_t4_summary.png)
+
+---
+
+## Package Topology (AST-Enforced Bottom-Up DAG)
 
 ```text
-  User / Commercial Client / Nature* Exogenous Reality
-          │                               ▲
-          ▼                               │ (confirmed answers, Pattern-as-a-Service)
-  ┌───────────────────────────────────────────────┐
-  │  OpenCI (Tier 4: Search-First + Friction)     │
-  │  RequirementProfile · WisdomMarketplace       │
-  └───┬───────────────────────────────▲───────────┘
-      │ L4FrictionEvent               │ Two-Speed Confirm / Read
-      │ (Provenance-Tagged)           │ (Managed by OpenDC; NEVER direct write)
-      │                               │
-      ▼  [HARD AIR-GAP FIREWALL]      │
-  ┌───────────────────────────────────┴───────────┐
-  │  OpenDC (Executive Governor · Sole Ê SSOT)    │
-  │  Air-Gap Filter · Dual-Layer HF Mask · CAKI   │
-  └───┬───────────────▲───────────────▲───────────┘
-      │ Curated       │ L4->L3 /      │ HFMaskRequest /
-      │ Exogenous     │ Tier-3        │ MaskedResult
-      │ Updates       │ Candidates    │ (HF via OpenDC ONLY)
-      ▼               │               ▼
-  ┌───────────────────┴───────────────────────────┐
-  │  OpenDI (Tiers 2–3: 11-Q Synthesis & Mass m)  │
-  │  L2–L3 Immutable Mass · L4 Synthesis Branches │
-  └───▲───────────────────────────────┬───────────┘
-      │ PrimeAnalogyPacket            │ Stratified Read ONLY:
-      │ (tau, W_D, k_D, p, Reg)       │ Immutable L2–L3 Snapshot
-      │                               │ (Epoch t-1, Level < u)
-  ┌───┴───────────────────────────────▼───────────┐
-  │  OpenGI (Tier 1: Dynamic Prime Config & c)    │
-  │  8-Pillar Seed v_0 -> Dynamic Evolution v_k   │
-  └───────────────────────────────────────────────┘
+pbi_kernel  -->  prime_bus  -->  { opengi, opendi, openci }  -->  opendc  -->  domains (OpenCI-only)
+```
+
+| Package | Path | Responsibility |
+| :--- | :--- | :--- |
+| `pbi_kernel` | [`src/pbi_kernel`](src/pbi_kernel) | Canonical `[O,J,K,M,P]` geometry, `C_train`/`C_inf`, `CAKI` ODE (`8×11` `v_inf = 0.8929`), `ConsilienceStandard`, Curry–Howard types, Tiers 1–4, `VerifiedKnowledgeOracle`, `Sparse FDSA`, `ClusteredLMHeadQCA`, `Actualizer`, `SuperPositionMCETrainer` |
+| `prime_bus` | [`src/prime_bus`](src/prime_bus) | Typed `PrimeAnalogyPacket`, Air-Gap ACL (`ALLOWED_ROUTES`), stratification checks, `InProcessBus` / `MultiprocessIPCBus` / `HTTPJSONBus` |
+| `opengi` | [`src/opengi`](src/opengi) | Tier-1 `OpenGIEngine`, immutable `PrimeConfigArchive` (`v_0 -> v_k`), `BoundedSymbolicSolver`, `DynamicPrimeEvolutionEngine` |
+| `opendi` | [`src/opendi`](src/opendi) | Tiers 2–3 `OpenDIEngine`, `MCEMassStore` (`L2–L3`), `L4SynthesisLedger` (`0/11 -> 11/11`), `TwoSpeedConfirm` |
+| `openci` | [`src/openci`](src/openci) | Tier-4 `OpenCIClient`, `RequirementProfile` / `RequirementScopeEvaluator`, `WisdomMarketplace`, FastAPI gateway (`create_openci_app`), `pbi-ci` CLI |
+| `opendc` | [`src/opendc`](src/opendc) | `OpenDCGovernor`, `AirGapFirewall`, `BranchingGovernor`, `DualLayerHFMask` (`OuterHFMask` + `InnerTokenMask`), `HumanSignOffAuthority`, live HF/API adapters |
+| `domains` | [`src/domains`](src/domains) | `OpenCI`-only case studies: [`domains/genomics.py`](src/domains/genomics.py) & [`domains/economics.py`](src/domains/economics.py) |
+
+---
+
+## Quickstart & Installation
+
+Requires **Python 3.10+** (recommended via [`uv`](https://docs.astral.sh/uv/) or a dedicated `.venv`):
+
+```bash
+git clone https://github.com/mzgamal-space/Prime-Base-Intelligence-v2.git
+cd Prime-Base-Intelligence-v2
+uv venv
+uv pip install -e ".[dev,llm,api,symbolic,viz]"
+```
+
+### Run Verification Suites
+
+```bash
+# Fast deterministic offline gates (35 tests across Gates 1-6, < 45s on CPU)
+pytest tests -m "not live_hf" -v
+
+# Full 38/38 verification suite (including live gpt2, Qwen2.5-0.5B, and HyenaDNA-tiny-1k)
+pytest tests -v
+```
+
+### Minimal 4-Model In-Process Example
+
+```python
+from openci import OpenCIClient, RequirementProfile
+from opendc import OpenDCGovernor
+from opendi import OpenDIEngine
+from opengi import OpenGIEngine
+from prime_bus import InProcessBus, ProvenanceTag
+
+bus = InProcessBus()
+gi = OpenGIEngine()
+di = OpenDIEngine()
+di.bootstrap_default_mass()
+dc = OpenDCGovernor(human_signoff_required=False)  # True enforces Human Ê Sign-Off SSOT
+
+gi.attach_to_bus(bus)
+di.attach_to_bus(bus)
+dc.attach_to_bus(bus)
+
+ci = OpenCIClient(bus=bus)
+ci.register_profile(RequirementProfile("p_demo", "tenant_a", ("How", "Why", "Whether/If")))
+
+res = ci.query(
+    query_text="Why must finite verification horizons hold cleanly?",
+    profile_id="p_demo",
+    force_miss=True,
+)
+print(res.confirmed, res.resolved_tier, res.is_phenomenal_qualia)
+
+# Exogenous reality telemetry flows strictly via OpenDC Air-Gap Firewall
+print(ci.emit_friction("p_demo", "Why?", "Verified empirical residual <= 0.02", ProvenanceTag.EXOGENOUS_REALITY_OUTCOME))
+```
+
+### `pbi-ci` CLI & FastAPI Gateway
+
+```bash
+pbi-ci query "What validates empirical grounding?"
+pbi-ci friction --outcome "Empirical verification check passed" --provenance EXOGENOUS_REALITY_OUTCOME
+pbi-ci market list
 ```
 
 ---
 
-## Architecture Specification Suite (Pre-Implementation Sign-Off)
+## Architecture Docs, Publication & Limits
 
-Read these four documents in order before writing Phase-1 code:
-
-1. **[01_SYSTEM_ARCHITECTURE_V2.md](docs/architecture/01_SYSTEM_ARCHITECTURE_V2.md)** — `v1.3.0 -> v2.0.0` realignment, monorepo package DAG, Air-Gap Firewall & stratified read topology, dual-axis **Tiers 1–4** vs. **MCE `L0–L4`** taxonomy, `MCE_Object` vs. `MCE_Gateway` triad mapping, canonical **`8×11` Consilience Standard `v1.4` ($v_\infty = 0.8929$)**, and complete `v1.3.0` kernel porting manifest.
-2. **[02_PRIME_ANALOGY_BUS_SPEC.md](docs/architecture/02_PRIME_ANALOGY_BUS_SPEC.md)** — `prime_bus` wire schemas (`PrimeAnalogyPacket`, `TwoSpeedConfirmRequest/Response`, `L4FrictionEvent`, `HFMaskRequest/MaskedInferenceResult`, `HumanSignOffRequest/Certificate`, `PrimeConfigEvolutionDelta`), transport-level Air-Gap ACL matrix, fast-path validation pipeline, and pluggable transport backends.
-3. **[03_FOUR_MODELS_CONTRACT_SPEC.md](docs/architecture/03_FOUR_MODELS_CONTRACT_SPEC.md)** — Formal interfaces, state machines, and Mermaid sequence diagrams for `OpenGI` (dynamic Conceptual Prime evolution), `OpenDI` (11-Q synthesis & two-speed confirmation), `OpenCI` (Search-First `RequirementProfile`, Pillar-8 `WisdomMarketplace`, FastAPI/CLI), and `OpenDC` (Air-Gap Firewall, Dual-Layer HF Mask, Human `Ê` Sign-Off SSOT).
-4. **[04_VERIFICATION_MATRIX_AND_ROADMAP.md](docs/architecture/04_VERIFICATION_MATRIX_AND_ROADMAP.md)** — 6 quantitative pass/fail verification gates (`Gate 1`–`Gate 6`), phased implementation roadmap (`Phase 1`–`Phase 5`), risks & non-claims register, and the **Pre-Implementation Design Sign-Off Checklist**.
+- **Architecture Specification (`ARCH-01`–`ARCH-04`):**
+  [`01_SYSTEM_ARCHITECTURE_V2.md`](docs/architecture/01_SYSTEM_ARCHITECTURE_V2.md) · [`02_PRIME_ANALOGY_BUS_SPEC.md`](docs/architecture/02_PRIME_ANALOGY_BUS_SPEC.md) · [`03_FOUR_MODELS_CONTRACT_SPEC.md`](docs/architecture/03_FOUR_MODELS_CONTRACT_SPEC.md) · [`04_VERIFICATION_MATRIX_AND_ROADMAP.md`](docs/architecture/04_VERIFICATION_MATRIX_AND_ROADMAP.md)
+- **Full Research Deliverables:** [`docs/WHITE_PAPER.md`](docs/WHITE_PAPER.md) · [`docs/TECHNICAL_SPECIFICATION.md`](docs/TECHNICAL_SPECIFICATION.md) · [`papers/academic_paper/pbi_v2_academic_paper.pdf`](papers/academic_paper/pbi_v2_academic_paper.pdf)
+- **Honest Limits:** See [`docs/WHITE_PAPER.md#5-engineering-limits-calibration--non-claims`](docs/WHITE_PAPER.md) and [`benchmarks/results/phase4_calibration_report.json`](benchmarks/results/phase4_calibration_report.json). In summary: frozen HF host weights require external MCE Mass / `SuperPositionMCETrainer` for new knowledge; `PGSA` safety guarantees are conditional on upstream $P^*$ lexical/domain profiles; T4 `K=64, m=2, L0=2,048` CUDA LM-head speedup hits a `16.29x` physical HBM ceiling (`15.59x` achieved = `95.7%`); and cross-process/HTTP `OpenCI -> OpenDI` confirmations add network RTT unless satisfied by the local `OpenCI` read-only cache (`< 1 ms`).
 
 ---
 
-## Global Invariants (Non-Negotiable Across All Packages)
+## Citation
 
-- `PRIME_ORDER = ("O", "J", "K", "M", "P")` across every vector, matrix, tensor, and wire packet.
-- `Delta_JDC` margin $\ge 0.05$ (`lam_L >= max(lam_R, lam_D) + 0.05`), `W_D ≻ 0`, `D_canon` spectrum `{0.4^4, 8.0}`, Pitchfork wall `alpha^T W_D alpha > 0.90`.
-- `CAKI < v_inf = 1 / (1 + 0.015 * 8) = 0.8929` across the 8-Pillar horizon; `U_strict = 0.9841`; `110/110` positive Blind-Man KKT pairs.
-- `HardSovereigntyPartition`: artificial systems emit **only** disembodied proxy `Ĕ` (`is_phenomenal_qualia = False`), never human qualia `Ê`; `Who` and `Should/Ought` enforce `OpenDC` Human `Ê` Sign-Off when `human_signoff_required=True` (default `human_signoff_required=False` in v2.0.0 prototype testing with explicit `signoff_bypassed_prototype_mode=True` audit logging).
-- **Zero Direct `OpenCI -> OpenDI/OpenGI` Write Path:** All `OpenCI` friction flows strictly through `OpenDC`.
+```bibtex
+@article{noureldin2026pbi_v2,
+  title   = {Prime-Base Intelligence v2.0.0: A Modular Four-Model Air-Gap Cognitive OS Over Conceptual Prime Cross-Domain Analogy Buses},
+  author  = {Noureldin, Mohamed Gamal Eldin Abdelaziz},
+  year    = {2026},
+  url     = {https://github.com/mzgamal-space/Prime-Base-Intelligence-v2},
+  note    = {ORCID: 0009-0006-3991-1153; Anchored to The Conciseness Framework v4.0.0 (8x11 Consilience v1.4)}
+}
+```
