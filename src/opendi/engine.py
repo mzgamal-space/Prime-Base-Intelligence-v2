@@ -47,11 +47,13 @@ from prime_bus.errors import BusRouteNotFoundError, BusValidationError
 from prime_bus.schemas import (
     BusEndpoint,
     BusEnvelope,
+    CuratedTurnPush,
     EscalationSynthRequest,
     EscalationSynthResponse,
     HFMaskRequest,
     HumanSignOffCertificate,
     HumanSignOffRequest,
+    L3SnapshotItem,
     L3SnapshotRequest,
     L3SnapshotResponse,
     L4FrictionEvent,
@@ -62,6 +64,7 @@ from prime_bus.schemas import (
     PeriodicGrammarConstraint,
     PrimeAnalogyPacket,
     PrimeConfigEvolutionDelta,
+    ProvenanceTag,
     TwoSpeedConfirmRequest,
     TwoSpeedConfirmResponse,
 )
@@ -127,6 +130,11 @@ class L4PromotionOutcome:
     signoff_request: Optional[HumanSignOffRequest]
     signoff_certificate: Optional[HumanSignOffCertificate]
     blockers: Tuple[str, ...] = ()
+    archived_l3_ids: Tuple[str, ...] = ()
+    opengi_verified: bool = True
+    opengi_packet: Optional[PrimeAnalogyPacket] = None
+    crystallized_item: Optional[L3SnapshotItem] = None
+    crystallized_packet: Optional[PrimeAnalogyPacket] = None
 
 
 class OpenDIEngine:
@@ -624,6 +632,71 @@ class OpenDIEngine:
     def export_immutable_l3_snapshot(self, up_to_epoch: Optional[int] = None) -> L3SnapshotResponse:
         return self.mass_store.export_immutable_l3_snapshot(up_to_epoch=up_to_epoch)
 
+    def _verify_candidate_with_opengi(
+        self,
+        candidate_sig: DomainTypeSignature,
+        eff_bus: Optional[PrimeBusTransport],
+    ) -> Tuple[bool, Optional[PrimeAnalogyPacket], Optional[str]]:
+        if eff_bus is None:
+            return True, None, None
+        w_diag = tuple(float(5.0 * max(v, 1e-4)) for v in candidate_sig.prime_profile)
+        probe_pkt = PrimeAnalogyPacket(
+            packet_id=f"pkt_gi_verify_{uuid.uuid4().hex[:8]}",
+            kind=MessageKind.ANALOGY_TRANSPORT_REQ,
+            source=BusEndpoint.OPENDI,
+            target=BusEndpoint.OPENGI,
+            epoch_id=self.mass_store.current_l3_epoch,
+            universe_level=candidate_sig.universe_level,
+            domain_id=candidate_sig.domain_id,
+            prime_profile=candidate_sig.prime_profile,
+            conservation_class=candidate_sig.conservation_class,
+            constraints_present=tuple(sorted(str(c) for c in candidate_sig.constraints)),
+            reg_residuals=(),
+            step_budget=candidate_sig.step_budget,
+            min_delta_t=candidate_sig.min_delta_t,
+            W_D_diag=(w_diag[0], w_diag[1], w_diag[2], w_diag[3], w_diag[4]),
+            W_D_full=None,
+            k_D=0.38,
+            D_H=float(np.log(1000.0) / np.log(1.0 / 0.38)),
+            epsilon=0.0,
+            transport_status=TransportStatus.EXACT_TRANSPORT,
+            mce_gateway=MCEGatewayMetrics(
+                mass_m=float(max(1, len(candidate_sig.constraints))),
+                complexity_c=float(candidate_sig.universe_level + 1),
+                entropy_def_omega=0.02,
+                caki_snapshot=0.80,
+            ),
+            proof_ref_id=None,
+            prime_config_version="v0",
+        )
+        try:
+            gi_resp = eff_bus.send(
+                BusEnvelope(
+                    source=BusEndpoint.OPENDI,
+                    target=BusEndpoint.OPENGI,
+                    kind=MessageKind.ANALOGY_TRANSPORT_REQ,
+                    payload=probe_pkt,
+                )
+            )
+            if isinstance(gi_resp, PrimeAnalogyPacket):
+                admissible = gi_resp.transport_status in (
+                    TransportStatus.EXACT_TRANSPORT,
+                    TransportStatus.GRADED_TRANSPORT,
+                    TransportStatus.BOUNDARY_ONLY_PASS,
+                )
+                blocker = (
+                    None
+                    if admissible
+                    else (
+                        f"OpenGI Tier-1 verification rejected candidate '{candidate_sig.domain_id}' "
+                        f"({gi_resp.transport_status.value}, eps={gi_resp.epsilon:.4f})."
+                    )
+                )
+                return admissible, gi_resp, blocker
+        except BusRouteNotFoundError:
+            return True, None, None
+        return True, None, None
+
     def propose_l4_promotion(
         self,
         branch_id: str,
@@ -632,19 +705,27 @@ class OpenDIEngine:
         bus: Optional[PrimeBusTransport] = None,
         l3_reference_caki: Optional[float] = None,
         human_signoff_required: Optional[bool] = None,
+        human_signoff_present: Optional[bool] = None,
+        verify_with_opengi: bool = True,
     ) -> L4PromotionOutcome:
         """
         Propose L4 -> L3 crystallization after enforcing:
           1. All 11/11 Q_omega operators fulfilled with Phi_comp & L4 CAKI > L3 CAKI
           2. Zero unresolved Reg residual obligations (candidate_sig -> target_l3_sig)
-          3. Explicit OpenDC Human Ê Sign-Off Certificate (respecting OpenDC signoff policy)
+          3. Tier-1 OpenGI verification of candidate signature when OpenGI is attached
+          4. Explicit OpenDC Human Ê Sign-Off Certificate (respecting OpenDC signoff policy)
         """
         eff_bus = bus or self._bus
         br = self.branches.get_or_create_branch(branch_id=branch_id, domain=target_l3_sig.domain_id)
+        eff_l3_ref = (
+            float(l3_reference_caki)
+            if l3_reference_caki is not None
+            else self.mass_store.get_active_l3_max_caki(target_l3_sig.domain_id)
+        )
 
         # Pre-check 11/11 and CAKI without premature sign-off failure so blockers stay accurate
         pre_readiness = br.session.check_l4_promotion_readiness(
-            l3_reference_caki=l3_reference_caki,
+            l3_reference_caki=eff_l3_ref,
             l3_caki_floor=self.branches.l3_caki_floor,
             branch_caki=br.caki,
             branch_def_omega=br.def_omega,
@@ -663,6 +744,13 @@ class OpenDIEngine:
             structural_blockers.append(
                 f"Target L3 signature ill-formed ({tgt_status.value if tgt_status else 'INVALID'}): {'; '.join(tgt_msgs)}"
             )
+
+        opengi_verified = True
+        opengi_pkt: Optional[PrimeAnalogyPacket] = None
+        if verify_with_opengi and wf_ok:
+            opengi_verified, opengi_pkt, gi_blocker = self._verify_candidate_with_opengi(candidate_sig, eff_bus)
+            if gi_blocker is not None:
+                structural_blockers.append(gi_blocker)
 
         reg_transport: Optional[TransportResult] = None
         if wf_ok and tgt_ok:
@@ -712,6 +800,9 @@ class OpenDIEngine:
                 signoff_request=None,
                 signoff_certificate=None,
                 blockers=all_b,
+                archived_l3_ids=(),
+                opengi_verified=opengi_verified,
+                opengi_packet=opengi_pkt,
             )
 
         digest_src = json.dumps(
@@ -750,17 +841,25 @@ class OpenDIEngine:
                 cert = out_cert
 
         eff_signoff_req = True if human_signoff_required is None else bool(human_signoff_required)
-        signoff_present = bool(cert is not None and cert.approved and cert.signed_payload_digest == digest)
+        cert_approved = bool(cert is not None and cert.approved and cert.signed_payload_digest == digest)
+        if human_signoff_present is False:
+            signoff_present = False
+            eff_signoff_req = True
+        else:
+            signoff_present = cert_approved or bool(human_signoff_present)
+            if cert is not None and human_signoff_required is None:
+                eff_signoff_req = not cert.signoff_bypassed_prototype_mode
+
         final_readiness = br.session.check_l4_promotion_readiness(
-            l3_reference_caki=l3_reference_caki,
+            l3_reference_caki=eff_l3_ref,
             l3_caki_floor=self.branches.l3_caki_floor,
             branch_caki=br.caki,
             branch_def_omega=br.def_omega,
             human_signoff_present=signoff_present,
-            human_signoff_required=eff_signoff_req if cert is None else (not cert.signoff_bypassed_prototype_mode),
+            human_signoff_required=eff_signoff_req,
         )
 
-        if not final_readiness.ready or (cert is not None and not cert.approved):
+        if not final_readiness.ready or (cert is not None and not cert.approved) or (human_signoff_present is False):
             extra = [cert.notes] if (cert is not None and not cert.approved and cert.notes) else []
             return L4PromotionOutcome(
                 promoted=False,
@@ -772,6 +871,9 @@ class OpenDIEngine:
                 signoff_request=so_req,
                 signoff_certificate=cert,
                 blockers=tuple(list(final_readiness.blockers) + extra),
+                archived_l3_ids=(),
+                opengi_verified=opengi_verified,
+                opengi_packet=opengi_pkt,
             )
 
         next_ep = self.mass_store.current_l3_epoch + 1
@@ -814,7 +916,7 @@ class OpenDIEngine:
             ),
             prime_config_version="v1",
         )
-        self.mass_store.crystallize_l3_anchor(
+        cryst_obj = self.mass_store.crystallize_l3_anchor(
             mce_id=mce_id,
             domain=target_l3_sig.domain_id,
             coord=np.asarray(target_l3_sig.prime_profile, dtype=np.float64),
@@ -826,8 +928,22 @@ class OpenDIEngine:
             content=f"Promoted L3 anchor from L4 branch '{branch_id}' (11/11 Q_omega verified).",
             packet=new_pkt,
         )
+        archived_ids = self.mass_store._last_archived_ids
         br.promoted_l3_id = mce_id
         self._sync_mce_trainer()
+        cryst_item = L3SnapshotItem(
+            mce_id=cryst_obj.mce_id,
+            layer=int(cryst_obj.layer),
+            domain=cryst_obj.domain,
+            epoch_id=int(cryst_obj.epoch_id),
+            mass=float(cryst_obj.mass),
+            complexity=float(cryst_obj.complexity),
+            prime_profile=target_l3_sig.prime_profile,
+            def_omega=float(cryst_obj.def_omega),
+            caki=float(cryst_obj.caki),
+            schema_hash=self.mass_store.get_schema_hash(mce_id) or new_pkt.schema_hash,
+            content=cryst_obj.content,
+        )
         return L4PromotionOutcome(
             promoted=True,
             branch_id=branch_id,
@@ -838,6 +954,11 @@ class OpenDIEngine:
             signoff_request=so_req,
             signoff_certificate=cert,
             blockers=(),
+            archived_l3_ids=archived_ids,
+            opengi_verified=opengi_verified,
+            opengi_packet=opengi_pkt,
+            crystallized_item=cryst_item,
+            crystallized_packet=new_pkt,
         )
 
     def attach_to_bus(self, bus: PrimeBusTransport) -> None:
@@ -857,8 +978,204 @@ class OpenDIEngine:
             return self.confirm_hit(payload)
 
         if kind == MessageKind.CURATED_UPDATE_PUSH:
+            if isinstance(payload, CuratedTurnPush):
+                ev_in = payload.event
+                if ev_in.provenance == ProvenanceTag.AI_GENERATED or ev_in.synthetic_lineage_id is not None:
+                    raise BusValidationError(
+                        "Theorem 7B defense-in-depth inside OpenDI: cannot ingest AI_GENERATED or synthetic lineage event."
+                    )
+                br = self.branches.get_or_create_branch(branch_id=payload.branch_id, domain=payload.domain_id)
+                v = payload.judge_verdict
+                if payload.record_as_turn:
+                    grounded = ev_in.provenance in (
+                        ProvenanceTag.EXOGENOUS_REALITY_OUTCOME,
+                        ProvenanceTag.TOOL_MEASUREMENT,
+                    )
+                    q_ops = ev_in.active_operators or ("What",)
+                    self.branches.record_turn(
+                        branch_id=payload.branch_id,
+                        query=ev_in.query_text,
+                        response_text=ev_in.observed_outcome,
+                        query_operators=q_ops,
+                        answer_operator=v.answer_operator,
+                        order_score=v.order_score,
+                        knowledge_score=v.knowledge_score,
+                        chi_contra=v.chi_contra,
+                        resolves_prior_contradiction=v.resolves_prior_contradiction,
+                        external_grounded=grounded,
+                        domain=payload.domain_id,
+                        worker_pid=v.worker_pid,
+                        rationale=v.rationale,
+                    )
+                if not payload.quarantined:
+                    br.curated_events.append(ev_in)
+
+                ev_active = br.session.evaluate(scope="active_conversation")
+                ev_full = br.session.evaluate(scope="full_11_operators")
+
+                opengi_verified = True
+                opengi_status = "EXACT_TRANSPORT"
+                opengi_residuals: Tuple[str, ...] = ()
+                if payload.candidate_packet is not None and self._bus is not None:
+                    try:
+                        gi_resp = self._bus.send(
+                            BusEnvelope(
+                                source=BusEndpoint.OPENDI,
+                                target=BusEndpoint.OPENGI,
+                                kind=MessageKind.ANALOGY_TRANSPORT_REQ,
+                                payload=payload.candidate_packet,
+                            )
+                        )
+                        if isinstance(gi_resp, PrimeAnalogyPacket):
+                            opengi_verified = gi_resp.transport_status in (
+                                TransportStatus.EXACT_TRANSPORT,
+                                TransportStatus.GRADED_TRANSPORT,
+                                TransportStatus.BOUNDARY_ONLY_PASS,
+                            )
+                            opengi_status = gi_resp.transport_status.value
+                            opengi_residuals = gi_resp.reg_residuals
+                    except BusRouteNotFoundError:
+                        pass
+
+                promoted = False
+                crystallized_id: Optional[str] = None
+                archived_ids: Tuple[str, ...] = ()
+                blockers: Tuple[str, ...] = ()
+                caki_dom_ok = False
+                signoff_approved = False
+                evolved_version: Optional[str] = None
+                evolved_ids: List[str] = []
+                ro_item: Optional[L3SnapshotItem] = None
+                ro_pkt: Optional[PrimeAnalogyPacket] = None
+
+                if payload.auto_promote_l4 and not payload.quarantined:
+                    ref_pkt = (
+                        payload.candidate_packet
+                        or self.mass_store.get_packet(f"l3_{payload.domain_id}")
+                        or self.mass_store.get_packet(f"l2_{payload.domain_id}")
+                    )
+                    if ref_pkt is not None:
+                        cand_sig = DomainTypeSignature(
+                            domain_id=payload.domain_id,
+                            prime_profile=ref_pkt.prime_profile,
+                            universe_level=ref_pkt.universe_level,
+                            conservation_class=ref_pkt.conservation_class,
+                            constraints=frozenset(
+                                StructuralConstraint(s.lstrip("~").strip(), not s.strip().startswith("~"))
+                                for s in ref_pkt.constraints_present
+                                if s.strip()
+                            ),
+                            step_budget=ref_pkt.step_budget,
+                            min_delta_t=ref_pkt.min_delta_t,
+                        )
+                    else:
+                        cand_sig = DomainTypeSignature(
+                            domain_id=payload.domain_id,
+                            prime_profile=(0.24, 0.44, 0.14, 0.12, 0.06),
+                            universe_level=1,
+                            conservation_class=ConservationClass.DEDUCTIVE_LOGICAL,
+                            constraints=frozenset(
+                                {
+                                    StructuralConstraint("non_contradiction_invariant", True),
+                                    StructuralConstraint("empirical_grounding", True),
+                                    StructuralConstraint("falsifiable_claim", True),
+                                }
+                            ),
+                        )
+
+                    if payload.target_l3_packet is not None:
+                        tp = payload.target_l3_packet
+                        tgt_sig = DomainTypeSignature(
+                            domain_id=payload.domain_id,
+                            prime_profile=tp.prime_profile,
+                            universe_level=tp.universe_level,
+                            conservation_class=tp.conservation_class,
+                            constraints=frozenset(
+                                StructuralConstraint(s.lstrip("~").strip(), not s.strip().startswith("~"))
+                                for s in tp.constraints_present
+                                if s.strip()
+                            ),
+                            step_budget=tp.step_budget,
+                            min_delta_t=tp.min_delta_t,
+                        )
+                    else:
+                        tgt_sig = cand_sig
+
+                    promo = self.propose_l4_promotion(
+                        branch_id=payload.branch_id,
+                        candidate_sig=cand_sig,
+                        target_l3_sig=tgt_sig,
+                        bus=self._bus,
+                        l3_reference_caki=payload.l3_reference_caki,
+                        human_signoff_present=payload.human_signoff_present,
+                        verify_with_opengi=True,
+                    )
+                    promoted = promo.promoted
+                    crystallized_id = promo.crystallized_mce_id
+                    archived_ids = promo.archived_l3_ids
+                    blockers = promo.blockers
+                    caki_dom_ok = promo.readiness.caki_dominance_ok
+                    signoff_approved = bool(
+                        promo.signoff_certificate is not None and promo.signoff_certificate.approved
+                    ) or bool(payload.human_signoff_present is True and promo.promoted)
+                    if not promo.opengi_verified:
+                        opengi_verified = False
+                        if promo.opengi_packet is not None:
+                            opengi_status = promo.opengi_packet.transport_status.value
+                            opengi_residuals = promo.opengi_packet.reg_residuals
+                    ro_item = promo.crystallized_item
+                    ro_pkt = promo.crystallized_packet
+
+                    if promoted and payload.auto_evolve_opengi and self._bus is not None:
+                        try:
+                            snap = self.export_immutable_l3_snapshot(up_to_epoch=self.mass_store.current_l3_epoch)
+                            gi_evo = self._bus.send(
+                                BusEnvelope(
+                                    source=BusEndpoint.OPENDI,
+                                    target=BusEndpoint.OPENGI,
+                                    kind=MessageKind.L3_SNAPSHOT_READ_RESP,
+                                    payload=snap,
+                                    current_synthesis_epoch=self.mass_store.current_synthesis_epoch,
+                                )
+                            )
+                            if isinstance(gi_evo, dict):
+                                evolved_version = gi_evo.get("latest_version")
+                                evolved_ids = list(gi_evo.get("evolutions", []))
+                        except BusRouteNotFoundError:
+                            pass
+
+                return {
+                    "accepted": not payload.quarantined,
+                    "branch_id": br.branch_id,
+                    "curated_count": len(br.curated_events),
+                    "fulfilled_count": ev_full.fulfilled_count,
+                    "missing_operators": tuple(ev_full.unfulfilled_operators),
+                    "phi_comp_certified": ev_active.phi_comp_certified,
+                    "full_11op_certified": ev_full.full_11op_certified,
+                    "u_strict": ev_active.u_strict,
+                    "u_graded": ev_active.u_graded,
+                    "chi_contra": ev_active.chi_contra,
+                    "c_friction": ev_active.c_friction,
+                    "conversation_caki": ev_active.conversation_caki,
+                    "branch_caki": br.caki,
+                    "caki_dominance_ok": caki_dom_ok,
+                    "signoff_approved": signoff_approved,
+                    "opengi_verified": opengi_verified,
+                    "opengi_transport_status": opengi_status,
+                    "opengi_reg_residuals": opengi_residuals,
+                    "promoted_l4_to_l3": promoted,
+                    "crystallized_mce_id": crystallized_id,
+                    "new_l3_epoch": self.mass_store.current_l3_epoch,
+                    "archived_l3_ids": archived_ids,
+                    "promotion_blockers": blockers,
+                    "opengi_evolved_to_version": evolved_version,
+                    "opengi_evolutions": tuple(evolved_ids),
+                    "promoted_readonly_item": ro_item,
+                    "promoted_readonly_packet": ro_pkt,
+                }
+
             if not isinstance(payload, L4FrictionEvent):
-                raise BusValidationError("CURATED_UPDATE_PUSH expects L4FrictionEvent payload.")
+                raise BusValidationError("CURATED_UPDATE_PUSH expects L4FrictionEvent or CuratedTurnPush payload.")
             br = self.ingest_curated_exogenous_update(
                 push_cert_id=f"opendc_{payload.event_id}",
                 curated_event=payload,

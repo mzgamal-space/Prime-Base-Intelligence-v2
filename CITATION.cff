@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Prime-Base Intelligence (PBI v2.0.0): Modular Four-Model Cognitive OS with Conceptual Prime Cross-Domain Analogy Bus"
+title: "Prime-Base Intelligence (PBI v2.1.0): Modular Four-Model Cognitive OS with Air-Gapped Consilience Promotion"
 message: "If you use this software, architecture specification, benchmark suite, or accompanying papers, please cite them using the metadata below."
 type: software
 authors:
@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/mzgamal-space/Prime-Base-Intelligence-v2"
 url: "https://github.com/mzgamal-space/Prime-Base-Intelligence-v2"
 license: MIT
-version: "2.0.0"
-date-released: "2026-12-29"
+version: "2.1.0"
+date-released: "2026-12-30"
 preferred-citation:
   type: article
   title: "Prime-Base Intelligence v2.0.0: A Modular Four-Model Air-Gap Cognitive OS Over Conceptual Prime Cross-Domain Analogy Buses"

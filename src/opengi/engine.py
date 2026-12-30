@@ -71,6 +71,7 @@ class OpenGIEngine:
             solver=self.solver,
             regularizer=self.regularizer,
         )
+        self._bus: Optional[PrimeBusTransport] = None
         if auto_bootstrap:
             self.bootstrap_eight_pillars()
 
@@ -270,6 +271,7 @@ class OpenGIEngine:
         return MCEGatewayMetrics(mass_m=1.0, complexity_c=1.0, entropy_def_omega=0.1, caki_snapshot=0.5)
 
     def attach_to_bus(self, bus: PrimeBusTransport) -> None:
+        self._bus = bus
         bus.subscribe(BusEndpoint.OPENGI, self.handle_bus_envelope)
 
     def handle_bus_envelope(self, envelope: BusEnvelope) -> Any:
@@ -280,7 +282,7 @@ class OpenGIEngine:
         payload = envelope.payload
 
         if kind == MessageKind.L3_SNAPSHOT_READ_RESP:
-            deltas, reqs, certs = self.evolve_from_l3_snapshot(payload)
+            deltas, reqs, certs = self.evolve_from_l3_snapshot(payload, bus=self._bus)
             return {
                 "latest_version": self.archive.latest_version_id,
                 "evolutions": [d.evolution_id for d in deltas],

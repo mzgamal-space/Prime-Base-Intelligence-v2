@@ -1,6 +1,6 @@
-# Prime-Base Intelligence (`PBI v2.0.0`) — Developer Technical Specification
+# Prime-Base Intelligence (`PBI v2.1.0`) — Developer Technical Specification
 
-**Version:** `2.0.0` · **Date:** `2026-12-29` · **License:** MIT / CC BY 4.0  
+**Version:** `2.1.0` · **Date:** `2026-12-30` · **License:** MIT / CC BY 4.0  
 **Related Spec Docs:** [`01_SYSTEM_ARCHITECTURE_V2.md`](architecture/01_SYSTEM_ARCHITECTURE_V2.md) · [`02_PRIME_ANALOGY_BUS_SPEC.md`](architecture/02_PRIME_ANALOGY_BUS_SPEC.md) · [`03_FOUR_MODELS_CONTRACT_SPEC.md`](architecture/03_FOUR_MODELS_CONTRACT_SPEC.md) · [`04_VERIFICATION_MATRIX_AND_ROADMAP.md`](architecture/04_VERIFICATION_MATRIX_AND_ROADMAP.md)
 
 ---
@@ -23,7 +23,7 @@ Every import edge under `src/` is checked via AST parsing in [`tests/test_gate5_
 
 ## 2. Package Reference (`src/`)
 
-### 2.1 `pbi_kernel` (`__version__ == "2.0.0"`)
+### 2.1 `pbi_kernel` (`__version__ == "2.1.0"`)
 Pure mathematical, type-theoretic, consilience, neural super-cluster, and decoding primitives:
 - **Five Primes & Geometry (`primes.py`):** Canonical `PRIME_ORDER = ("O", "J", "K", "M", "P")`, `PrimeVector`, `EQUILIBRIUM_ALPHA`, `D_canon` (`{0.4^4, 8.0}`), `check_dual_condition_bifurcation` ($\lambda_{\min}(D^{(D)}) > 0 \wedge \boldsymbol{\alpha}^\top W_D \boldsymbol{\alpha} > 0.90$), `pullback_b_cost`.
 - **Log-Barrier & Simplex (`cost_functional.py`):** `C_train`, `C_inf`, `CostMode`, `proj_jdc_simplex` ($\Delta_{\mathrm{JDC}}$ margin $\ge 0.05$), `tie_weights_3_to_5`.
@@ -35,7 +35,7 @@ Pure mathematical, type-theoretic, consilience, neural super-cluster, and decodi
 - **Safety (`safety.py`):** `PGSASafetyStack`, `DIEPTState`, `HardSovereigntyPartition` (`Ê` human vs. `Ĕ` proxy).
 
 ### 2.2 `prime_bus` (Analogy Bus & Air-Gap Transport)
-- **Wire Payloads (`schemas.py`):** `BusEndpoint` (`OPENGI`, `OPENDI`, `OPENCI`, `OPENDC`), `ProvenanceTag` (`L0_L1_AXIOM`, `PEER_REVIEW_CORPUS`, `EXOGENOUS_REALITY_OUTCOME`, `USER_REQUIREMENT_TELEMETRY`, `HUMAN_SIGNOFF_CERT`, `AI_GENERATED`), `PrimeAnalogyPacket` (deterministic `schema_hash`, `prime_profile`, `W_D_diag`, `k_D`, `D_H`, `epsilon`, `reg_residuals`, `mce_gateway` with $(m, c, e, \text{caki})$), `TwoSpeedConfirmRequest/Response`, `L4FrictionEvent`, `HFMaskRequest/MaskedInferenceResult`, `HumanSignOffRequest/Certificate`, `PrimeConfigEvolutionDelta`, `MissingInfoQuery/OracleVerificationResponse`, `PeriodicGrammarConstraint`, `L3SnapshotRequest/Response`.
+- **Wire Payloads (`schemas.py`):** `BusEndpoint` (`OPENGI`, `OPENDI`, `OPENCI`, `OPENDC`), `ProvenanceTag` (`L0_L1_AXIOM`, `PEER_REVIEW_CORPUS`, `EXOGENOUS_REALITY_OUTCOME`, `USER_REQUIREMENT_TELEMETRY`, `HUMAN_SIGNOFF_CERT`, `AI_GENERATED`), `PrimeAnalogyPacket` (deterministic `schema_hash`, `prime_profile`, `W_D_diag`, `k_D`, `D_H`, `epsilon`, `reg_residuals`, `mce_gateway` with $(m, c, e, \text{caki})$), `TwoSpeedConfirmRequest/Response`, `L4FrictionEvent` (including optional promotion/judge flags), `ConsilienceJudgeVerdict`, `CuratedTurnPush`, `HFMaskRequest/MaskedInferenceResult`, `HumanSignOffRequest/Certificate`, `PrimeConfigEvolutionDelta`, `MissingInfoQuery/OracleVerificationResponse`, `PeriodicGrammarConstraint`, `L3SnapshotRequest/Response`.
 - **Hard Air-Gap ACL (`acl.py`):** Enforces `ALLOWED_ROUTES` at transport dispatch: **0 direct `OPENCI -> OPENDI` or `OPENCI -> OPENGI` write routes** (raising `BusAirGapViolationError`), rejects scalar collisions via structural type checks, rejects malformed `O/J/P` packets (`validate_prime_analogy_packet`), and verifies `OpenGI` stratified reads (`epoch <= t - 1`, `level < u`).
 - **Backends (`transport.py`):** `InProcessBus` (`< 1 ms` confirmation), `MultiprocessIPCBus` (isolated OS worker processes), `HTTPJSONBus` (network JSON transport).
 
@@ -47,7 +47,8 @@ Pure mathematical, type-theoretic, consilience, neural super-cluster, and decodi
 - **`OpenDIEngine` (`engine.py`, `mass_store.py`, `synthesis_branches.py`):** Stores immutable verified `L2–L3` anchors (`MCEMassStore`) and mutable exploratory `L4SynthesisLedger` (`0/11 -> 11/11` operator progression). Handles `TwoSpeedConfirm` (`FAST_PATH_EXACT` when `epsilon == 0` and `schema_hash` matches), triggers `O(K)` `SuperPositionMCETrainer` on novel knowledge, and escalates generative HF steps strictly via `OpenDC` (`HFMaskRequest`). `propose_l4_promotion` requires `11/11` operators + `L4 CAKI > L3 CAKI` + `Reg` closure + `OpenDC` governor approval (including Human `Ê` Sign-Off when enabled).
 
 ### 2.5 `opendc` (Executive Governor, Air-Gap Firewall & Dual-Layer HF Mask)
-- **`OpenDCGovernor` (`governor.py`):** Central bus coordinator attaching `AirGapFirewall`, `BranchingGovernor`, `HumanSignOffAuthority`, and `DualLayerHFMask`.
+- **`OpenDCGovernor` (`governor.py`, `consilience_judge.py`):** Central bus coordinator attaching `AirGapFirewall`, `BranchingGovernor`, `HumanSignOffAuthority`, `DualLayerHFMask`, and the `BackgroundConsilienceExecutor` (`ConsilienceLLMJudge`, `HuggingFaceConsilienceJudge`, `APIConsilienceJudge`, `DeterministicTestMockJudge`, `ConsilienceRouter`, `strict_live_judge=True` enforcement, separate `spawn` process pool, `flush_background()`).
+- **Closed-Loop Promotion (`v2.1.0`):** `OpenCIClient.promote_observation(...)` routes `L4FrictionEvent(record_as_turn=True)` strictly to `OpenDC`; `OpenDC` quarantines `Theorem 7B` / `Corollary 4.1` defects and scores clean observations with the background Consilience Judge -> forwards `CuratedTurnPush` to `OpenDI` -> advances `L4` `0/11 -> 11/11` -> verifies candidates against `OpenGI` -> crystallizes immutable `L3` anchors while archiving superseded `L3` anchors -> pushes stratified `epoch <= t - 1` snapshots to `OpenGI` (`v_k -> v_{k+1}`) -> returns `ReadOnlyMemoryEntry` projections so `OpenCI.sync_promoted_entry(...)` achieves `< 1 ms` `FAST_PATH_EXACT` cache hits.
 - **`AirGapFirewall` (`airgap_firewall.py`):** Blocks 100% of `AI_GENERATED` or synthetic-lineage recursive loops (`Theorem 7B`) and quarantines high-contradiction `Corollary 4.1` streams before any update touches `OpenDI`.
 - **`DualLayerHFMask` (`hf_mask/`):**
   - `OuterHFMask`: redaction (`[REDACTED]`), prompt-injection guard, Curry–Howard sovereignty check (`is_phenomenal_qualia = False`), Human `Ê` Sign-Off check.

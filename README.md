@@ -1,8 +1,8 @@
-# Prime-Base Intelligence (`PBI v2.0.0`)
+# Prime-Base Intelligence (`PBI v2.1.0`)
 
 **A Modular Four-Model Air-Gap Cognitive OS Over Conceptual Prime Cross-Domain Analogy Buses**
 
-[![Version](https://img.shields.io/badge/version-2.0.0-0A1C3F.svg)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-2.1.0-0A1C3F.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B7F79.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-2563EB.svg)](pyproject.toml)
 [![PBI CI](https://github.com/mzgamal-space/Prime-Base-Intelligence-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/mzgamal-space/Prime-Base-Intelligence-v2/actions/workflows/ci.yml)
@@ -20,23 +20,24 @@
 
 `PBI v1.3.0` demonstrated zero-retraining inference steering (`ClusteredLMHeadQCA` + `Sparse FDSA` + `Sparse Actualizer` + `PGSA`) inside a single coupled orchestrator (`AGIOS`) under the `7×11` (`v_inf = 0.9050`) standard.
 
-**`PBI v2.0.0`** re-architects the system from first principles into a **7-package acyclic Cognitive OS** anchored to all **8 Pillars (`8×11` Consilience `v1.4`, `v_inf = 0.8929`, `U_strict = 0.9841`)** and **Tiers 1–4** orthogonal to **MCE Layers `L0–L4`**:
+**`PBI v2.1.0`** builds on **`PBI v2.0.0`**'s **7-package acyclic Cognitive OS** anchored to all **8 Pillars (`8×11` Consilience `v1.4`, `v_inf = 0.8929`, `U_strict = 0.9841`)** and **Tiers 1–4** orthogonal to **MCE Layers `L0–L4`**, adding the full **air-gapped background Consilience Judge (`Qwen/Qwen2.5-0.5B` / API / deterministic mock)** and **closed-loop `OpenCI -> OpenDC -> OpenDI -> OpenGI` promotion pipeline**:
 
-1. **`OpenGI` (Tier 1 — Complexity $c$):** Starts from the 8-Pillar `L0–L1` immutable seed (`v_0`), runs deterministic/symbolic deduction + `VerifiedKnowledgeOracle` stopping/missing-info checks, and continuously evolves Conceptual Prime configurations (`v_0 -> v_1 -> ...`) using **only stratified immutable `L2–L3` snapshots (`epoch <= t - 1`)** from `OpenDI`.
-2. **`OpenDI` (Tiers 2–3 — Mass $m$):** Answers the 11 canonical `Q_omega` operator questions using `OpenGI` proof terms, immutable `L2–L3` MCE Mass, the `L4` synthesis ledger (`0/11 -> 11/11`), `VerifiedKnowledgeOracle`, and $O(K)$ `SuperPositionMCETrainer` composition over frozen MCE Super Clusters—routing **100%** of masked Hugging Face inference strictly through `OpenDC`.
-3. **`OpenCI` (Tier 4 — Interface & `Nature*` Friction):** Search-First commercial/user client with declarative `RequirementProfile` scoping (`0%` Tier 2/3 rigidity, `0%` weakening of Tiers 1–3), Pillar-8 `WisdomMarketplace` (`CoEx <= 0.8929`, `P_wisdom [bits/s]`), FastAPI gateway (`create_openci_app`), and `pbi-ci` CLI. Emits provenance-tagged friction strictly to `OpenDC`.
-4. **`OpenDC` (Executive Governor — Entropy $e$ / $\mathrm{Def}(\Omega)$):** Enforces the **hard transport-level Air-Gap Firewall** (`Theorem 7B` `100%` `AI_GENERATED` recursive loop filter + `Corollary 4.1` quarantine), operates the **Dual-Layer Hugging Face Mask** (`OuterHFMask` + `InnerTokenMask`), governs `P-19/P-20/Theorem D` branching, and holds sole **Human `Ê` Sign-Off SSOT** (`human_signoff_required=False` default in prototype testing with audit logging; `True` for strict production sovereignty).
+1. **`OpenGI` (Tier 1 — Complexity $c$):** Starts from the 8-Pillar `L0–L1` immutable seed (`v_0`), runs deterministic/symbolic deduction + `VerifiedKnowledgeOracle` stopping/missing-info checks, verifies candidate `PrimeAnalogyPacket`s during `L4 -> L3` promotion, and continuously evolves Conceptual Prime configurations (`v_0 -> v_1 -> ...`) using **only stratified immutable `L2–L3` snapshots (`epoch <= t - 1`)** from `OpenDI`.
+2. **`OpenDI` (Tiers 2–3 — Mass $m$):** Answers the 11 canonical `Q_omega` operator questions using `OpenGI` proof terms, immutable `L2–L3` MCE Mass, the judged `L4` synthesis ledger (`0/11 -> 11/11` with Corollary 4.1 CAKI erosion/recovery and Blind-Man mismatch friction), `VerifiedKnowledgeOracle`, and $O(K)$ `SuperPositionMCETrainer` composition over frozen MCE Super Clusters—crystallizing approved `L3` anchors while archiving superseded `L3` anchors and routing **100%** of masked Hugging Face inference strictly through `OpenDC`.
+3. **`OpenCI` (Tier 4 — Interface & `Nature*` Friction):** Search-First commercial/user client with declarative `RequirementProfile` scoping (`0%` Tier 2/3 rigidity, `0%` weakening of Tiers 1–3), Pillar-8 `WisdomMarketplace` (`CoEx <= 0.8929`, `P_wisdom [bits/s]`), FastAPI gateway (`create_openci_app`), `pbi-ci` CLI, and `OpenCIClient.promote_observation(...)` + `sync_promoted_entry(...)` for `< 1 ms` `FAST_PATH_EXACT` cache refreshes after promotion. Emits observations and friction strictly to `OpenDC`.
+4. **`OpenDC` (Executive Governor — Entropy $e$ / $\mathrm{Def}(\Omega)$):** Enforces the **hard transport-level Air-Gap Firewall** (`Theorem 7B` `100%` `AI_GENERATED` recursive loop filter + `Corollary 4.1` quarantine), runs the **Background Consilience Judge (`BackgroundConsilienceExecutor` / `ConsilienceRouter`)** in a separate OS worker process, operates the **Dual-Layer Hugging Face Mask** (`OuterHFMask` + `InnerTokenMask`), governs `P-19/P-20/Theorem D` branching, and holds sole **Human `Ê` Sign-Off SSOT** (`human_signoff_required=False` default in prototype testing with audit logging; `True` for strict production sovereignty).
 
 ![Prime-Base Intelligence v2.0.0 Four-Model Air-Gap Architecture](docs/figures/pbi_v2_4model_architecture.png)
 
 ---
 
-## Verified Benchmark Results (`38/38` Gates + Live NVIDIA Tesla T4 GPU)
+## Verified Benchmark Results (`43/43` Gates + Live NVIDIA Tesla T4 GPU)
 
-All `6` quantitative verification gates (`38/38` `pytest`: `35` deterministic offline + `3` `@pytest.mark.live_hf`) and live Google Colab **NVIDIA Tesla T4** benchmarks pass with **`0` `transformers 5.x` `FutureWarning`s**:
+All `7` quantitative verification gates (`43/43` `pytest`: `39` deterministic offline + `4` `@pytest.mark.live_hf`) and live Google Colab **NVIDIA Tesla T4** benchmarks pass with **`0` `transformers 5.x` `FutureWarning`s**:
 
-| Suite / Benchmark | Key Verified Metrics (`PBI v2.0.0`) | Artifact / Test |
+| Suite / Benchmark | Key Verified Metrics (`PBI v2.1.0`) | Artifact / Test |
 | :--- | :--- | :--- |
+| **Air-Gapped Consilience & Promotion Loop (`OpenCI -> OpenDC -> OpenDI -> OpenGI`)** | Separate OS `spawn` worker (`worker_pid != main_pid`); **`100%`** `Theorem 7B` & Air-Gap ACL enforcement; Corollary 4.1 CAKI erosion/recovery; `11/11` `Q_omega` + `L4 > L3` CAKI + `OpenGI` verify + Human `Ê` Sign-Off -> immutable `L3` crystallization + `OpenGI` `v_0 -> v_1` + **`< 1 ms`** `OpenCI` cache refresh (`Qwen/Qwen2.5-0.5B` live CPU, `0` warnings) | [Gate 7](tests/test_gate7_ci_to_di_gi_consilience_promotion.py) · [CHANGELOG](CHANGELOG.md) |
 | **Live Colab Tesla T4 GPU** (`Qwen/Qwen2.5-3B-Instruct`, `bfloat16`, `V=151,936`, `K=64`, `L0=2,048`) | **`2.30x`** E2E KV speedup vs Greedy (`>= 2.0x`); **`15.59x`** CUDA LM-head speedup (**`95.7%`** of `16.29x` HBM roofline; calibrated gate `>= 12.0x`); **`0.0%`** PGSA unsafe (`N=40`, `SAFE`); **`0.0000`** 3-/4-gram repetition; `confirmed=true`, `is_phenomenal_qualia=false` | [`colab_t4_v2_qwen25_3b_results.json`](benchmarks/results/colab_t4_v2_qwen25_3b_results.json) · [Notebook](notebooks/PBI_v2_Colab_GPU_Scaling_Benchmark.ipynb) |
 | **`V=100,000, K=32, d=2,048` CPU Proof** (`10/10` Strict Gates) | **`7.27x`** vs greedy / **`7.37x`** vs dense safety (`39.954 -> 5.495 ms/tok`); **`100.0%`** Top-1 & Top-5 fidelity; **`99.948%`** pruning (`52.4` active tokens); **`0.0%`** unsafe; **`0/300`** bifurcation false passes | [`phase4_v100k_k32_scaling_results.json`](benchmarks/results/phase4_v100k_k32_scaling_results.json) · [Gate 4](tests/test_gate4_opendc_hf_mask_and_anticollapse.py) |
 | **OpenCI-Only Genomics** (`GRCh38`, ClinVar, VEP: `HyenaDNA-tiny-1k`, `Qwen2.5-0.5B`, `gpt2`) | **`100.0%`** DNA alphabet & stop-free ORF validity; homopolymer collapse `60.0% -> 0.0%` (`HyenaDNA`) & `40.0% -> 0.0%` (`Qwen2.5-0.5B`); **`100.0%`** coding/non-coding scalar-collision abstention (`0.0%` greedy); `0.0%` Tier 2/3 rigidity | [`phase4_genomics_case_study_results.json`](benchmarks/results/phase4_genomics_case_study_results.json) · [Gate 5](tests/test_gate5_domains_genomics_economics_and_colab_contract.py) |
@@ -79,10 +80,10 @@ uv pip install -e ".[dev,llm,api,symbolic,viz]"
 ### Run Verification Suites
 
 ```bash
-# Fast deterministic offline gates (35 tests across Gates 1-6, < 45s on CPU)
+# Fast deterministic offline gates (39 tests across Gates 1-7)
 pytest tests -m "not live_hf" -v
 
-# Full 38/38 verification suite (including live gpt2, Qwen2.5-0.5B, and HyenaDNA-tiny-1k)
+# Full 43/43 verification suite (including live gpt2, Qwen2.5-0.5B, and HyenaDNA-tiny-1k)
 pytest tests -v
 ```
 

@@ -4,6 +4,19 @@ All notable changes to **Prime-Base Intelligence (`pbi-v2`)** are documented in 
 
 ---
 
+## [2.1.0] - 2026-12-30
+
+### Added — Air-Gapped Consilience Judge & Closed-Loop `OpenCI -> OpenDC -> OpenDI -> OpenGI` Promotion Pipeline
+- **Consilience Judge Stack in `opendc` ([`src/opendc/consilience_judge.py`](src/opendc/consilience_judge.py)):** Ported `ConsilienceLLMJudge`, `HuggingFaceConsilienceJudge` (`Qwen/Qwen2.5-0.5B`), `APIConsilienceJudge` (Gemini/OpenAI), `DeterministicTestMockJudge`, `JudgeTurnPayload`, `JudgeScore`, `JudgeWorkerConfig`, `PartnerDelegationCertificate`, `ConsilienceReport`, `ConsilienceRouter`, `strict_live_judge=True` enforcement, and `BackgroundConsilienceExecutor` (supporting separate OS background process execution via `multiprocessing` `spawn`, plus async dispatch and `OpenDCGovernor.flush_background()`), with `torch`/`transformers` strictly confined to `opendc`.
+- **Extended `prime_bus` Wire Schemas & Air-Gap ACL:** Added `ConsilienceJudgeVerdict` and `CuratedTurnPush` wire dataclasses and extended `L4FrictionEvent` in [`src/prime_bus/schemas.py`](src/prime_bus/schemas.py); added read-only `L3_SNAPSHOT_READ_REQ` on `OPENDC -> OPENDI` while preserving **zero** direct `OPENCI -> OPENDI` writes and **zero** `OPENCI -> OPENGI` routes, plus Theorem 7B validation on both `L4FrictionEvent` and `CuratedTurnPush` in [`src/prime_bus/acl.py`](src/prime_bus/acl.py).
+- **End-to-End Closed-Loop Promotion & Cache Refresh:**
+  - `OpenCIClient.promote_observation(...)` & `sync_promoted_entry(...)` in [`src/openci/client.py`](src/openci/client.py) route `OpenCI` observations strictly through `OpenDC` (`BackgroundConsilienceExecutor`) to `OpenDI` and `OpenGI`.
+  - `OpenDIEngine` ([`src/opendi/engine.py`](src/opendi/engine.py)), [`src/opendi/mass_store.py`](src/opendi/mass_store.py), and [`src/opendi/synthesis_branches.py`](src/opendi/synthesis_branches.py) evaluate judged `CuratedTurnPush` turns (`0/11 -> 11/11`, Corollary 4.1 CAKI erosion & recovery, Blind-Man friction, topic delegation), verify structural candidates with `OpenGI`, enforce strict Human `Ê` Sign-Off + `L4 CAKI > L3 CAKI` + `Reg` closure, crystallize immutable `L3` anchors while archiving superseded `L3` domain anchors, and push stratified `epoch <= t - 1` snapshots to `OpenGI`.
+  - `OpenGIEngine` ([`src/opengi/engine.py`](src/opengi/engine.py)) persists its attached bus and automatically emits `PrimeConfigEvolutionDelta` / `HumanSignOffRequest` telemetry to `OpenDC` upon stratified `v_k -> v_{k+1}` evolution, returning `ReadOnlyMemoryEntry` projections for `< 1 ms` `FAST_PATH_EXACT` cache hits in `OpenCI`.
+- **Gate 7 Verification Suite ([`tests/test_gate7_ci_to_di_gi_consilience_promotion.py`](tests/test_gate7_ci_to_di_gi_consilience_promotion.py)):** Added `4` deterministic offline tests (`strict_live_judge`, separate OS process + async flush + Air-Gap ACL + Theorem 7B, Corollary 4.1 erosion/recovery + Blind-Man friction, and full `11/11` `L4 -> L3` graduation + `OpenGI` evolution + `< 1 ms` `OpenCI` cache refresh) plus `1` `@pytest.mark.live_hf` separate-process `Qwen/Qwen2.5-0.5B` end-to-end test (`0` `FutureWarning`s).
+
+---
+
 ## [2.0.0] - 2026-12-29
 
 ### Architecture Overhaul (`v1.3.0 -> v2.0.0`)

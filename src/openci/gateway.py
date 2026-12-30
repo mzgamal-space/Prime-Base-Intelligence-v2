@@ -57,14 +57,14 @@ def create_openci_app(client: OpenCIClient) -> Any:
     if not HAS_FASTAPI or FastAPI is None:
         raise ImportError("fastapi and pydantic are required for create_openci_app.")
 
-    app = FastAPI(title="PBI v2.0.0 OpenCI Tier-4 Gateway", version="2.0.0")
+    app = FastAPI(title="PBI v2.1.0 OpenCI Tier-4 Gateway", version="2.1.0")
 
     @app.get("/v2/health")
     def health() -> dict[str, Any]:
         return {
             "status": "ok",
             "service": "openci",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "registered_profiles": [p.profile_id for p in client.list_profiles()],
             "certified_patterns": len(client.marketplace.query_patterns(certified_only=True)),
             "max_tenant_share": client.marketplace.max_tenant_share(),

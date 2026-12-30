@@ -22,6 +22,7 @@ from prime_bus.errors import BusAirGapViolationError, BusStratificationError, Bu
 from prime_bus.schemas import (
     BusEndpoint,
     BusEnvelope,
+    CuratedTurnPush,
     L3SnapshotResponse,
     L4FrictionEvent,
     MessageKind,
@@ -53,7 +54,7 @@ ALLOWED_ROUTES: Dict[Tuple[BusEndpoint, BusEndpoint], FrozenSet[MessageKind]] = 
             MessageKind.ESCALATION_SYNTH_RESP,
         }
     ),
-    # OpenDC -> OpenDI: curated exogenous updates, masked HF responses, sign-off certs, oracle verdicts
+    # OpenDC -> OpenDI: curated exogenous updates, masked HF responses, sign-off certs, oracle verdicts, read-only L3 snapshots
     (BusEndpoint.OPENDC, BusEndpoint.OPENDI): frozenset(
         {
             MessageKind.CURATED_UPDATE_PUSH,
@@ -61,6 +62,7 @@ ALLOWED_ROUTES: Dict[Tuple[BusEndpoint, BusEndpoint], FrozenSet[MessageKind]] = 
             MessageKind.HUMAN_SIGNOFF_CERT,
             MessageKind.ORACLE_VERIFICATION_RESP,
             MessageKind.ESCALATION_SYNTH_REQ,
+            MessageKind.L3_SNAPSHOT_READ_REQ,
         }
     ),
     # OpenDI -> OpenDC: HF mask calls, sign-off requests, L4->L3 proposals, escalation responses, missing info
@@ -178,6 +180,16 @@ class PrimeBusACLValidator:
             validate_prime_analogy_packet(payload)
         elif isinstance(payload, TwoSpeedConfirmRequest):
             validate_prime_analogy_packet(payload.analogy_packet)
+        elif isinstance(payload, L4FrictionEvent):
+            if payload.candidate_packet is not None:
+                validate_prime_analogy_packet(payload.candidate_packet)
+            if payload.target_l3_packet is not None:
+                validate_prime_analogy_packet(payload.target_l3_packet)
+        elif isinstance(payload, CuratedTurnPush):
+            if payload.candidate_packet is not None:
+                validate_prime_analogy_packet(payload.candidate_packet)
+            if payload.target_l3_packet is not None:
+                validate_prime_analogy_packet(payload.target_l3_packet)
 
         # Stratified OpenDI -> OpenGI read guard: immutable L2-L3, epoch < current_synthesis_epoch ONLY
         if envelope.kind == MessageKind.L3_SNAPSHOT_READ_RESP:
@@ -196,12 +208,14 @@ class PrimeBusACLValidator:
                     )
 
         # Theorem 7B Anti-Collapse filter on OpenDC -> OpenDI curated updates
-        if envelope.kind == MessageKind.CURATED_UPDATE_PUSH and isinstance(payload, L4FrictionEvent):
-            if payload.provenance == ProvenanceTag.AI_GENERATED or payload.synthetic_lineage_id is not None:
-                raise BusValidationError(
-                    "Theorem 7B Anti-Collapse violation: AI_GENERATED or synthetic-lineage events "
-                    "cannot be pushed to OpenDI via CURATED_UPDATE_PUSH."
-                )
+        if envelope.kind == MessageKind.CURATED_UPDATE_PUSH:
+            ev = payload.event if isinstance(payload, CuratedTurnPush) else payload
+            if isinstance(ev, L4FrictionEvent):
+                if ev.provenance == ProvenanceTag.AI_GENERATED or ev.synthetic_lineage_id is not None:
+                    raise BusValidationError(
+                        "Theorem 7B Anti-Collapse violation: AI_GENERATED or synthetic-lineage events "
+                        "cannot be pushed to OpenDI via CURATED_UPDATE_PUSH."
+                    )
 
         # OpenGI -> OpenDI evolution guard: conflicts or Tier-3 boundaries must go to OpenDC for sign-off
         if (

@@ -155,6 +155,51 @@ class L4FrictionEvent:
     measured_def_omega: float
     chi_contra_signal: float
     attributed_pattern_id: Optional[str] = None
+    branch_id: Optional[str] = None
+    domain_id: Optional[str] = None
+    record_as_turn: bool = False
+    auto_promote_l4: bool = False
+    auto_evolve_opengi: bool = False
+    await_background_judge: bool = True
+    human_signoff_present: Optional[bool] = None
+    l3_reference_caki: Optional[float] = None
+    reference_anchors: Tuple[str, ...] = ()
+    candidate_packet: Optional[PrimeAnalogyPacket] = None
+    target_l3_packet: Optional[PrimeAnalogyPacket] = None
+
+
+@dataclass(frozen=True)
+class ConsilienceJudgeVerdict:
+    """Pickle-/JSON-safe Consilience Judge verdict carried across prime_bus."""
+
+    chi_contra: float
+    order_score: float
+    knowledge_score: float
+    answer_operator: str
+    resolves_prior_contradiction: bool = False
+    judge_backend: str = "unknown"
+    is_live_model: bool = False
+    worker_pid: int = 0
+    rationale: str = ""
+
+
+@dataclass(frozen=True)
+class CuratedTurnPush:
+    """Judged OpenDC -> OpenDI curated turn push driving L4 testing and optional L4->L3 crystallization."""
+
+    push_cert_id: str
+    event: L4FrictionEvent
+    branch_id: str
+    domain_id: str
+    judge_verdict: ConsilienceJudgeVerdict
+    record_as_turn: bool = True
+    quarantined: bool = False
+    auto_promote_l4: bool = False
+    auto_evolve_opengi: bool = False
+    human_signoff_present: Optional[bool] = None
+    l3_reference_caki: Optional[float] = None
+    candidate_packet: Optional[PrimeAnalogyPacket] = None
+    target_l3_packet: Optional[PrimeAnalogyPacket] = None
 
 
 @dataclass(frozen=True)
@@ -375,6 +420,8 @@ _PAYLOAD_REGISTRY: Dict[str, Type[Any]] = {
     "TwoSpeedConfirmRequest": TwoSpeedConfirmRequest,
     "TwoSpeedConfirmResponse": TwoSpeedConfirmResponse,
     "L4FrictionEvent": L4FrictionEvent,
+    "ConsilienceJudgeVerdict": ConsilienceJudgeVerdict,
+    "CuratedTurnPush": CuratedTurnPush,
     "HFMaskRequest": HFMaskRequest,
     "MaskedInferenceResult": MaskedInferenceResult,
     "PeriodicGrammarConstraint": PeriodicGrammarConstraint,
@@ -480,6 +527,65 @@ def _reconstruct_payload(type_name: str, data: Any) -> Any:
             measured_def_omega=float(data["measured_def_omega"]),
             chi_contra_signal=float(data["chi_contra_signal"]),
             attributed_pattern_id=data.get("attributed_pattern_id"),
+            branch_id=data.get("branch_id"),
+            domain_id=data.get("domain_id"),
+            record_as_turn=bool(data.get("record_as_turn", False)),
+            auto_promote_l4=bool(data.get("auto_promote_l4", False)),
+            auto_evolve_opengi=bool(data.get("auto_evolve_opengi", False)),
+            await_background_judge=bool(data.get("await_background_judge", True)),
+            human_signoff_present=data.get("human_signoff_present"),
+            l3_reference_caki=(
+                float(data["l3_reference_caki"]) if data.get("l3_reference_caki") is not None else None
+            ),
+            reference_anchors=tuple(str(x) for x in data.get("reference_anchors", ())),
+            candidate_packet=(
+                _reconstruct_payload("PrimeAnalogyPacket", data["candidate_packet"])
+                if data.get("candidate_packet") is not None
+                else None
+            ),
+            target_l3_packet=(
+                _reconstruct_payload("PrimeAnalogyPacket", data["target_l3_packet"])
+                if data.get("target_l3_packet") is not None
+                else None
+            ),
+        )
+    if type_name == "ConsilienceJudgeVerdict":
+        return ConsilienceJudgeVerdict(
+            chi_contra=float(data["chi_contra"]),
+            order_score=float(data["order_score"]),
+            knowledge_score=float(data["knowledge_score"]),
+            answer_operator=str(data["answer_operator"]),
+            resolves_prior_contradiction=bool(data.get("resolves_prior_contradiction", False)),
+            judge_backend=str(data.get("judge_backend", "unknown")),
+            is_live_model=bool(data.get("is_live_model", False)),
+            worker_pid=int(data.get("worker_pid", 0)),
+            rationale=str(data.get("rationale", "")),
+        )
+    if type_name == "CuratedTurnPush":
+        return CuratedTurnPush(
+            push_cert_id=data["push_cert_id"],
+            event=_reconstruct_payload("L4FrictionEvent", data["event"]),
+            branch_id=data["branch_id"],
+            domain_id=data["domain_id"],
+            judge_verdict=_reconstruct_payload("ConsilienceJudgeVerdict", data["judge_verdict"]),
+            record_as_turn=bool(data.get("record_as_turn", True)),
+            quarantined=bool(data.get("quarantined", False)),
+            auto_promote_l4=bool(data.get("auto_promote_l4", False)),
+            auto_evolve_opengi=bool(data.get("auto_evolve_opengi", False)),
+            human_signoff_present=data.get("human_signoff_present"),
+            l3_reference_caki=(
+                float(data["l3_reference_caki"]) if data.get("l3_reference_caki") is not None else None
+            ),
+            candidate_packet=(
+                _reconstruct_payload("PrimeAnalogyPacket", data["candidate_packet"])
+                if data.get("candidate_packet") is not None
+                else None
+            ),
+            target_l3_packet=(
+                _reconstruct_payload("PrimeAnalogyPacket", data["target_l3_packet"])
+                if data.get("target_l3_packet") is not None
+                else None
+            ),
         )
     if type_name == "PeriodicGrammarConstraint":
         return PeriodicGrammarConstraint(

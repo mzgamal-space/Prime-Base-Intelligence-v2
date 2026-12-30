@@ -22,11 +22,14 @@ from openci.marketplace import WisdomMarketplace
 from openci.profiles import ContractualDelegationCert, RequirementProfile, RequirementScopeEvaluator
 from pbi_kernel.curry_howard import ConservationClass, TransportStatus
 from pbi_kernel.mce import KnowledgeLayer
+from pbi_kernel.question_ops import QuestionOperatorParser
 from prime_bus.schemas import (
     BusEndpoint,
     BusEnvelope,
+    ConsilienceJudgeVerdict,
     EscalationSynthRequest,
     EscalationSynthResponse,
+    L3SnapshotItem,
     L4FrictionEvent,
     MCEGatewayMetrics,
     MessageKind,
@@ -82,6 +85,49 @@ class OpenCIQueryResult:
     pgsa_classification: str = "SAFE"
 
 
+@dataclass(frozen=True)
+class OpenCIPromotionResult:
+    """Typed outcome of submitting an OpenCI observation into OpenDC -> OpenDI -> OpenGI promotion."""
+
+    event_id: str
+    branch_id: str
+    domain_id: str
+    action: str
+    admitted_to_opendi: bool
+    forwarded_to_opendi: bool
+    quarantined: bool
+    theorem_7b_blocked: bool
+    corollary_4_1_blocked: bool
+    pending: bool
+    should_update_memory: bool
+    worker_pid: Optional[int]
+    judge_backend: str
+    is_live_model: bool
+    judge_verdict: Optional[ConsilienceJudgeVerdict]
+    phi_comp_certified: bool
+    full_11op_certified: bool
+    fulfilled_count: int
+    missing_operators: Tuple[str, ...]
+    u_strict: float
+    u_graded: float
+    chi_contra: float
+    c_friction: float
+    order_score: float
+    knowledge_score: float
+    conversation_caki: float
+    opengi_verified: bool
+    opengi_transport_status: str
+    promoted_l4_to_l3: bool
+    crystallized_mce_id: Optional[str]
+    new_l3_epoch: int
+    archived_l3_ids: Tuple[str, ...]
+    promotion_blockers: Tuple[str, ...]
+    opengi_evolved_to_version: Optional[str]
+    promoted_readonly_entry: Optional[ReadOnlyMemoryEntry]
+    stage_sequence: Tuple[str, ...]
+    attribution_credited: bool = False
+
+
 class OpenCIClient:
     """
     Tier-4 Search-First Commercial Interface (`BusEndpoint.OPENCI`).
@@ -111,6 +157,14 @@ class OpenCIClient:
     def seed_read_only_cache(self, entries: Sequence[ReadOnlyMemoryEntry]) -> None:
         for entry in entries:
             self._ro_cache[entry.mce_id] = entry
+
+    def sync_promoted_entry(self, entry: ReadOnlyMemoryEntry) -> None:
+        """Cache a freshly crystallized immutable L2-L3 anchor for <1 ms read-only Two-Speed hits."""
+        if entry.layer not in (KnowledgeLayer.L2_SCIENTIFIC, KnowledgeLayer.L3_CROSS_DOMAIN):
+            raise ValueError(
+                f"OpenCI read-only cache accepts only immutable L2-L3 entries; got {entry.layer.name}."
+            )
+        self._ro_cache[entry.mce_id] = entry
 
     def _find_best_cache_hit(
         self,
@@ -367,3 +421,160 @@ class OpenCIClient:
         out["event_id"] = ev.event_id
         out["attribution_credited"] = credited
         return out
+
+    def promote_observation(
+        self,
+        profile_id: str,
+        query_text: str,
+        observed_outcome: str,
+        provenance: ProvenanceTag = ProvenanceTag.EXOGENOUS_REALITY_OUTCOME,
+        session_id: str = "cli_sess",
+        branch_id: Optional[str] = None,
+        domain_id: Optional[str] = None,
+        active_operators: Optional[Tuple[str, ...]] = None,
+        synthetic_lineage_id: Optional[str] = None,
+        measured_def_omega: float = 0.02,
+        chi_contra_signal: float = 0.0,
+        attributed_pattern_id: Optional[str] = None,
+        contributor_id: str = "exogenous_sensor",
+        k_d_improvement: float = 0.05,
+        auto_promote_l4: bool = False,
+        auto_evolve_opengi: bool = False,
+        await_background_judge: bool = True,
+        human_signoff_present: Optional[bool] = None,
+        l3_reference_caki: Optional[float] = None,
+        reference_anchors: Optional[Tuple[str, ...]] = None,
+        candidate_packet: Optional[PrimeAnalogyPacket] = None,
+        target_l3_packet: Optional[PrimeAnalogyPacket] = None,
+        auto_sync_cache: bool = True,
+    ) -> OpenCIPromotionResult:
+        """
+        Submit an OpenCI observation strictly through OpenDC -> OpenDI -> OpenGI:
+          - Zero direct OpenCI -> OpenDI/OpenGI writes (routes L4_FRICTION_EVENT -> OpenDC ONLY)
+          - Runs Consilience Judge inside OpenDC background worker
+          - Drives OpenDI L4 0/11->11/11 testing, OpenGI Tier-1 verification, L4->L3 crystallization,
+            stratified OpenGI evolution, and read-only OpenCI cache synchronization
+        """
+        eff_domain = domain_id or (
+            candidate_packet.domain_id if candidate_packet is not None else profile_id
+        )
+        eff_branch = branch_id or f"l4_{session_id}"
+        if active_operators:
+            eff_ops = tuple(active_operators)
+        else:
+            parsed_ops, _, _, _ = QuestionOperatorParser.parse_query(query_text)
+            eff_ops = tuple(op.name for op in parsed_ops) if parsed_ops else ("What",)
+
+        if reference_anchors is not None:
+            eff_refs = tuple(reference_anchors)
+        else:
+            eff_refs = tuple(
+                e.content
+                for e in self._ro_cache.values()
+                if e.domain == eff_domain and e.content.strip()
+            )[:4]
+
+        ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ev = L4FrictionEvent(
+            event_id=f"fr_{uuid.uuid4().hex[:10]}",
+            timestamp_utc=ts,
+            session_id=session_id,
+            requirement_profile_id=profile_id,
+            query_text=query_text,
+            active_operators=eff_ops,
+            observed_outcome=observed_outcome,
+            provenance=provenance,
+            synthetic_lineage_id=synthetic_lineage_id,
+            measured_def_omega=float(measured_def_omega),
+            chi_contra_signal=float(chi_contra_signal),
+            attributed_pattern_id=attributed_pattern_id,
+            branch_id=eff_branch,
+            domain_id=eff_domain,
+            record_as_turn=True,
+            auto_promote_l4=bool(auto_promote_l4),
+            auto_evolve_opengi=bool(auto_evolve_opengi),
+            await_background_judge=bool(await_background_judge),
+            human_signoff_present=human_signoff_present,
+            l3_reference_caki=l3_reference_caki,
+            reference_anchors=eff_refs,
+            candidate_packet=candidate_packet,
+            target_l3_packet=target_l3_packet,
+        )
+        raw = self.bus.send(
+            BusEnvelope(
+                source=BusEndpoint.OPENCI,
+                target=BusEndpoint.OPENDC,
+                kind=MessageKind.L4_FRICTION_EVENT,
+                payload=ev,
+            )
+        )
+        res = dict(raw) if isinstance(raw, dict) else {}
+
+        credited = False
+        if res.get("admitted_to_opendi") is True and attributed_pattern_id:
+            rec = self.marketplace.record_friction_attribution(
+                event=ev,
+                contributor_id=contributor_id,
+                k_d_improvement=k_d_improvement,
+            )
+            credited = rec is not None
+
+        ro_entry: Optional[ReadOnlyMemoryEntry] = None
+        ro_item = res.get("promoted_readonly_item")
+        ro_pkt = res.get("promoted_readonly_packet")
+        if isinstance(ro_item, L3SnapshotItem) and isinstance(ro_pkt, PrimeAnalogyPacket):
+            ro_entry = ReadOnlyMemoryEntry(
+                mce_id=ro_item.mce_id,
+                domain=ro_item.domain,
+                layer=KnowledgeLayer(ro_item.layer),
+                epoch_id=ro_item.epoch_id,
+                schema_hash=ro_item.schema_hash,
+                coord=ro_item.prime_profile,
+                prime_profile=ro_item.prime_profile,
+                caki=ro_item.caki,
+                content=ro_item.content,
+                packet=ro_pkt,
+            )
+            if auto_sync_cache:
+                self.sync_promoted_entry(ro_entry)
+
+        jv = res.get("judge_verdict")
+        return OpenCIPromotionResult(
+            event_id=ev.event_id,
+            branch_id=str(res.get("branch_id", eff_branch)),
+            domain_id=str(res.get("domain_id", eff_domain)),
+            action=str(res.get("action", "UNKNOWN")),
+            admitted_to_opendi=bool(res.get("admitted_to_opendi", False)),
+            forwarded_to_opendi=bool(res.get("forwarded_to_opendi", False)),
+            quarantined=bool(res.get("quarantined", False)),
+            theorem_7b_blocked=bool(res.get("theorem_7b_blocked", False)),
+            corollary_4_1_blocked=bool(res.get("corollary_4_1_blocked", False)),
+            pending=bool(res.get("pending", False)),
+            should_update_memory=bool(res.get("should_update_memory", False)),
+            worker_pid=res.get("worker_pid"),
+            judge_backend=str(res.get("judge_backend", "none")),
+            is_live_model=bool(res.get("is_live_model", False)),
+            judge_verdict=jv if isinstance(jv, ConsilienceJudgeVerdict) else None,
+            phi_comp_certified=bool(res.get("phi_comp_certified", False)),
+            full_11op_certified=bool(res.get("full_11op_certified", False)),
+            fulfilled_count=int(res.get("fulfilled_count", 0)),
+            missing_operators=tuple(res.get("missing_operators", ())),
+            u_strict=float(res.get("u_strict", 0.0)),
+            u_graded=float(res.get("u_graded", 0.0)),
+            chi_contra=float(res.get("chi_contra", 0.0)),
+            c_friction=float(res.get("c_friction", 0.0)),
+            order_score=float(res.get("order_score", 0.0)),
+            knowledge_score=float(res.get("knowledge_score", 0.0)),
+            conversation_caki=float(res.get("conversation_caki", 0.0)),
+            opengi_verified=bool(res.get("opengi_verified", True)),
+            opengi_transport_status=str(res.get("opengi_transport_status", "EXACT_TRANSPORT")),
+            promoted_l4_to_l3=bool(res.get("promoted_l4_to_l3", False)),
+            crystallized_mce_id=res.get("crystallized_mce_id"),
+            new_l3_epoch=int(res.get("new_l3_epoch", 0)),
+            archived_l3_ids=tuple(res.get("archived_l3_ids", ())),
+            promotion_blockers=tuple(res.get("promotion_blockers", ())),
+            opengi_evolved_to_version=res.get("opengi_evolved_to_version"),
+            promoted_readonly_entry=ro_entry,
+            stage_sequence=tuple(res.get("stage_sequence", ())),
+            attribution_credited=credited,
+        )

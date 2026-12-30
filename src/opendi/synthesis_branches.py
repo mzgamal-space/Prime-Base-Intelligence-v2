@@ -116,6 +116,7 @@ class L4SynthesisLedger:
         resolves_prior_contradiction: bool = False,
         external_grounded: bool = True,
         domain: str = "General",
+        worker_pid: Optional[int] = None,
         rationale: str = "",
     ) -> TurnConsilienceRecord:
         with self._lock:
@@ -130,6 +131,7 @@ class L4SynthesisLedger:
                 chi_contra=chi_contra,
                 resolves_prior_contradiction=resolves_prior_contradiction,
                 external_grounded=external_grounded,
+                worker_pid=worker_pid,
                 rationale=rationale,
             )
             ev = br.session.evaluate(scope="full_11_operators")
@@ -140,6 +142,25 @@ class L4SynthesisLedger:
             arr[2] = float(np.clip(0.5 * arr[2] + 0.5 * rec.knowledge_score, 0.05, 0.995))
             br.prime_vector = PrimeVector.from_array(arr)
             return rec
+
+    def register_topic_delegation(
+        self,
+        branch_id: str,
+        operator_name: str,
+        owning_partner: str,
+        coverage_score: float = 1.0,
+        domain: str = "General",
+        note: str = "",
+    ) -> None:
+        with self._lock:
+            br = self.get_or_create_branch(branch_id=branch_id, domain=domain)
+            br.session.register_delegation(
+                operator_name=operator_name,
+                owning_partner=owning_partner,
+                coverage_score=coverage_score,
+                note=note,
+            )
+            br.caki = float(min(DEFAULT_V_INF_8 - 1e-7, max(0.0, br.session.current_caki)))
 
     def check_readiness(
         self,

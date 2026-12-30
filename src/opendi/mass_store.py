@@ -11,7 +11,7 @@ Owns MCE Mass (m) across immutable L2_SCIENTIFIC and L3_CROSS_DOMAIN anchors:
 from __future__ import annotations
 
 import threading
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
 
@@ -34,6 +34,8 @@ class MCEMassStore:
         self._packets: Dict[str, PrimeAnalogyPacket] = {}
         self._schema_hashes: Dict[str, str] = {}
         self._ordered_ids: List[str] = []
+        self._archived_anchor_ids: Set[str] = set()
+        self._last_archived_ids: Tuple[str, ...] = ()
         self._lock = threading.RLock()
 
     @staticmethod
@@ -76,9 +78,21 @@ class MCEMassStore:
         caki: float,
         content: str,
         packet: Optional[PrimeAnalogyPacket] = None,
+        archive_domain_l3: bool = True,
     ) -> MCEObject:
         """Advance immutable L3 epoch and crystallize a promoted L4 -> L3 MCEObject."""
         with self._lock:
+            newly_archived: List[str] = []
+            if archive_domain_l3:
+                for mid in self._ordered_ids:
+                    if mid in self._archived_anchor_ids:
+                        continue
+                    existing_obj = self.engine.get(mid)
+                    if existing_obj.layer == KnowledgeLayer.L3_CROSS_DOMAIN and existing_obj.domain == domain:
+                        self._archived_anchor_ids.add(mid)
+                        newly_archived.append(mid)
+            self._last_archived_ids = tuple(newly_archived)
+
             self.current_l3_epoch += 1
             self.current_synthesis_epoch = self.current_l3_epoch + 1
             obj = MCEObject(
@@ -97,6 +111,31 @@ class MCEMassStore:
             )
             self.register_anchor(obj, packet=packet)
             return obj
+
+    def is_anchor_archived(self, mce_id: str) -> bool:
+        with self._lock:
+            return mce_id in self._archived_anchor_ids
+
+    def get_archived_anchor_ids(self, domain: Optional[str] = None) -> Tuple[str, ...]:
+        with self._lock:
+            if domain is None:
+                return tuple(mid for mid in self._ordered_ids if mid in self._archived_anchor_ids)
+            return tuple(
+                mid
+                for mid in self._ordered_ids
+                if mid in self._archived_anchor_ids and self.engine.get(mid).domain == domain
+            )
+
+    def get_active_l3_max_caki(self, domain: str) -> Optional[float]:
+        with self._lock:
+            vals = [
+                float(self.engine.get(mid).caki)
+                for mid in self._ordered_ids
+                if mid not in self._archived_anchor_ids
+                and self.engine.get(mid).layer == KnowledgeLayer.L3_CROSS_DOMAIN
+                and self.engine.get(mid).domain == domain
+            ]
+            return max(vals) if vals else None
 
     def get_anchor(self, mce_id: str) -> Optional[MCEObject]:
         with self._lock:
@@ -122,7 +161,11 @@ class MCEMassStore:
         up_to_epoch: Optional[int] = None,
     ) -> L3SnapshotResponse:
         with self._lock:
-            eff_epoch = (self.current_synthesis_epoch - 1) if up_to_epoch is None else int(up_to_epoch)
+            eff_epoch = (
+                (self.current_synthesis_epoch - 1)
+                if (up_to_epoch is None or int(up_to_epoch) < 0)
+                else int(up_to_epoch)
+            )
             if eff_epoch >= self.current_synthesis_epoch:
                 raise BusStratificationError(
                     f"Stratification violation: requested up_to_epoch={eff_epoch} must be strictly "
