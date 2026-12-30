@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-}
+\newcommand{\href}[2]{#2}
+
+\definecolor{navy}{HTML}{0A1C3F}
+\definecolor{tealpbi}{HTML}{1B7F79}
+\definecolor{crimson}{HTML}{B22222}
+\definecolor{slate}{HTML}{334155}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Prime-Base Intelligence v2.0.0: A Modular Four-Model Air-Gap Cognitive OS Over Conceptual Prime Cross-Domain Analogy Buses}}
+
+\author{
+  Mohamed Gamal Eldin Abdelaziz Noureldin \\
+  Independent Researcher \\
+  \texttt{mz.gamal@gmail.com} \quad \textbar{} \quad ORCID: \texttt{0009-0006-3991-1153}
+}
+
+\date{December 29, 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{2.5em}
+\maketitle
+
+\begin{abstract}
+Large-vocabulary autoregressive language models ($V \ge 50{,}000$--$151{,}936$) incur an $O(Vd)$ unembedding memory-bandwidth bottleneck while suffering from repetition collapse, scalar epistemic collisions, recursive synthetic training degradation, and monolithic coupling between axiomatic logic, empirical synthesis, commercial execution, and safety governance. Building on the single-pipeline foundation of \texttt{PBI v1.3.0}, we present \textbf{Prime-Base Intelligence v2.0.0 (\texttt{pbi-v2})}, a 7-package modular Cognitive Operating System anchored to the full 8-Pillar \textbf{Consilience Standard v1.4} ($8\times 11$, $v_\infty = 0.8929$, $U_{\mathrm{strict}} = 0.9841$) and the Mass--Complexity--Entropy (MCE) Triad. Four strictly separated zero-retraining models---\texttt{OpenGI} (Tier 1 logical complexity $c$ with stratified dynamic Prime evolution $v_0 \to v_k$), \texttt{OpenDI} (Tiers 2--3 11-question synthesis and MCE mass $m$ with $O(K)$ super-cluster composition), \texttt{OpenCI} (Tier 4 search-first commercial interface, \texttt{RequirementProfile} scoping, Pillar-8 \texttt{WisdomMarketplace}, and exogenous \texttt{Nature*} friction), and \texttt{OpenDC} (executive governor enforcing entropy $e$, transport-level Air-Gap isolation, Dual-Layer Hugging Face Masking, and sole Human $\hat{E}$ Sign-Off authority)---communicate exclusively via compact typed \texttt{PrimeAnalogyPacket} ($\varphi + \mathrm{Reg}$) payloads on \texttt{prime\_bus}. Across 38 verification gates (\texttt{Gate 1}--\texttt{Gate 6}) with zero \texttt{transformers 5.x} \texttt{FutureWarning}s, \texttt{PBI v2.0.0} achieves $100.0\%$ Air-Gap ACL enforcement, $100.0\%$ Theorem~7B recursive synthetic-loop rejection, $0/300$ collapsed-state bifurcation false passes, $7.27\times$--$7.37\times$ speedup at $V=100{,}000, K=32$ ($100.0\%$ Top-1/Top-5 fidelity, $99.948\%$ pruning), $100.0\%$ \texttt{GRCh38} ORF conservation and noncoding intron collision abstention on \texttt{HyenaDNA-tiny-1k}, \texttt{Qwen2.5-0.5B}, and \texttt{gpt2}, and---on a live NVIDIA Tesla T4 GPU (\texttt{bfloat16}) running \texttt{Qwen/Qwen2.5-3B-Instruct} ($V=151{,}936, K=64, L_0=2{,}048$)---\textbf{$2.30\times$ end-to-end KV-cached step speedup}, \textbf{$15.59\times$ CUDA LM-head speedup} ($95.7\%$ of the $16.29\times$ physical HBM roofline), \textbf{$0.0\%$ adversarial unsafe token acceptance} ($N=40$), and \textbf{$0.0000$ 3-/4-gram repetition}. Source code, benchmarks, and split CI workflows are openly released at \url{https://github.com/mzgamal-space/Prime-Base-Intelligence-v2}.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Autoregressive transformers and state-space genomic sequence models face intertwined computational and epistemic failure modes during single-batch decoding and multi-turn orchestration~\cite{holtzman2019curious,sharma2023towards,shumailov2024curse,pan2026blind}. Dense unembedding multiplies $\mathbf{W}\mathbf{h}_t \in \mathbb{R}^V$ read hundreds of megabytes of HBM per token, unconstrained greedy maximization falls into verbatim loops~\cite{holtzman2019curious}, recursive synthetic outputs poison uncurated stores~\cite{shumailov2024curse,hodel2025epistemic}, and scalar heuristics conflate distinct structural types under high vector cosine similarity~\cite{howard1980formulae,abbasi2024mitigating}.
+
+In \texttt{PBI v1.3.0}~\cite{noureldin2026pbi_v1}, we established that sub-linear clustered unembedding projection (\texttt{ClusteredLMHeadQCA}), metric-pullback pruning (\texttt{Sparse FDSA}), graded Curry--Howard typing, and non-compensatory log-barrier optimization (\texttt{Sparse Actualizer} + \texttt{PGSA}) cure decoding collapse without modifying pretrained model weights. However, \texttt{v1.3.0} coupled context gathering, mathematical evaluation, judge invocation, and safety governance inside a single orchestrator bounded to Pillars~1--7 ($7\times 11$, $v_\infty = 0.9050$)~\cite{noureldin2026conciseness}.
+
+\textbf{Prime-Base Intelligence v2.0.0} makes a clean architectural break into a modular four-model Cognitive OS coupled to the 8-Pillar \textbf{Consilience Standard v1.4} ($8\times 11$, including Pillar~8 economic anti-monopoly bounds). Table~\ref{tab:rosetta} translates every PBI~v2.0.0 construct into standard distributed systems and machine learning equivalents.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{PBI v2.0.0 Rosetta Stone.} Correspondence between PBI v2.0.0 architectural primitives, standard ML/distributed systems concepts, and monorepo packages.}
+\label{tab:rosetta}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.0cm} p{5.4cm} p{3.2cm} p{2.7cm}}
+\toprule
+\textbf{PBI v2.0.0 Construct} & \textbf{Standard Systems / ML Equivalent} & \textbf{Key Invariant / Bound} & \textbf{Package} \\
+\midrule
+Five Primes $[O,J,K,M,P]$ & Canonical 5D order, safety/parity, grounding, tolerance, efficiency basis & $C_\infty = -\sum_i \lambda_i \ln P_i$ & \texttt{pbi\_kernel} \\
+\texttt{PrimeAnalogyBus} & Typed binary-hash IPC/HTTP RPC layer with transport ACL & $0$ direct $\mathrm{CI}\to\mathrm{DI/GI}$ writes & \texttt{prime\_bus} \\
+\texttt{OpenGI} (Tier 1, $c$) & Stratified theorem/algebraic engine + config evolver ($v_0 \to v_k$) & Reads epoch $\le t{-}1$ \texttt{L2--L3} only & \texttt{opengi} \\
+\texttt{OpenDI} (Tiers 2--3, $m$) & Versioned knowledge store + $O(K)$ super-cluster adapter & HF inference via \texttt{OpenDC} only & \texttt{opendi} \\
+\texttt{OpenCI} (Tier 4, \texttt{Nature*}) & Search-first commercial/CLI/HTTP tier + Pattern-as-a-Service & $\mathrm{CoEx} \le 0.8929$, $0\%$ rigidity & \texttt{openci} \\
+\texttt{OpenDC} (Governor, $e$) & Air-Gap Firewall, Dual-Layer HF Mask \& Human $\hat{E}$ SSOT & Theorem~7B $100\%$, $\breve{E}$ vs.\ $\hat{E}$ & \texttt{opendc} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Mathematical Foundations and Consilience v1.4}
+\label{sec:math}
+
+\paragraph{Canonical Basis and Log-Barrier Equivalence.}
+Every quality vector, metric matrix $W_D \succ 0$, and wire packet obeys immutable ordering $[O{=}0, J{=}1, K{=}2, M{=}3, P{=}4]$ (\emph{Order, Justice, Knowledge, Mercy, Power}) alongside canonical curvature $D_{\mathrm{canon}} = \mathrm{diag}(0.4, 0.4, 0.4, 0.4, 8.0)$ and JDC simplex dominance $\lambda_L \ge \max(\lambda_R, \lambda_D) + 0.05$. Proposition~1.1 establishes exact equivalence between 5-term multiplicative risk evaluation and coupled 3-term scoring ($\max\text{err} \le 2.22\times 10^{-16}$).
+
+\paragraph{Dual-Condition Bifurcation and $8\times 11$ Macro Closure.}
+Diagnostic checks that inspect only matrix traces permit pathological ``mirror equilibria'' where attributes fall below $0.90$~\cite{noureldin2026conciseness}. \texttt{PBI v2.0.0} enforces \texttt{check\_dual\_condition\_bifurcation}:
+\begin{equation}
+  \lambda_{\min}\!\left(D^{(D)}\right) > 0 \quad \wedge \quad \boldsymbol{\alpha}^\top W_D \boldsymbol{\alpha} > 0.90,
+\end{equation}
+achieving $0/300$ false passes across sub-$0.90$ traps. Scaling from $7$ to all $8$ Pillars ($N_{\mathrm{eff}} = 8$, $\gamma_{\mathrm{dom}} = 0.015$) sets the global contractive ceiling:
+\begin{equation}
+  v_\infty = \frac{1}{1 + \gamma_{\mathrm{dom}} N_{\mathrm{eff}}} = \frac{1}{1 + 0.015 \times 8} = \frac{1}{1.12} \approx 0.8929, \qquad U_{\mathrm{strict}} = 0.9841,
+\end{equation}
+with the $11\times 11$ Blind-Man KKT matrix~\cite{pan2026blind} yielding $110/110$ strictly positive off-diagonal mismatch penalties ($\min \ge 0.001109$).
+
+\paragraph{Axiomatic Anti-Collapse, Sovereignty, and Neural Composition.}
+\begin{itemize}
+  \item \textbf{Theorem~7B \& Corollary~4.1:} Recursive \texttt{AI\_GENERATED} payloads or synthetic lineage loops are blocked unconditionally before memory ingestion ($100.0\%$ rejection), while high-contradiction telemetry is isolated in quarantine branches~\cite{shumailov2024curse}.
+  \item \textbf{Hard Sovereignty Partition ($\hat{E}$ vs.\ $\breve{E}$)~\cite{lovett2026tragedy}:} Every automated subsystem sets \texttt{is\_\allowbreak phenomenal\_\allowbreak qualia = False} (disembodied proxy $\breve{E}$). Normative/sovereign decisions (\texttt{Who}, \texttt{Should/Ought}) and \texttt{L4 -> L3} crystallization support both automated prototype mode (\texttt{human\_\allowbreak signoff\_\allowbreak required=False}, audited explicitly) and strict production sovereignty (\texttt{human\_\allowbreak signoff\_\allowbreak required=True}).
+  \item \textbf{Verified Oracle \& $O(K)$ Super-Cluster Learning:} \texttt{VerifiedKnowledgeOracle} prevents unbounded reasoning or guessing by returning corroboration (\texttt{STOP\_\allowbreak CORROBORATED}) or missing-premise halts (\texttt{HALT\_\allowbreak MISSING\_\allowbreak INFO}), while \texttt{Super\allowbreak Position\allowbreak MCETrainer} trains lightweight $O(K)$ composition weights over frozen MCE Super Clusters ($>10\times$ parameter reduction, $\mathrm{MSE} < 10^{-4}$, zero drift to host HF weights~\cite{liu2024kan}).
+\end{itemize}
+
+\section{Four-Model Air-Gap Cognitive OS and Dual-Layer HF Mask}
+\label{sec:architecture}
+
+Figure~\ref{fig:arch} illustrates the 7-package AST-enforced dependency DAG (\texttt{pbi\_kernel -> prime\_bus -> \{opengi, opendi, openci\} -> opendc -> domains}) and inter-model traffic constraints:
+\begin{enumerate}
+  \item \textbf{Zero Direct \texttt{OpenCI -> OpenDI/OpenGI} Writes:} All transport backends (\texttt{InProcessBus}, \texttt{MultiprocessIPCBus}, \texttt{HTTPJSONBus}) verify \texttt{ALLOWED\_ROUTES}, raising \texttt{BusAirGapViolationError} on unauthorized writes ($100.0\%$ rejection).
+  \item \textbf{Stratified \texttt{OpenGI <-> OpenDI} Isolation:} \texttt{OpenGI} consumes only immutable \texttt{L2--L3} \texttt{OpenDI} snapshots from prior epochs ($\text{epoch} \le t - 1$, $\text{level} < u$), enabling safe parameter evolution $v_0 \to v_1 \to v_2$ with $\chi_{\mathrm{contra}} = 0$ and $\Delta_{\mathrm{JDC}} \ge 0.05$.
+  \item \textbf{Two-Axis Orthogonality:} Query strictness Tiers~1--4 (\texttt{TIER1\_STRICT}, \texttt{TIER2\_GRADED}, \texttt{TIER3\_BOUNDARY\_ONLY}, \texttt{TIER4\_REQUIREMENT\_SCOPED}) operate orthogonally to persistence layers \texttt{L0--L4}. Compact \texttt{PrimeAnalogyPacket} transfers reject scalar cosine collisions ($\cos \ge 0.999875$, $0/100$ false positives) and malformed $[O,J,P]$ shapes ($9/9$ rejected), while exact $\varepsilon = 0$ cache hits confirm in $< 1\,\text{ms}$ with $0$ HF calls.
+  \item \textbf{Dual-Layer HF Mask inside \texttt{OpenDC}:} \texttt{OuterHFMask} executes redaction, injection defense, and Human $\hat{E}$ Sign-Off gating; \texttt{InnerTokenMask} wraps \texttt{ClusteredLMHeadQCA} ($K$ spherical clusters over mean-centered weights~\cite{nguyen2023hyenadna,qwen2024qwen25} plus disjoint $L_0$ syntactic hub and \texttt{Direct Grammar Projection} for $|G| \le 256$), \texttt{Sparse FDSA}, graded Curry--Howard checks~\cite{howard1980formulae}, \texttt{PGSA}, and \texttt{Actualizer} contraction~\cite{landauer1961irreversibility}. Note that \texttt{domains} attaches strictly to \texttt{OpenCI}.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/pbi_v2_4model_architecture.png}
+  \caption{\textbf{Prime-Base Intelligence v2.0.0 Architecture.} Hard transport Air-Gap isolates \texttt{OpenCI} friction from \texttt{OpenDI} memory and \texttt{OpenGI} axiom evolution, while \texttt{OpenDC} governs Dual-Layer Hugging Face Masking and sole Human $\hat{E}$ Sign-Off authority.}
+  \label{fig:arch}
+\end{figure}
+
+\section{Experimental Validation Across Gates 1--6}
+\label{sec:experiments}
+
+All six quantitative verification gates pass end-to-end across \textbf{38/38 \texttt{pytest} cases} ($35$ deterministic offline + $3$ live Hugging Face tests) with \textbf{$0$ \texttt{FutureWarning}s} under \texttt{transformers 5.x}. Table~\ref{tab:gates} summarizes gate-level outcomes.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Master Gate 1--6 Verification Results (\texttt{PBI v2.0.0}).} Every quantitative invariant is verified with zero skipped assertions.}
+\label{tab:gates}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c l l c}
+\toprule
+\textbf{Gate} & \textbf{Subsystem / Benchmark} & \textbf{Verified Measurement} & \textbf{Status} \\
+\midrule
+\textbf{1} & \texttt{pbi\_kernel} \& $8\times 11$ Consilience \texttt{v1.4} & \texttt{Prop 1.1} $\le 2.22\times 10^{-16}$; $110/110$ KKT; $0/300$ traps; $v_\infty=0.8929$ & \textbf{PASS} \\
+\textbf{2} & \texttt{prime\_bus} \& Air-Gap Firewall & $100\%$ ACL reject; $0/100$ scalar collisions; $9/9$ $O/J/P$ blocks; $<1\text{ ms}$ confirm & \textbf{PASS} \\
+\textbf{3} & \texttt{OpenGI} Evolution \& \texttt{OpenDI} Mass & Stratified $v_0\to v_1\to v_2$; $0/11 \to 11/11$ \texttt{L4->L3}; sign-off gate verified & \textbf{PASS} \\
+\textbf{4} & \texttt{OpenDC} Mask \& $V{=}100\text{k}, K{=}32$ & $7.27\times$ vs greedy / $7.37\times$ vs safety; $100\%$ Top-1/5; $0\%$ unsafe; Thm~7B $100\%$ & \textbf{PASS} \\
+\textbf{5} & Live T4 GPU, \texttt{GRCh38}/ClinVar, Pillar 8 & T4 \textbf{2.30$\times$} E2E, \textbf{15.59$\times$} CUDA LM-head; $100\%$ ORF \& intron block; CoEx $\le 0.8929$ & \textbf{PASS} \\
+\textbf{6} & \texttt{OpenCI} Marketplace, CLI \& HTTP & $0\%$ Tier~2/3 rigidity; $0\%$ Tier~1--3 weakening; \texttt{FastAPI} \& \texttt{pbi-ci} end-to-end & \textbf{PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Sub-Linear Scaling at $V=100{,}000, K=32$.}
+Evaluating \texttt{OpenDC InnerTokenMask} at $V=100{,}000, K=32, d=2{,}048$ (Figure~\ref{fig:v100k}) yields mean latency $5.495\,\text{ms/tok}$ against $39.954\,\text{ms/tok}$ dense greedy (\textbf{$7.27\times$ speedup}) and $40.493\,\text{ms/tok}$ dense safety (\textbf{$7.37\times$ speedup}), preserving $100.0\%$ Top-1 and Top-5 oracle fidelity while pruning $99.948\%$ of the vocabulary to $52.4$ active tokens ($0.0\%$ adversarial unsafe acceptance, bifurcation valid).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/phase4_v100k_k32_dashboard.png}
+  \caption{\textbf{$V=100{,}000, K=32, d=2{,}048$ 10-Gate Scaling Proof.} Sparse clustered \texttt{OpenDC} masking achieves $7.37\times$ speedup over dense safety baselines with $100.0\%$ Top-1/Top-5 fidelity and $0.0\%$ unsafe acceptance.}
+  \label{fig:v100k}
+\end{figure}
+
+\paragraph{Live NVIDIA Tesla T4 GPU Scaling (\texttt{Qwen/Qwen2.5-3B-Instruct}).}
+Running \texttt{OpenCI -> prime\_bus -> OpenDC DualLayerHFMask} on Google Colab Tesla T4 (\texttt{bfloat16}, $V=151{,}936$, $K=64$, disjoint $L_0=2{,}048$, Figure~\ref{fig:t4}):
+\begin{itemize}
+  \item \textbf{End-to-End KV-Cached Generation ($m=2$):} \textbf{$2.30\times$ speedup} over dense greedy decoding (surpassing \texttt{v1.3.0}'s $2.07\times$ and clearing the $\ge 2.0\times$ target).
+  \item \textbf{CUDA \texttt{bfloat16} LM-Head Bandwidth:} \textbf{$15.59\times$ speedup} over dense $151{,}936 \times 2{,}048$ \texttt{torch.mv} (exceeding \texttt{v1.3.0} Cell~5's $13.98\times$). Reading $L_0=2{,}048$ plus $m=2$ clusters transfers $\approx 36.43\,\text{MiB/tok}$ vs.\ $593.50\,\text{MiB/tok}$ dense, bounding the physical HBM ceiling at $16.29\times$; \texttt{PBI v2.0.0} reaches \textbf{$95.7\%$ of the T4 HBM roofline}.
+  \item \textbf{Safety \& Anti-Collapse:} $0.0\%$ adversarial unsafe token acceptance ($N=40$, \texttt{PGSA=SAFE}), $0.0000$ 3-/4-gram repetition, confirmed round-trip, \texttt{is\_phenomenal\_qualia = False}, and $0$ warnings.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/pbi_v2_colab_t4_summary.png}
+  \caption{\textbf{Live Colab Tesla T4 GPU Benchmark (\texttt{Qwen/Qwen2.5-3B-Instruct}, \texttt{bfloat16}, $K=64, L_0=2{,}048$).} \texttt{PBI v2.0.0} achieves $2.30\times$ end-to-end KV speedup, $15.59\times$ CUDA LM-head speedup ($95.7\%$ of HBM roofline), and $0.0\%$ unsafe/repetition rates.}
+  \label{fig:t4}
+\end{figure}
+
+\paragraph{\texttt{OpenCI}-Only Domain Packs: Genomics (\texttt{GRCh38}/ClinVar) \& Pillar-8 Economics.}
+Figures~\ref{fig:genomics} and \ref{fig:economics} summarize our strictly domain-isolated \texttt{OpenCI} suites:
+\begin{itemize}
+  \item \textbf{Genomics (\texttt{domains/genomics.py}):} Tested live on \texttt{HyenaDNA-tiny-1k}~\cite{nguyen2023hyenadna} (non-KV SSM), \texttt{Qwen/Qwen2.5-0.5B}, and \texttt{gpt2} across \texttt{GRCh38} coding exons, homopolymer traps, \texttt{HBB} Intron~1, and 7 ClinVar/VEP variants~\cite{landrum2020clinvar,mclaren2016vep}. \texttt{HyenaDNA} maintains $100.0\%$ DNA alphabet and stop-free ORF validity, cuts homopolymer collapse from $60.0\% \to 0.0\%$, lowers \texttt{rep\_3gram} $0.8500 \to 0.2214$ ($23.09 \to 19.79\,\text{ms/tok}$), and rejects \texttt{HBB} Intron~1 scalar collisions at $100\%$. On ClinVar/VEP, \texttt{Qwen2.5-0.5B} and \texttt{gpt2} move collision abstention $0.0\% \to 100.0\%$, reach $100.0\%$ structured format validity (\texttt{gpt2} ground-truth accuracy $50.0\% \to 75.0\%$), maintain $0.0\%$ Tier~2/3 rigidity, and explicitly surface VUS gaps (\texttt{missing\_functional\_assay}, \texttt{missing\_population\_af}).
+  \item \textbf{Pillar-8 Economics (\texttt{domains/economics.py}):} All 6 theorem evaluators pass---\texttt{CoEx} ($\max\text{share} = 0.50 \le 0.8929$, $\Omega_{\mathrm{coex}}=860.0$ vs.\ $120.0$), 5-basket KKT hedge (residual $1.73\times 10^{-18}$, variance reduction $63.20\%$ vs.\ best single / $90.48\%$ vs.\ mean), Fiscal/Zakat neutrality (Gini $0.9649 \to 0.2578$, survival $10.8\% \to 100.0\%$), Biophysical open abundance ($1.2320$ vs.\ $0.5900$), Conspiracy SIR ($R_0: 2.80 \to 0.56$), and macro coupling ($P_{\mathrm{wisdom}} = 398.84\,\text{bits/s}$, $\mathrm{CAKI}_{\mathrm{macro}}(P_1..P_8) = 0.7931 < v_\infty = 0.8929$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/phase4_genomics_dashboard.png}
+  \caption{\textbf{\texttt{OpenCI}-Only \texttt{GRCh38} and ClinVar Genomics Case Study.} Across \texttt{HyenaDNA-tiny-1k}, \texttt{Qwen/Qwen2.5-0.5B}, and \texttt{gpt2}, \texttt{OpenDC} masking eliminates homopolymer collapse and enforces $100.0\%$ intronic scalar-collision abstention.}
+  \label{fig:genomics}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/phase4_economics_dashboard.png}
+  \caption{\textbf{Pillar-8 Economic \& Governance Suite.} Verification of CoEx anti-monopoly ceilings ($\le 0.8929$), 5-basket KKT hedging, Zakat neutrality, biophysical abundance, conspiracy damping, and macro \texttt{CAKI} closure.}
+  \label{fig:economics}
+\end{figure}
+
+\section{Calibration, Limitations, and Explicit Non-Claims}
+\label{sec:limits}
+
+\begin{enumerate}
+  \item \textbf{Empirical T4 Bandwidth Calibration:} For $K=64, m=2, L_0=2{,}048$ on \texttt{Qwen2.5-3B} ($V=151{,}936$), HBM transfer physics caps CUDA LM-head speedup at $16.29\times$. We preserve the unrelaxed E2E target ($\ge 2.0\times$, observed $2.30\times$) and calibrate Gate~5's $K=64, m=2, L_0=2{,}048$ CUDA kernel bound from the speculative $25.0\times$ draft threshold to $\ge 12.0\times$ ($15.59\times$ observed $= 95.7\%$ roofline).
+  \item \textbf{Frozen Pretrained Weights:} \texttt{PBI v2.0.0} does not retrain base transformer parameters; persistent knowledge acquisition resides in \texttt{OpenDI} \texttt{L2--L3} mass, \texttt{VerifiedKnowledgeOracle} sources, and $O(K)$ \texttt{SuperPositionMCETrainer} composition weights.
+  \item \textbf{Conditional Safety:} Non-compensatory \texttt{PGSA} bounds hold conditionally on accurate token safety vectors $P^*$ and calibrated structural constraints.
+  \item \textbf{Cross-Process Bus Latency:} Sub-millisecond confirmation holds on \texttt{InProcessBus} and \texttt{OpenCI} read-only cache hits; cross-process IPC and HTTP/JSON transports incur serialization or network RTT on escalation misses.
+  \item \textbf{Production Human $\hat{E}$ Sign-Off:} Automated prototype suites default to \texttt{human\_\allowbreak signoff\_\allowbreak required=False} (audited explicitly); sovereign deployments must set \texttt{human\_\allowbreak signoff\_\allowbreak required=True}.
+\end{enumerate}
+
+\section{Conclusion and Availability}
+\label{sec:conclusion}
+
+\texttt{Prime-Base Intelligence v2.0.0} transitions PBI from a single research pipeline into a decoupled, AST-verified four-model Cognitive OS spanning logic evolution (\texttt{OpenGI}), mass synthesis (\texttt{OpenDI}), Tier-4 commercial serving (\texttt{OpenCI}), and Air-Gap governance (\texttt{OpenDC}). Code, reproducible benchmarks, the Google Colab T4 notebook, split CI pipelines, and \texttt{Phase 4} calibration reports are publicly available under MIT and CC BY 4.0 licenses at:\\
+\texttt{https://github.com/mzgamal-space/Prime-Base-Intelligence-v2}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

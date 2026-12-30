@@ -1,0 +1,109 @@
+\begin{thebibliography}{10}
+
+\bibitem{abbasi2024mitigating}
+Yasin Abbasi-Yadkori, Ilja Kuzborskij, David Stutz, Andr{\'a}s Gy{\"o}rgy, Adam
+  Fisch, Arnaud Doucet, Iuliya Beloshapka, Wei-Hung Weng, Yao-Yuan Yang, Csaba
+  Szepesv{\'a}ri, Ali~Taylan Cemgil, and Nenad Tomasev.
+\newblock Mitigating {LLM} hallucinations via conformal abstention.
+\newblock {\em arXiv preprint arXiv:2405.01563v1}, 2024.
+
+\bibitem{hodel2025epistemic}
+Damian Hodel and Jevin~D. West.
+\newblock Epistemic diversity across language models mitigates knowledge
+  collapse.
+\newblock {\em arXiv preprint arXiv:2512.15011v3}, 2025.
+
+\bibitem{holtzman2019curious}
+Ari Holtzman, Jan Buys, Li~Du, Maxwell Forbes, and Yejin Choi.
+\newblock The curious case of neural text degeneration.
+\newblock {\em arXiv preprint arXiv:1904.09751v2}, 2019.
+
+\bibitem{howard1980formulae}
+William~A. Howard.
+\newblock The formulae-as-types notion of construction.
+\newblock In Jonathan~P. Seldin and J.~Roger Hindley, editors, {\em To H. B.
+  Curry: Essays on Combinatory Logic, Lambda Calculus and Formalism}, pages
+  479--490. Academic Press, 1980.
+
+\bibitem{landauer1961irreversibility}
+Rolf Landauer.
+\newblock Irreversibility and heat generation in the computing process.
+\newblock {\em IBM Journal of Research and Development}, 5(3):183--191, 1961.
+
+\bibitem{landrum2020clinvar}
+Melissa~J. Landrum, Shanmuga Chitipiralla, Garth~R. Brown, Chao Chen, Baoshan
+  Gu, Jennifer Hart, Douglas Hoffman, Wonhee Jang, Kuljeet Kaur, Chunlei Liu,
+  et~al.
+\newblock {ClinVar}: improvements to accessing data.
+\newblock {\em Nucleic Acids Research}, 48(D1):D835--D844, 2020.
+
+\bibitem{liu2024kan}
+Ziming Liu, Yixuan Wang, Sachin Vaidya, Fabian Ruehle, James Halverson, Marin
+  Solja{\v{c}}i{\'c}, Thomas~Y. Hou, and Max Tegmark.
+\newblock {KAN}: Kolmogorov-arnold networks.
+\newblock {\em arXiv preprint arXiv:2404.19756v5}, 2024.
+
+\bibitem{lovett2026tragedy}
+Stephen Lovett.
+\newblock The tragedy of the cognitive commons: Validation tethers and human
+  mastery in {AI}-delegated work.
+\newblock {\em Human Resource Development Review}, 2026.
+
+\bibitem{mclaren2016vep}
+William McLaren, Laurent Gil, Sarah~E. Hunt, Harpreet~Singh Riat, Graham R.~S.
+  Ritchie, Anja Thormann, Paul Flicek, and Fiona Cunningham.
+\newblock The {Ensembl} variant effect predictor.
+\newblock {\em Genome Biology}, 17:122, 2016.
+
+\bibitem{nguyen2023hyenadna}
+Eric Nguyen, Michael Poli, Marjan Faizi, Armin Thomas, Callum Birch-Sykes,
+  Michael Wornow, Aman Patel, Clayton Rabideau, Stefano Massaroli, Yoshua
+  Bengio, Stefano Ermon, Christopher R{\'e}, and Stephen Baccus.
+\newblock {HyenaDNA}: Long-range genomic sequence modeling at single nucleotide
+  resolution.
+\newblock {\em Advances in Neural Information Processing Systems (NeurIPS)},
+  36, 2023.
+\newblock arXiv:2306.15794.
+
+\bibitem{noureldin2026conciseness}
+Mohamed Gamal Eldin~Abdelaziz Noureldin.
+\newblock The conciseness framework: Unified epistemological and computational
+  foundations.
+\newblock \url{https://github.com/mzgamal-space/The-Conciseness-Framework},
+  2026.
+\newblock ORCID: 0009-0006-3991-1153.
+
+\bibitem{noureldin2026pbi_v1}
+Mohamed Gamal Eldin~Abdelaziz Noureldin.
+\newblock Prime-base intelligence ({v1.3.0}): Sub-linear clustered lm-head
+  decoding and non-compensatory log-barrier inference steering for large
+  language models.
+\newblock \url{https://github.com/mzgamal-space/Prime-Base-Intelligence}, 2026.
+\newblock ORCID: 0009-0006-3991-1153.
+
+\bibitem{pan2026blind}
+Zhuoshi Pan, Junru Lu, Yan Qian, H.~Vicky Zhao, Di~Yin, and Xing Sun.
+\newblock Blind men and the elephant: Probing the epistemic myopia of {LLMs}
+  under long-tail divergent knowledge.
+\newblock {\em arXiv preprint arXiv:2608.28478v1}, 2026.
+
+\bibitem{qwen2024qwen25}
+{Qwen Team}.
+\newblock {Qwen2.5} technical report.
+\newblock {\em arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem{sharma2023towards}
+Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell,
+  Samuel~R. Bowman, Newton Cheng, Esin Durmus, Zac Hatfield-Dodds, Scott~R.
+  Johnston, et~al.
+\newblock Towards understanding sycophancy in language models.
+\newblock {\em arXiv preprint arXiv:2310.13548v4}, 2023.
+
+\bibitem{shumailov2024curse}
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Nicolas Papernot, Ross Anderson,
+  and Yarin Gal.
+\newblock Ai models collapse when trained on recursively generated data.
+\newblock {\em Nature}, 631:755--759, 2024.
+\newblock arXiv:2305.17493v3.
+
+\end{thebibliography}
