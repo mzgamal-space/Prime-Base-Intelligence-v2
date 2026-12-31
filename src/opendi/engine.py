@@ -42,6 +42,7 @@ from pbi_kernel.knowledge_oracle import (
 from pbi_kernel.mce import KnowledgeLayer, MCEObject
 from pbi_kernel.neural import MCECompositionResult, SuperPositionMCETrainer
 from pbi_kernel.primes import PrimeVector
+from pbi_kernel.role_metrics import LivingOrderResult, compute_living_order
 from pbi_kernel.tier_router import ExecutionTier, TierRouter
 from prime_bus.errors import BusRouteNotFoundError, BusValidationError
 from prime_bus.schemas import (
@@ -158,6 +159,8 @@ class OpenDIEngine:
         self.super_cluster_dim = int(super_cluster_dim)
         self.mce_trainer: Optional[SuperPositionMCETrainer] = None
         self.received_evolutions: List[PrimeConfigEvolutionDelta] = []
+        self.last_living_order: Optional[LivingOrderResult] = None
+        self._epoch_living_order: Dict[int, LivingOrderResult] = {}
         self._bus: Optional[PrimeBusTransport] = None
 
         if auto_bootstrap:
@@ -595,6 +598,21 @@ class OpenDIEngine:
             rationale="Verified OpenDI synthesis turn.",
         )
         ev = branch.session.evaluate(scope="full_11_operators")
+        lo_res = compute_living_order(
+            caki=branch.caki,
+            knowledge_score=0.94,
+            order_score=0.95,
+            def_omega=branch.def_omega,
+            chi_contra=0.0,
+            epsilon=pkt.epsilon,
+            steps_used=1,
+            step_budget=pkt.step_budget,
+            mass_m=float(pkt.mce_gateway.mass_m),
+            epoch_id=self.mass_store.current_l3_epoch,
+            domain_id=domain_id,
+        )
+        self.last_living_order = lo_res
+        self._epoch_living_order[lo_res.epoch_id] = lo_res
         return SynthesisResult(
             topic_id=topic_id,
             query=query,
@@ -931,6 +949,21 @@ class OpenDIEngine:
         archived_ids = self.mass_store._last_archived_ids
         br.promoted_l3_id = mce_id
         self._sync_mce_trainer()
+        lo_promo = compute_living_order(
+            caki=cryst_obj.caki,
+            knowledge_score=1.0,
+            order_score=1.0,
+            def_omega=br.def_omega,
+            chi_contra=0.0,
+            epsilon=0.0,
+            steps_used=1,
+            step_budget=target_l3_sig.step_budget,
+            mass_m=11.0,
+            epoch_id=self.mass_store.current_l3_epoch,
+            domain_id=target_l3_sig.domain_id,
+        )
+        self.last_living_order = lo_promo
+        self._epoch_living_order[lo_promo.epoch_id] = lo_promo
         cryst_item = L3SnapshotItem(
             mce_id=cryst_obj.mce_id,
             layer=int(cryst_obj.layer),
@@ -1012,6 +1045,22 @@ class OpenDIEngine:
 
                 ev_active = br.session.evaluate(scope="active_conversation")
                 ev_full = br.session.evaluate(scope="full_11_operators")
+
+                lo_turn = compute_living_order(
+                    caki=br.caki,
+                    knowledge_score=v.knowledge_score,
+                    order_score=v.order_score,
+                    def_omega=br.def_omega,
+                    chi_contra=v.chi_contra,
+                    epsilon=0.0 if not payload.quarantined else 0.55,
+                    steps_used=1,
+                    step_budget=64,
+                    mass_m=float(len(br.curated_events) + 1),
+                    epoch_id=self.mass_store.current_l3_epoch,
+                    domain_id=payload.domain_id,
+                )
+                self.last_living_order = lo_turn
+                self._epoch_living_order[lo_turn.epoch_id] = lo_turn
 
                 opengi_verified = True
                 opengi_status = "EXACT_TRANSPORT"
@@ -1172,6 +1221,8 @@ class OpenDIEngine:
                     "opengi_evolutions": tuple(evolved_ids),
                     "promoted_readonly_item": ro_item,
                     "promoted_readonly_packet": ro_pkt,
+                    "living_order_metric": self.last_living_order.o_living if self.last_living_order else None,
+                    "living_order_epoch": self.last_living_order.epoch_id if self.last_living_order else self.mass_store.current_l3_epoch,
                 }
 
             if not isinstance(payload, L4FrictionEvent):
@@ -1180,7 +1231,28 @@ class OpenDIEngine:
                 push_cert_id=f"opendc_{payload.event_id}",
                 curated_event=payload,
             )
-            return {"accepted": True, "branch_id": br.branch_id, "curated_count": len(br.curated_events)}
+            lo_ev = compute_living_order(
+                caki=br.caki,
+                knowledge_score=0.90,
+                order_score=0.90,
+                def_omega=br.def_omega,
+                chi_contra=float(payload.chi_contra_signal),
+                epsilon=0.0,
+                steps_used=1,
+                step_budget=64,
+                mass_m=float(len(br.curated_events) + 1),
+                epoch_id=self.mass_store.current_l3_epoch,
+                domain_id=br.domain,
+            )
+            self.last_living_order = lo_ev
+            self._epoch_living_order[lo_ev.epoch_id] = lo_ev
+            return {
+                "accepted": True,
+                "branch_id": br.branch_id,
+                "curated_count": len(br.curated_events),
+                "living_order_metric": lo_ev.o_living,
+                "living_order_epoch": lo_ev.epoch_id,
+            }
 
         if kind == MessageKind.ESCALATION_SYNTH_REQ:
             if not isinstance(payload, EscalationSynthRequest):
@@ -1255,3 +1327,16 @@ class OpenDIEngine:
             return {"received": True, "to_version": payload.to_version}
 
         return payload
+
+    def get_role_telemetry_summary(self) -> Dict[str, Any]:
+        """Summarize OpenDI role measurement: Justified Knowledge (K) enabled by P tempered by M -> O_living."""
+        lo = self.last_living_order
+        return {
+            "model": "OpenDI",
+            "role": "Justified Knowledge (K), enabled by Power (P), tempered by Mercy (M) -> Living Order",
+            "l3_epoch": self.mass_store.current_l3_epoch,
+            "latest_o_living": (round(lo.o_living, 6) if lo is not None else None),
+            "latest_tau_mercy_disc": (round(lo.tau_mercy_disc, 6) if lo is not None else None),
+            "latest_domain_id": (lo.domain_id if lo is not None else None),
+            "epoch_count_tracked": len(self._epoch_living_order),
+        }

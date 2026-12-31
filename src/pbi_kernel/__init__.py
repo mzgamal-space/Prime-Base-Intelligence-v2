@@ -129,6 +129,29 @@ from pbi_kernel.safety import (
     ValenceProxy,
     run_three_agent_rl_benchmark,
 )
+from pbi_kernel.role_metrics import (
+    CANONICAL_FOUR_MODEL_ROLES,
+    M4_MATRIX,
+    M5_MATRIX,
+    DynamicMercyController,
+    ExogenousNatureMetricResult,
+    FourModelRoleSpec,
+    LivingOrderedKnowledgeResult,
+    LivingOrderResult,
+    MercyBridgeEvaluation,
+    ObservabilitySnapshot,
+    PrimeObservabilityEstimator,
+    build_role_operator_matrix,
+    compute_exogenous_mercy_nature,
+    compute_living_order,
+    compute_living_ordered_knowledge,
+    continuous_mercy_resolution,
+    discrete_mercy_tempering,
+    verify_complementary_annihilation,
+    verify_non_commutative_rank,
+    verify_observability_matrices,
+    verify_small_gain_stability,
+)
 from pbi_kernel.tier_router import (
     OPERATOR_TIER_MAP,
     ExecutionTier,
@@ -137,7 +160,7 @@ from pbi_kernel.tier_router import (
     TierRoutingDecision,
 )
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 
 __all__ = [
     "__version__",
@@ -258,4 +281,25 @@ __all__ = [
     "OPERATOR_TIER_MAP",
     "TierRoutingDecision",
     "TierRouter",
+    "M4_MATRIX",
+    "M5_MATRIX",
+    "FourModelRoleSpec",
+    "CANONICAL_FOUR_MODEL_ROLES",
+    "build_role_operator_matrix",
+    "verify_non_commutative_rank",
+    "verify_complementary_annihilation",
+    "discrete_mercy_tempering",
+    "continuous_mercy_resolution",
+    "LivingOrderedKnowledgeResult",
+    "compute_living_ordered_knowledge",
+    "LivingOrderResult",
+    "compute_living_order",
+    "ExogenousNatureMetricResult",
+    "compute_exogenous_mercy_nature",
+    "verify_small_gain_stability",
+    "MercyBridgeEvaluation",
+    "DynamicMercyController",
+    "verify_observability_matrices",
+    "ObservabilitySnapshot",
+    "PrimeObservabilityEstimator",
 ]

@@ -30,6 +30,7 @@ from pbi_kernel.curry_howard import (
 )
 from pbi_kernel.fdsa import ReferenceDomain
 from pbi_kernel.mce import KnowledgeLayer
+from pbi_kernel.role_metrics import LivingOrderedKnowledgeResult, compute_living_ordered_knowledge
 from prime_bus.errors import BusStratificationError
 from prime_bus.schemas import (
     BusEndpoint,
@@ -41,6 +42,7 @@ from prime_bus.schemas import (
     MessageKind,
     PrimeAnalogyPacket,
     PrimeConfigEvolutionDelta,
+    RoleMeasurementTelemetry,
 )
 
 
@@ -65,11 +67,15 @@ class DynamicPrimeEvolutionEngine:
         solver: Optional[BoundedSymbolicSolver] = None,
         regularizer: Optional[BoundaryRegularizer] = None,
         eps_conflict: float = 0.0225,
+        enforce_per_domain_monotonicity: bool = False,
     ) -> None:
         self.archive = archive
         self.solver = solver or BoundedSymbolicSolver()
         self.regularizer = regularizer or BoundaryRegularizer()
         self.eps_conflict = float(eps_conflict)
+        self.enforce_per_domain_monotonicity = bool(enforce_per_domain_monotonicity)
+        self._domain_ok_living: Dict[str, float] = {}
+        self.last_ok_living_by_domain: Dict[str, LivingOrderedKnowledgeResult] = {}
         self._pending: Dict[str, Tuple[EvolutionOutcome, PrimeConfigVersion]] = {}
         self._lock = threading.RLock()
 
@@ -136,6 +142,26 @@ class DynamicPrimeEvolutionEngine:
                 raw_profile=item.prime_profile,
                 domain_mass=item.mass,
             )
+            with self._lock:
+                prior_ok_living = self._domain_ok_living.get(item.domain)
+            ok_res = compute_living_ordered_knowledge(
+                caki=item.caki,
+                k_D=derived.k_D,
+                def_omega=item.def_omega,
+                chi_contra=chi_contra,
+                epsilon=0.0 if chi_contra == 0.0 else 1.0,
+                steps_used=derived.steps_used,
+                step_budget=64,
+                complexity_c=item.complexity,
+                epoch_id=item.epoch_id,
+                domain_id=item.domain,
+                prior_ok_living=prior_ok_living,
+            )
+            monotonicity_regression = bool(
+                self.enforce_per_domain_monotonicity
+                and ok_res.delta_ok_living is not None
+                and ok_res.delta_ok_living < -1e-9
+            )
 
             # Detect P-19 conflict conditions or class shifts
             p19_conflict = bool(item.def_omega > 0.15)
@@ -179,9 +205,24 @@ class DynamicPrimeEvolutionEngine:
                 omega_e_ref=float(max(-1.0, min(1.0, 2.0 * item.caki - 1.0))),
             )
 
-            requires_signoff = bool(chi_contra > 0.0 or p19_conflict or touches_tier3)
+            requires_signoff = bool(chi_contra > 0.0 or p19_conflict or touches_tier3 or monotonicity_regression)
             w_diag = tuple(float(x) for x in np.diag(derived.W_D))
             evo_id = f"evo_{item.mce_id}_{to_ver}_{uuid.uuid4().hex[:6]}"
+            gi_telemetry = RoleMeasurementTelemetry(
+                model_role="OPENGI",
+                primary_metric_name="ok_living",
+                primary_metric_value=ok_res.ok_living,
+                secondary_metric_name="k_D",
+                secondary_metric_value=derived.k_D,
+                epoch_id=item.epoch_id,
+                delta_ok_living=ok_res.delta_ok_living,
+                recommended_action=(
+                    "ESCALATE_OK_LIVING_REGRESSION"
+                    if monotonicity_regression
+                    else "EVOLVE_LIVING_ORDERED_KNOWLEDGE"
+                ),
+                mode="active" if self.enforce_per_domain_monotonicity else "shadow",
+            )
             pkt = PrimeAnalogyPacket(
                 packet_id=f"pkt_{evo_id}",
                 kind=MessageKind.PRIME_EVOLUTION_DELTA,
@@ -227,6 +268,7 @@ class DynamicPrimeEvolutionEngine:
                 p19_conflict_detected=p19_conflict,
                 touches_tier3_boundary=touches_tier3,
                 requires_opendc_signoff=requires_signoff,
+                role_telemetry=gi_telemetry,
             )
 
             ref_dom = ReferenceDomain(
@@ -267,6 +309,9 @@ class DynamicPrimeEvolutionEngine:
                     approved_signoff_cert_id=None,
                 )
                 self.archive.append_version(ver)
+                with self._lock:
+                    self._domain_ok_living[item.domain] = ok_res.ok_living
+                    self.last_ok_living_by_domain[item.domain] = ok_res
                 outcomes.append(
                     EvolutionOutcome(
                         delta=delta,
@@ -284,7 +329,7 @@ class DynamicPrimeEvolutionEngine:
                     summary=(
                         f"OpenGI evolution {from_ver} -> {to_ver} for '{item.domain}' escalated: "
                         f"chi_contra={chi_contra}, p19_conflict={p19_conflict}, tier3={touches_tier3}, "
-                        f"conflicts={sorted(conflict_preds)}."
+                        f"monotonicity_regression={monotonicity_regression}, conflicts={sorted(conflict_preds)}."
                     ),
                     payload_digest_sha256=pkt.schema_hash,
                     l4_caki=item.caki,
@@ -351,4 +396,7 @@ class DynamicPrimeEvolutionEngine:
             approved_signoff_cert_id=cert.cert_id,
         )
         self.archive.append_version(signed_ver)
+        if out.delta.role_telemetry is not None:
+            with self._lock:
+                self._domain_ok_living[ver.domain_id] = float(out.delta.role_telemetry.primary_metric_value)
         return True

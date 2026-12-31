@@ -63,6 +63,28 @@ class MCEGatewayMetrics:
 
 
 @dataclass(frozen=True)
+class RoleMeasurementTelemetry:
+    """Optional four-model Prime role & Mercy-Time-Power Bridge telemetry carried over prime_bus."""
+
+    model_role: Literal["OPENGI", "OPENDI", "OPENCI", "OPENDC"]
+    primary_metric_name: str
+    primary_metric_value: float
+    secondary_metric_name: Optional[str] = None
+    secondary_metric_value: Optional[float] = None
+    epoch_id: int = 0
+    source_epoch_t: Optional[int] = None
+    observed_epoch_t_plus_dt: Optional[int] = None
+    requested_epsilon_res: Optional[float] = None
+    delta_bridge_surplus: Optional[float] = None
+    action_justified: Optional[bool] = None
+    recommended_action: str = ""
+    peace_op: Optional[float] = None
+    cognitive_drift_delta: Optional[float] = None
+    delta_ok_living: Optional[float] = None
+    mode: str = "active"
+
+
+@dataclass(frozen=True)
 class PrimeAnalogyPacket:
     packet_id: str
     kind: MessageKind
@@ -166,6 +188,7 @@ class L4FrictionEvent:
     reference_anchors: Tuple[str, ...] = ()
     candidate_packet: Optional[PrimeAnalogyPacket] = None
     target_l3_packet: Optional[PrimeAnalogyPacket] = None
+    role_telemetry: Optional[RoleMeasurementTelemetry] = None
 
 
 @dataclass(frozen=True)
@@ -200,6 +223,7 @@ class CuratedTurnPush:
     l3_reference_caki: Optional[float] = None
     candidate_packet: Optional[PrimeAnalogyPacket] = None
     target_l3_packet: Optional[PrimeAnalogyPacket] = None
+    role_telemetry: Optional[RoleMeasurementTelemetry] = None
 
 
 @dataclass(frozen=True)
@@ -248,6 +272,7 @@ class MaskedInferenceResult:
     is_phenomenal_qualia: bool = False
     reg_residuals: Tuple[str, ...] = ()
     transport_status: str = ""
+    role_telemetry: Optional[RoleMeasurementTelemetry] = None
 
 
 @dataclass(frozen=True)
@@ -287,6 +312,7 @@ class PrimeConfigEvolutionDelta:
     p19_conflict_detected: bool
     touches_tier3_boundary: bool
     requires_opendc_signoff: bool
+    role_telemetry: Optional[RoleMeasurementTelemetry] = None
 
 
 @dataclass(frozen=True)
@@ -416,6 +442,8 @@ class BusEnvelope:
 
 
 _PAYLOAD_REGISTRY: Dict[str, Type[Any]] = {
+    "MCEGatewayMetrics": MCEGatewayMetrics,
+    "RoleMeasurementTelemetry": RoleMeasurementTelemetry,
     "PrimeAnalogyPacket": PrimeAnalogyPacket,
     "TwoSpeedConfirmRequest": TwoSpeedConfirmRequest,
     "TwoSpeedConfirmResponse": TwoSpeedConfirmResponse,
@@ -459,6 +487,51 @@ def _json_encode_obj(obj: Any) -> Any:
 def _reconstruct_payload(type_name: str, data: Any) -> Any:
     if type_name == "dict" or data is None or not isinstance(data, dict):
         return data
+    if type_name == "RoleMeasurementTelemetry":
+        return RoleMeasurementTelemetry(
+            model_role=data["model_role"],
+            primary_metric_name=str(data["primary_metric_name"]),
+            primary_metric_value=float(data["primary_metric_value"]),
+            secondary_metric_name=data.get("secondary_metric_name"),
+            secondary_metric_value=(
+                float(data["secondary_metric_value"])
+                if data.get("secondary_metric_value") is not None
+                else None
+            ),
+            epoch_id=int(data.get("epoch_id", 0)),
+            source_epoch_t=(
+                int(data["source_epoch_t"]) if data.get("source_epoch_t") is not None else None
+            ),
+            observed_epoch_t_plus_dt=(
+                int(data["observed_epoch_t_plus_dt"])
+                if data.get("observed_epoch_t_plus_dt") is not None
+                else None
+            ),
+            requested_epsilon_res=(
+                float(data["requested_epsilon_res"])
+                if data.get("requested_epsilon_res") is not None
+                else None
+            ),
+            delta_bridge_surplus=(
+                float(data["delta_bridge_surplus"])
+                if data.get("delta_bridge_surplus") is not None
+                else None
+            ),
+            action_justified=data.get("action_justified"),
+            recommended_action=str(data.get("recommended_action", "")),
+            peace_op=(float(data["peace_op"]) if data.get("peace_op") is not None else None),
+            cognitive_drift_delta=(
+                float(data["cognitive_drift_delta"])
+                if data.get("cognitive_drift_delta") is not None
+                else None
+            ),
+            delta_ok_living=(
+                float(data["delta_ok_living"])
+                if data.get("delta_ok_living") is not None
+                else None
+            ),
+            mode=str(data.get("mode", "active")),
+        )
     if type_name == "PrimeAnalogyPacket":
         return PrimeAnalogyPacket(
             packet_id=data["packet_id"],
@@ -548,6 +621,11 @@ def _reconstruct_payload(type_name: str, data: Any) -> Any:
                 if data.get("target_l3_packet") is not None
                 else None
             ),
+            role_telemetry=(
+                _reconstruct_payload("RoleMeasurementTelemetry", data["role_telemetry"])
+                if data.get("role_telemetry") is not None
+                else None
+            ),
         )
     if type_name == "ConsilienceJudgeVerdict":
         return ConsilienceJudgeVerdict(
@@ -584,6 +662,11 @@ def _reconstruct_payload(type_name: str, data: Any) -> Any:
             target_l3_packet=(
                 _reconstruct_payload("PrimeAnalogyPacket", data["target_l3_packet"])
                 if data.get("target_l3_packet") is not None
+                else None
+            ),
+            role_telemetry=(
+                _reconstruct_payload("RoleMeasurementTelemetry", data["role_telemetry"])
+                if data.get("role_telemetry") is not None
                 else None
             ),
         )
@@ -643,6 +726,11 @@ def _reconstruct_payload(type_name: str, data: Any) -> Any:
             is_phenomenal_qualia=bool(data.get("is_phenomenal_qualia", False)),
             reg_residuals=tuple(data.get("reg_residuals", ())),
             transport_status=str(data.get("transport_status", "")),
+            role_telemetry=(
+                _reconstruct_payload("RoleMeasurementTelemetry", data["role_telemetry"])
+                if data.get("role_telemetry") is not None
+                else None
+            ),
         )
     if type_name == "HumanSignOffRequest":
         return HumanSignOffRequest(
@@ -669,6 +757,11 @@ def _reconstruct_payload(type_name: str, data: Any) -> Any:
             p19_conflict_detected=bool(data["p19_conflict_detected"]),
             touches_tier3_boundary=bool(data["touches_tier3_boundary"]),
             requires_opendc_signoff=bool(data["requires_opendc_signoff"]),
+            role_telemetry=(
+                _reconstruct_payload("RoleMeasurementTelemetry", data["role_telemetry"])
+                if data.get("role_telemetry") is not None
+                else None
+            ),
         )
     if type_name == "MissingInfoQuery":
         return MissingInfoQuery(

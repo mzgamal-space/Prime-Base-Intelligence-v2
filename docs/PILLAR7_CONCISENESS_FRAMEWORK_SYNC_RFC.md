@@ -45,3 +45,11 @@ Across `Phases 1–5` of building **Prime-Base Intelligence (`PBI v2.0.0`)**, st
   - `docs/figures/phase4_economics_dashboard.{png,svg}`
 - [ ] Update `07_Prime_Base_Intelligence/validate_pillar7_pbi.py` and `pillar7_audit_results.json` to assert `8×11` `v_inf = 0.8929`, `U_strict = 0.9841`, and the `8`-pillar closure check (`0.7931 < 0.8929`).
 - [ ] Update root `README.md` and `run_all_validations.py` in `The-Conciseness-Framework` so all 8 Pillars (`P1–P8`) pass end-to-end validation consistently.
+
+
+---
+
+## 4. `PBI v2.2.0` Companion Notes (Four-Model Prime Role Alignment — Sibling Isolation Preserved)
+
+- **Pillar 1 Theorem 4.4 Dual-Regime Contractive Correction:** Document in Pillar 7 (`v2.20`) that discrete/graded Curry–Howard proofs (`OpenGI`, `OpenDI`) replace raw $k_{\mathcal{M}}$ scaling with $\tau_{\mathcal{M}}^{\text{disc}} = (1 - k_{\text{eff}})\exp(-\varepsilon/\varepsilon_{\text{cap}})(1 - s/(B+1))_+$ (preserving `epsilon == 0.0` exact transport and fast Banach contraction), while continuous `OpenCI` `Nature*` sensing uses Landauer-bounded $\psi_{\mathcal{M}}^{\text{cont}}(\varepsilon, k_{\min})$.
+- **Orthogonal Mercy Bridges:** Record the verified four-model extension (`OpenDC`: Mercy–Time–Power Bridge for Action, $\Delta_{\text{bridge}} \ge 0$; `OpenCI`: temporally stratified Mercy–Nature\* Resolution & Perspective Depth at $t+\Delta t$) without mutating locked Pillar 1 `v2.10` or `The-Conciseness-Framework` inside this release cycle.

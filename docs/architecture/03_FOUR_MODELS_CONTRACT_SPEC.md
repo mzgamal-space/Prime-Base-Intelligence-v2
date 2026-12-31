@@ -273,3 +273,14 @@ sequenceDiagram
         DC-->>GI: HUMAN_SIGNOFF_CERT
     end
 ```
+
+---
+
+## 6. `PBI v2.2.0` Four-Model Prime Roles, Orthogonal Mercy Bridges & $M_5$ Observability
+
+1. **Canonical Four-Model Role Decomposition (`src/pbi_kernel/role_metrics.py`):**
+   - **`OpenGI` (Slow Stock, Tier 1, $c$):** Justified Justice ($\mathcal{J}[\mathcal{J}]$), enabled by Mercy ($\mathcal{M}$), tempered by Power ($\mathcal{P}$) $\to$ measures **Living Ordered Knowledge** (`OK_living`). Attaches per-domain `OK_living` telemetry onto `PrimeConfigEvolutionDelta` (with opt-in `enforce_per_domain_monotonicity=True` escalation to `OpenDC` instead of `derived.s_drift`).
+   - **`OpenDI` (Slow Stock, Tiers 2–3, $m$):** Justified Knowledge ($\mathcal{J}[\mathcal{K}]$), enabled by Power ($\mathcal{P}$), tempered by Mercy ($\mathcal{M}$) $\to$ measures **Living Order** (`O_living`, sign-corrected Pillar 1 Thm 4.4 via $\tau_{\mathcal{M}}^{\text{disc}}$ preserving `epsilon == 0.0` exact proofs).
+   - **`OpenCI` (Fast Exogenous Flow, Tier 4, `Nature*`):** Justified Order at epoch $t$ ($\mathcal{J}_t[\mathcal{O}]$), enabled by Knowledge ($\mathcal{K}$), tempered by Power ($\mathcal{P}$) $\to$ measures **Mercy–Nature\* Resolution & Exogenous Justice** $(\mathcal{M}_{\text{res}}^{\text{CI}}, \mathcal{J}_{\text{res}}^{\text{CI}})$ at $t+\Delta t$ justifying Knowledge depth ($\varepsilon_{\text{res}}$) and `Q_omega` perspective breadth.
+   - **`OpenDC` (Fast Executive Control, $e$):** Justified Power ($\mathcal{J}[\mathcal{P}]$), enabled by Order ($\mathcal{O}$), tempered by Knowledge ($\mathcal{K}$) $\to$ governs the **Mercy–Time–Power Bridge** $(\mathcal{M}_{\text{act}}^{\text{DC}}, \mathcal{P}_{\text{eff}}, \Delta t)$ to justify **Action** via Landauer surplus $\Delta_{\text{bridge}} = (\mathcal{P}_{\text{eff}}\cdot\Delta t)/c_0 - \ln(1/\varepsilon_{\text{res}}) \ge 0$.
+2. **Active Default Rollout & Exclusive `OpenDC` Observability:** `OpenDCGovernor` hosts `PrimeObservabilityEstimator` (unimodular $M_5$ $\exp(-v)$ inversion + epoch-alignment & unconfounded bridge ratio diagnostics) and `DynamicMercyController`, promoted after `11/11` Go/No-Go benchmark verification to **`dynamic_mercy_mode="active"`** as the default (with `"shadow"` retained for opt-in `v2.1.0` static-`0.25` equivalence auditing), enforcing Jury Small-Gain stability $g_{\text{verified}} < (1-a)/b$ and hard provenance gating ($g_{\text{unverified}} = 0$). `OpenGI` attaches per-domain `OK_living` telemetry and keeps strict escalation opt-in via `enforce_per_domain_monotonicity: bool = False`.

@@ -59,6 +59,7 @@ class OpenGIEngine:
         step_budget: int = 64,
         timeout_s: float = 2.0,
         auto_bootstrap: bool = True,
+        enforce_per_domain_monotonicity: bool = False,
     ) -> None:
         self.archive = PrimeConfigArchive()
         self.solver = BoundedSymbolicSolver(step_budget=step_budget, timeout_s=timeout_s)
@@ -70,6 +71,7 @@ class OpenGIEngine:
             archive=self.archive,
             solver=self.solver,
             regularizer=self.regularizer,
+            enforce_per_domain_monotonicity=enforce_per_domain_monotonicity,
         )
         self._bus: Optional[PrimeBusTransport] = None
         if auto_bootstrap:
@@ -269,6 +271,33 @@ class OpenGIEngine:
                 caki_snapshot=pr.verified_caki,
             )
         return MCEGatewayMetrics(mass_m=1.0, complexity_c=1.0, entropy_def_omega=0.1, caki_snapshot=0.5)
+
+    def get_role_telemetry_summary(self) -> Dict[str, Any]:
+        """Summarize OpenGI role measurement: Justified Justice (J) enabled by M tempered by P -> OK_living."""
+        with self.evolution._lock:
+            domain_ok = dict(self.evolution._domain_ok_living)
+            latest_results = {
+                dom: {
+                    "ok_living": round(res.ok_living, 6),
+                    "tau_mercy_disc": round(res.tau_mercy_disc, 6),
+                    "k_D": round(res.k_D, 6),
+                    "epoch_id": res.epoch_id,
+                    "delta_ok_living": (
+                        round(res.delta_ok_living, 6) if res.delta_ok_living is not None else None
+                    ),
+                }
+                for dom, res in self.evolution.last_ok_living_by_domain.items()
+            }
+        latest_ok = list(domain_ok.values())[-1] if domain_ok else None
+        return {
+            "model": "OpenGI",
+            "role": "Justified Justice (J), enabled by Mercy (M), tempered by Power (P) -> Living Ordered Knowledge",
+            "latest_version": self.archive.latest_version_id,
+            "enforce_per_domain_monotonicity": self.evolution.enforce_per_domain_monotonicity,
+            "latest_ok_living": latest_ok,
+            "domain_ok_living": domain_ok,
+            "domain_details": latest_results,
+        }
 
     def attach_to_bus(self, bus: PrimeBusTransport) -> None:
         self._bus = bus

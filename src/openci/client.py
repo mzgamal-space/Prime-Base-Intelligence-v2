@@ -23,6 +23,7 @@ from openci.profiles import ContractualDelegationCert, RequirementProfile, Requi
 from pbi_kernel.curry_howard import ConservationClass, TransportStatus
 from pbi_kernel.mce import KnowledgeLayer
 from pbi_kernel.question_ops import QuestionOperatorParser
+from pbi_kernel.role_metrics import ExogenousNatureMetricResult, compute_exogenous_mercy_nature
 from prime_bus.schemas import (
     BusEndpoint,
     BusEnvelope,
@@ -36,6 +37,7 @@ from prime_bus.schemas import (
     PeriodicGrammarConstraint,
     PrimeAnalogyPacket,
     ProvenanceTag,
+    RoleMeasurementTelemetry,
     TwoSpeedConfirmRequest,
     TwoSpeedConfirmResponse,
 )
@@ -144,6 +146,8 @@ class OpenCIClient:
         self.scope_evaluator = scope_evaluator or RequirementScopeEvaluator()
         self._profiles: Dict[str, RequirementProfile] = {}
         self._ro_cache: Dict[str, ReadOnlyMemoryEntry] = {}
+        self._nature_epoch: int = 0
+        self.last_nature_metric: Optional[ExogenousNatureMetricResult] = None
 
     def register_profile(self, profile: RequirementProfile) -> None:
         self._profiles[profile.profile_id] = profile
@@ -387,6 +391,37 @@ class OpenCIClient:
     ) -> Dict[str, Any]:
         """Emit provenance-tagged L4FrictionEvent strictly to OpenDC (never OpenDI/OpenGI)."""
         ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        src_ep = self._nature_epoch
+        obs_ep = src_ep + 1
+        self._nature_epoch = obs_ep
+        nat = compute_exogenous_mercy_nature(
+            measured_def_omega=float(measured_def_omega),
+            chi_contra_signal=float(chi_contra_signal),
+            active_operators_count=max(1, len(active_operators)),
+            total_operators=11,
+            provenance_verified=provenance in (
+                ProvenanceTag.EXOGENOUS_REALITY_OUTCOME,
+                ProvenanceTag.TOOL_MEASUREMENT,
+            ),
+            source_epoch_t=src_ep,
+            observed_epoch_t_plus_dt=obs_ep,
+        )
+        self.last_nature_metric = nat
+        ci_telemetry = RoleMeasurementTelemetry(
+            model_role="OPENCI",
+            primary_metric_name="m_res_ci",
+            primary_metric_value=nat.m_res_ci,
+            secondary_metric_name="j_res_ci",
+            secondary_metric_value=nat.j_res_ci,
+            epoch_id=obs_ep,
+            source_epoch_t=src_ep,
+            observed_epoch_t_plus_dt=obs_ep,
+            requested_epsilon_res=nat.requested_epsilon_res,
+            peace_op=nat.peace_op,
+            cognitive_drift_delta=nat.cognitive_drift_delta,
+            recommended_action="CALIBRATE_MERCY_NATURE_RESOLUTION",
+            mode="active",
+        )
         ev = L4FrictionEvent(
             event_id=f"fr_{uuid.uuid4().hex[:10]}",
             timestamp_utc=ts,
@@ -400,6 +435,7 @@ class OpenCIClient:
             measured_def_omega=float(measured_def_omega),
             chi_contra_signal=float(chi_contra_signal),
             attributed_pattern_id=attributed_pattern_id,
+            role_telemetry=ci_telemetry,
         )
         res = self.bus.send(
             BusEnvelope(
@@ -475,6 +511,37 @@ class OpenCIClient:
             )[:4]
 
         ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        src_ep = self._nature_epoch
+        obs_ep = src_ep + 1
+        self._nature_epoch = obs_ep
+        nat = compute_exogenous_mercy_nature(
+            measured_def_omega=float(measured_def_omega),
+            chi_contra_signal=float(chi_contra_signal),
+            active_operators_count=max(1, len(eff_ops)),
+            total_operators=11,
+            provenance_verified=provenance in (
+                ProvenanceTag.EXOGENOUS_REALITY_OUTCOME,
+                ProvenanceTag.TOOL_MEASUREMENT,
+            ),
+            source_epoch_t=src_ep,
+            observed_epoch_t_plus_dt=obs_ep,
+        )
+        self.last_nature_metric = nat
+        ci_telemetry = RoleMeasurementTelemetry(
+            model_role="OPENCI",
+            primary_metric_name="m_res_ci",
+            primary_metric_value=nat.m_res_ci,
+            secondary_metric_name="j_res_ci",
+            secondary_metric_value=nat.j_res_ci,
+            epoch_id=obs_ep,
+            source_epoch_t=src_ep,
+            observed_epoch_t_plus_dt=obs_ep,
+            requested_epsilon_res=nat.requested_epsilon_res,
+            peace_op=nat.peace_op,
+            cognitive_drift_delta=nat.cognitive_drift_delta,
+            recommended_action="CALIBRATE_MERCY_NATURE_RESOLUTION",
+            mode="active",
+        )
         ev = L4FrictionEvent(
             event_id=f"fr_{uuid.uuid4().hex[:10]}",
             timestamp_utc=ts,
@@ -499,6 +566,7 @@ class OpenCIClient:
             reference_anchors=eff_refs,
             candidate_packet=candidate_packet,
             target_l3_packet=target_l3_packet,
+            role_telemetry=ci_telemetry,
         )
         raw = self.bus.send(
             BusEnvelope(
@@ -578,3 +646,20 @@ class OpenCIClient:
             stage_sequence=tuple(res.get("stage_sequence", ())),
             attribution_credited=credited,
         )
+
+    def get_role_telemetry_summary(self) -> Dict[str, Any]:
+        """Summarize OpenCI role measurement: Mercy-Nature* resolution (M_res_ci, J_res_ci)."""
+        nat = self.last_nature_metric
+        return {
+            "model": "OpenCI",
+            "role": "Justified Order at t (O), enabled by Knowledge (K), tempered by Power (P) -> Mercy-Nature* Resolution & Justice",
+            "nature_epoch": self._nature_epoch,
+            "m_res_ci": (round(nat.m_res_ci, 6) if nat is not None else None),
+            "j_res_ci": (round(nat.j_res_ci, 6) if nat is not None else None),
+            "peace_op": (round(nat.peace_op, 6) if nat is not None else None),
+            "cognitive_drift_delta": (round(nat.cognitive_drift_delta, 6) if nat is not None else None),
+            "requested_epsilon_res": (round(nat.requested_epsilon_res, 6) if nat is not None else None),
+            "perspective_coverage": (round(nat.perspective_coverage, 6) if nat is not None else None),
+            "source_epoch_t": (nat.source_epoch_t if nat is not None else None),
+            "observed_epoch_t_plus_dt": (nat.observed_epoch_t_plus_dt if nat is not None else None),
+        }

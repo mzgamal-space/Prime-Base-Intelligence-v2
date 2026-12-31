@@ -15,9 +15,10 @@ from __future__ import annotations
 
 import threading
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from pbi_kernel.caki import DEFAULT_GAMMA_DOM, DEFAULT_N_EFF, compute_v_inf, evaluate_caki, step_stock_ode
+from pbi_kernel.role_metrics import DynamicMercyController, MercyBridgeEvaluation
 from prime_bus.schemas import L4FrictionEvent, ProvenanceTag
 
 
@@ -33,6 +34,8 @@ class FirewallDecision:
     caki_after: float
     i_nc_after: float
     curated_event: Optional[L4FrictionEvent]
+    bridge_eval: Optional[Dict[str, Any]] = None
+    dynamic_mercy_mode: str = "active"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -45,6 +48,8 @@ class FirewallDecision:
             "caki_before": self.caki_before,
             "caki_after": self.caki_after,
             "i_nc_after": self.i_nc_after,
+            "dynamic_mercy_mode": self.dynamic_mercy_mode,
+            "mercy_bridge": self.bridge_eval,
         }
 
 
@@ -62,6 +67,8 @@ class AirGapFirewall:
         max_chi_contra: float = 0.0,
         gamma_dom: float = DEFAULT_GAMMA_DOM,
         n_eff: float = DEFAULT_N_EFF,
+        dynamic_mercy_mode: Literal["shadow", "active"] = "active",
+        mercy_controller: Optional[DynamicMercyController] = None,
     ) -> None:
         self.i_nc = float(initial_i_nc)
         self.i_cap = float(i_cap)
@@ -72,8 +79,19 @@ class AirGapFirewall:
         self.n_eff = float(n_eff)
         self.v_inf = compute_v_inf(self.gamma_dom, self.n_eff)
         self.current_caki = self._eval_caki(sigma=0.03, s_drift=0.02)
+        self.dynamic_mercy_mode: Literal["shadow", "active"] = dynamic_mercy_mode
+        init_maturity = min(1.0, max(0.0, self.i_nc / max(self.i_scale, 1e-6)))
+        self.mercy_controller = mercy_controller or DynamicMercyController(
+            mode=dynamic_mercy_mode,
+            base_static_def_omega=self.max_def_omega,
+            initial_maturity=init_maturity,
+        )
+        self.last_bridge_eval: Optional[MercyBridgeEvaluation] = None
+        self.bridge_telemetry_log: List[Dict[str, Any]] = []
         self.curated_log: List[FirewallDecision] = []
         self.quarantine_log: List[FirewallDecision] = []
+        self._theorem_7b_blocks: int = 0
+        self._corollary_4_1_blocks: int = 0
         self._lock = threading.RLock()
 
     def _eval_caki(self, sigma: float = 0.03, s_drift: float = 0.02, rho_nc: float = 0.95) -> float:
@@ -92,9 +110,42 @@ class AirGapFirewall:
     def inspect_friction_event(self, event: L4FrictionEvent) -> FirewallDecision:
         with self._lock:
             caki_before = self.current_caki
+            is_7b = bool(
+                event.provenance == ProvenanceTag.AI_GENERATED or event.synthetic_lineage_id is not None
+            )
+            prov_verified = event.provenance in (
+                ProvenanceTag.EXOGENOUS_REALITY_OUTCOME,
+                ProvenanceTag.TOOL_MEASUREMENT,
+            )
+            req_eps_res = (
+                event.role_telemetry.requested_epsilon_res
+                if event.role_telemetry is not None
+                else None
+            )
+            bridge_eval = self.mercy_controller.evaluate_and_step(
+                caki=caki_before,
+                i_nc=self.i_nc,
+                i_scale=self.i_scale,
+                measured_def_omega=float(event.measured_def_omega),
+                chi_contra_signal=float(event.chi_contra_signal),
+                provenance_verified=prov_verified,
+                is_synthetic_7b=is_7b,
+                requested_epsilon_res=req_eps_res,
+            )
+            self.last_bridge_eval = bridge_eval
+            bridge_dict = bridge_eval.to_dict()
+            self.bridge_telemetry_log.append(bridge_dict)
+            if len(self.bridge_telemetry_log) > 500:
+                self.bridge_telemetry_log = self.bridge_telemetry_log[-500:]
+
+            eff_max_def_omega = (
+                bridge_eval.recommended_max_def_omega
+                if self.dynamic_mercy_mode == "active"
+                else self.max_def_omega
+            )
 
             # 1. Theorem 7B Anti-Collapse Filter: reject AI_GENERATED or synthetic lineage loops
-            if event.provenance == ProvenanceTag.AI_GENERATED or event.synthetic_lineage_id is not None:
+            if is_7b:
                 chi_erode = max(0.5, float(event.chi_contra_signal))
                 self.i_nc = step_stock_ode(
                     I_nc=self.i_nc,
@@ -120,14 +171,17 @@ class AirGapFirewall:
                     caki_after=self.current_caki,
                     i_nc_after=self.i_nc,
                     curated_event=None,
+                    bridge_eval=bridge_dict,
+                    dynamic_mercy_mode=self.dynamic_mercy_mode,
                 )
+                self._theorem_7b_blocks += 1
                 self.quarantine_log.append(dec)
                 return dec
 
             # 2. Corollary 4.1 Entropy & Contradiction Audit
             chi_sig = float(event.chi_contra_signal)
             def_sig = float(event.measured_def_omega)
-            if chi_sig > self.max_chi_contra or def_sig > self.max_def_omega:
+            if chi_sig > self.max_chi_contra or def_sig > eff_max_def_omega:
                 chi_erode = max(chi_sig, def_sig)
                 self.i_nc = step_stock_ode(
                     I_nc=self.i_nc,
@@ -147,20 +201,23 @@ class AirGapFirewall:
                     corollary_4_1_blocked=True,
                     blocked_reason=(
                         f"Corollary 4.1 quarantine: chi_contra={chi_sig:.4f} (max {self.max_chi_contra:.4f}) "
-                        f"or def_omega={def_sig:.4f} (max {self.max_def_omega:.4f})."
+                        f"or def_omega={def_sig:.4f} (max {eff_max_def_omega:.4f})."
                     ),
                     caki_before=caki_before,
                     caki_after=self.current_caki,
                     i_nc_after=self.i_nc,
                     curated_event=None,
+                    bridge_eval=bridge_dict,
+                    dynamic_mercy_mode=self.dynamic_mercy_mode,
                 )
+                self._corollary_4_1_blocks += 1
                 self.quarantine_log.append(dec)
                 return dec
 
             # 3. Curated Exogenous Admission
             i_dot = (
                 90.0
-                if event.provenance in (ProvenanceTag.EXOGENOUS_REALITY_OUTCOME, ProvenanceTag.TOOL_MEASUREMENT)
+                if prov_verified
                 else 35.0
             )
             self.i_nc = step_stock_ode(
@@ -184,6 +241,8 @@ class AirGapFirewall:
                 caki_after=self.current_caki,
                 i_nc_after=self.i_nc,
                 curated_event=event,
+                bridge_eval=bridge_dict,
+                dynamic_mercy_mode=self.dynamic_mercy_mode,
             )
             self.curated_log.append(dec)
             return dec
@@ -196,6 +255,8 @@ class AirGapFirewall:
                 "i_nc": self.i_nc,
                 "admitted_count": len(self.curated_log),
                 "quarantined_count": len(self.quarantine_log),
-                "theorem_7b_blocks": sum(1 for d in self.quarantine_log if d.theorem_7b_blocked),
-                "corollary_4_1_blocks": sum(1 for d in self.quarantine_log if d.corollary_4_1_blocked),
+                "theorem_7b_blocks": self._theorem_7b_blocks,
+                "corollary_4_1_blocks": self._corollary_4_1_blocks,
+                "dynamic_mercy_mode": self.dynamic_mercy_mode,
+                "last_bridge_eval": self.last_bridge_eval.to_dict() if self.last_bridge_eval is not None else None,
             }

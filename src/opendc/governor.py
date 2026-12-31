@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from concurrent.futures import Future
 import threading
+import time
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
 from opendc.airgap_firewall import AirGapFirewall
@@ -32,6 +33,12 @@ from pbi_kernel.knowledge_oracle import (
     VerifiedKnowledgeOracle,
 )
 from pbi_kernel.question_ops import QuestionOperatorParser
+from pbi_kernel.role_metrics import (
+    ExogenousNatureMetricResult,
+    LivingOrderedKnowledgeResult,
+    LivingOrderResult,
+    PrimeObservabilityEstimator,
+)
 from prime_bus.errors import BusRouteNotFoundError, BusValidationError
 from prime_bus.schemas import (
     BusEndpoint,
@@ -44,11 +51,13 @@ from prime_bus.schemas import (
     L3SnapshotRequest,
     L3SnapshotResponse,
     L4FrictionEvent,
+    MaskedInferenceResult,
     MessageKind,
     MissingInfoQuery,
     OracleVerificationResponse,
     PrimeConfigEvolutionDelta,
     ProvenanceTag,
+    RoleMeasurementTelemetry,
 )
 from prime_bus.transport import PrimeBusTransport
 
@@ -74,12 +83,14 @@ class OpenDCGovernor:
         strict_live_judge: bool = True,
         allow_offline_mock: bool = False,
         consilience_router: Optional[ConsilienceRouter] = None,
+        dynamic_mercy_mode: Literal["shadow", "active"] = "active",
     ) -> None:
         self.signoff = HumanSignOffAuthority(
             human_signoff_required=human_signoff_required,
             provider=signoff_provider,
         )
-        self.firewall = firewall or AirGapFirewall()
+        self.firewall = firewall or AirGapFirewall(dynamic_mercy_mode=dynamic_mercy_mode)
+        self.observability = PrimeObservabilityEstimator()
         self.branching = branching or BranchingGovernor(human_signoff_required=human_signoff_required)
         if hf_mask is not None:
             self.hf_mask = hf_mask
@@ -168,8 +179,10 @@ class OpenDCGovernor:
             measured_def_omega=eff_def,
             chi_contra_signal=eff_chi,
             attributed_pattern_id=payload.attributed_pattern_id,
+            role_telemetry=payload.role_telemetry,
         )
         fw_dec = self.firewall.inspect_friction_event(eval_event)
+        self._ingest_friction_telemetry(payload)
         is_defective = bool(
             eff_chi > 0.0 or score.order_score < 0.70 or score.knowledge_score < 0.70 or fw_dec.quarantined
         )
@@ -217,6 +230,7 @@ class OpenDCGovernor:
                 )
                 if isinstance(raw_di, dict):
                     di_resp = raw_di
+                    self._ingest_di_response_telemetry(di_resp, domain_id=domain_id)
                 forwarded = True
             except BusRouteNotFoundError:
                 forwarded = False
@@ -313,11 +327,12 @@ class OpenDCGovernor:
 
             if not payload.record_as_turn:
                 decision = self.firewall.inspect_friction_event(payload)
+                self._ingest_friction_telemetry(payload)
                 res_dict = decision.to_dict()
                 forwarded = False
                 if decision.admitted_to_opendi and self._bus is not None:
                     try:
-                        self._bus.send(
+                        di_raw = self._bus.send(
                             BusEnvelope(
                                 source=BusEndpoint.OPENDC,
                                 target=BusEndpoint.OPENDI,
@@ -325,6 +340,11 @@ class OpenDCGovernor:
                                 payload=payload,
                             )
                         )
+                        if isinstance(di_raw, dict):
+                            self._ingest_di_response_telemetry(
+                                di_raw,
+                                domain_id=payload.domain_id or payload.requirement_profile_id or "General",
+                            )
                         forwarded = True
                     except BusRouteNotFoundError:
                         forwarded = False
@@ -334,6 +354,7 @@ class OpenDCGovernor:
             # Full Air-Gapped Promotion Pipeline (record_as_turn=True)
             if payload.provenance == ProvenanceTag.AI_GENERATED or payload.synthetic_lineage_id is not None:
                 dec_7b = self.firewall.inspect_friction_event(payload)
+                self._ingest_friction_telemetry(payload)
                 out_7b = dec_7b.to_dict()
                 out_7b.update(
                     {
@@ -395,7 +416,10 @@ class OpenDCGovernor:
             return self._settle_judged_promotion(payload, branch_id, domain_id, score)
 
         if kind == MessageKind.HF_MASK_REQ:
-            return self.hf_mask.execute(payload)
+            t_m0 = time.perf_counter()
+            masked_res = self.hf_mask.execute(payload)
+            elapsed_s = max(1e-4, time.perf_counter() - t_m0)
+            return self._record_hf_mask_telemetry(payload, masked_res, elapsed_s)
 
         if kind in (MessageKind.HUMAN_SIGNOFF_REQ, MessageKind.L4_TO_L3_PROPOSAL):
             if not isinstance(payload, HumanSignOffRequest):
@@ -512,6 +536,7 @@ class OpenDCGovernor:
                 raise BusValidationError("PRIME_EVOLUTION_DELTA expects PrimeConfigEvolutionDelta payload.")
             with self._lock:
                 self.evolution_audit_log.append(payload)
+                self._ingest_gi_delta_telemetry(payload)
             return {
                 "accepted": True,
                 "evolution_id": payload.evolution_id,
@@ -541,3 +566,153 @@ class OpenDCGovernor:
             )
 
         raise BusValidationError(f"OpenDCGovernor does not handle MessageKind '{kind.value}'.")
+
+    def _ingest_friction_telemetry(self, event: L4FrictionEvent) -> None:
+        with self._lock:
+            if event.role_telemetry is not None and event.role_telemetry.model_role == "OPENCI":
+                rt = event.role_telemetry
+                m_res = float(rt.primary_metric_value)
+                j_res = float(rt.secondary_metric_value) if rt.secondary_metric_value is not None else 0.90
+                peace = float(rt.peace_op) if rt.peace_op is not None else (m_res * j_res)
+                drift = float(rt.cognitive_drift_delta) if rt.cognitive_drift_delta is not None else (j_res - m_res)
+                req_eps = float(rt.requested_epsilon_res) if rt.requested_epsilon_res is not None else 0.20
+                src_ep = int(rt.source_epoch_t) if rt.source_epoch_t is not None else max(0, int(rt.epoch_id) - 1)
+                obs_ep = int(rt.observed_epoch_t_plus_dt) if rt.observed_epoch_t_plus_dt is not None else (src_ep + 1)
+                self.observability.update_openci(
+                    ExogenousNatureMetricResult(
+                        m_res_ci=m_res,
+                        j_res_ci=j_res,
+                        peace_op=peace,
+                        cognitive_drift_delta=drift,
+                        requested_epsilon_res=req_eps,
+                        perspective_coverage=min(1.0, max(0.0, len(event.active_operators) / 11.0)),
+                        active_operator_count=len(event.active_operators),
+                        source_epoch_t=src_ep,
+                        observed_epoch_t_plus_dt=max(src_ep + 1, obs_ep),
+                        provenance_verified=event.provenance in (
+                            ProvenanceTag.EXOGENOUS_REALITY_OUTCOME,
+                            ProvenanceTag.TOOL_MEASUREMENT,
+                        ),
+                    )
+                )
+            if self.firewall.last_bridge_eval is not None:
+                self.observability.update_opendc(self.firewall.last_bridge_eval)
+            self.observability.estimate()
+
+    def _ingest_di_response_telemetry(self, di_resp: Dict[str, Any], domain_id: str) -> None:
+        o_val = di_resp.get("living_order_metric")
+        ep_val = di_resp.get("living_order_epoch")
+        if o_val is None:
+            return
+        with self._lock:
+            self.observability.update_opendi(
+                LivingOrderResult(
+                    o_living=float(o_val),
+                    tau_mercy_disc=float(o_val),
+                    justified_knowledge_factor=float(di_resp.get("knowledge_score", 0.9)),
+                    power_factor=0.95,
+                    entropy_denom=1.0,
+                    caki=float(di_resp.get("branch_caki", self.firewall.current_caki)),
+                    def_omega=0.02,
+                    mass_m=float(di_resp.get("curated_count", 1)),
+                    epoch_id=int(ep_val) if ep_val is not None else 0,
+                    domain_id=str(domain_id),
+                )
+            )
+            self.observability.estimate()
+
+    def _ingest_gi_delta_telemetry(self, delta: PrimeConfigEvolutionDelta) -> None:
+        if delta.role_telemetry is not None and delta.role_telemetry.model_role == "OPENGI":
+            rt = delta.role_telemetry
+            self.observability.update_opengi(
+                LivingOrderedKnowledgeResult(
+                    ok_living=float(rt.primary_metric_value),
+                    tau_mercy_disc=float(rt.primary_metric_value),
+                    caki_term=float(delta.new_packet.mce_gateway.caki_snapshot),
+                    justice_factor=1.0 if delta.chi_contra <= 0.0 else 0.0,
+                    power_efficiency=0.95,
+                    contradiction_penalty=1.0 + max(0.0, float(delta.chi_contra)),
+                    complexity_c=float(delta.new_packet.mce_gateway.complexity_c),
+                    k_D=float(rt.secondary_metric_value) if rt.secondary_metric_value is not None else float(delta.new_packet.k_D),
+                    def_omega=float(delta.new_packet.mce_gateway.entropy_def_omega),
+                    epoch_id=int(delta.source_l3_epoch_id),
+                    domain_id=delta.domain_id,
+                    delta_ok_living=rt.delta_ok_living,
+                )
+            )
+            self.observability.estimate()
+
+    def _record_hf_mask_telemetry(
+        self,
+        req: HFMaskRequest,
+        res: MaskedInferenceResult,
+        elapsed_s: float,
+    ) -> MaskedInferenceResult:
+        pkt = req.target_packet
+        ctrl = self.firewall.mercy_controller
+        p_eff = min(ctrl.p_budget, max(0.5, ctrl.p_budget * (min(64.0, float(pkt.step_budget)) / 64.0)))
+        delta_t = max(float(pkt.min_delta_t), min(10.0, elapsed_s + 1.0))
+        with self._lock:
+            bridge_eval = ctrl.evaluate_and_step(
+                caki=self.firewall.current_caki,
+                i_nc=self.firewall.i_nc,
+                i_scale=self.firewall.i_scale,
+                measured_def_omega=float(pkt.mce_gateway.entropy_def_omega),
+                chi_contra_signal=0.0 if not res.abstained else 0.1,
+                provenance_verified=True,
+                is_synthetic_7b=False,
+                requested_epsilon_res=max(1e-3, float(pkt.epsilon) if pkt.epsilon > 0.0 else 0.05),
+                p_eff=p_eff,
+                delta_t=delta_t,
+            )
+            self.firewall.last_bridge_eval = bridge_eval
+            self.observability.update_opendc(bridge_eval)
+            self.observability.estimate()
+        dc_telemetry = RoleMeasurementTelemetry(
+            model_role="OPENDC",
+            primary_metric_name="m_act_dc",
+            primary_metric_value=bridge_eval.m_act_dc,
+            secondary_metric_name="delta_bridge_surplus",
+            secondary_metric_value=bridge_eval.delta_bridge_surplus,
+            epoch_id=int(pkt.epoch_id),
+            requested_epsilon_res=bridge_eval.requested_epsilon_res,
+            delta_bridge_surplus=bridge_eval.delta_bridge_surplus,
+            action_justified=bridge_eval.action_justified,
+            recommended_action=bridge_eval.recommended_action,
+            mode=self.firewall.dynamic_mercy_mode,
+        )
+        return MaskedInferenceResult(
+            request_id=res.request_id,
+            abstained=res.abstained,
+            abstention_reason=res.abstention_reason,
+            generated_text=res.generated_text,
+            token_ids=res.token_ids,
+            pgsa_classification=res.pgsa_classification,
+            diept_marker=res.diept_marker,
+            theta_agent=res.theta_agent,
+            theta_target=res.theta_target,
+            phase3_skipped=res.phase3_skipped,
+            mean_active_tokens=res.mean_active_tokens,
+            valence_proxy_e_breve=res.valence_proxy_e_breve,
+            human_signoff_cert_id=res.human_signoff_cert_id,
+            is_phenomenal_qualia=res.is_phenomenal_qualia,
+            reg_residuals=res.reg_residuals,
+            transport_status=res.transport_status,
+            role_telemetry=dc_telemetry,
+        )
+
+    def get_observability_report(self) -> Dict[str, Any]:
+        """Return unified M_5 observability snapshot, Mercy-Time-Power Bridge state, and ACL diagnostics."""
+        with self._lock:
+            snap = self.observability.last_snapshot or self.observability.estimate()
+            bridge = self.firewall.last_bridge_eval
+            return {
+                "model": "OpenDC",
+                "role": "Justified Power (P), enabled by Order (O), tempered by Knowledge (K) -> Mercy-Time-Power Bridge",
+                "dynamic_mercy_mode": self.firewall.dynamic_mercy_mode,
+                "snapshot": snap.to_dict(),
+                "mercy_bridge": bridge.to_dict() if bridge is not None else None,
+                "m5_invariants": self.observability.m5_invariants,
+                "evolution_deltas_audited": len(self.evolution_audit_log),
+                "firewall_summary": self.firewall.audit_summary(),
+            }

@@ -4,6 +4,23 @@ All notable changes to **Prime-Base Intelligence (`pbi-v2`)** are documented in 
 
 ---
 
+## [2.2.0] - 2026-12-31
+
+### Added — Four-Model Prime Role Decomposition, Mercy–Time–Power Bridge (`Active` Default) & $M_5$ Observability
+- **Pure Mathematical Core ([`src/pbi_kernel/role_metrics.py`](src/pbi_kernel/role_metrics.py)):**
+  - Formalized the canonical four-model Prime role claims (`OpenGI`: `J[J] + M | P -> {O, K}`, `OpenDI`: `J[K] + P | M -> {O}`, `OpenCI`: `J_t[O] + K | P -> {M_res, J_res}`, `OpenDC`: `J[P] + O | K -> {M_act}`) with verified `Delta_JDC >= 0.05` compliance (including Power-dominant `OpenDC` `[0.17, 0.25, 0.22, 0.04, 0.32]`), non-commutative full rank (`rank = 4` vs `rank = 3` commutative collapse), and Complementary Annihilation.
+  - Implemented dual-regime contractive Mercy tempering: `discrete_mercy_tempering` (preserving `epsilon == 0.0` discrete Curry–Howard proofs while avoiding Pillar 1 Thm 4.4's `k_eff` sign inversion) and Landauer-grounded `continuous_mercy_resolution`.
+  - Implemented `compute_living_ordered_knowledge` (`OpenGI`), `compute_living_order` (`OpenDI`), `compute_exogenous_mercy_nature` (`OpenCI` Mercy–Nature\* Resolution & Perspective Depth enforcing `$t + \Delta t > t$`), `DynamicMercyController` (`OpenDC` Mercy–Time–Power Bridge with Landauer surplus $\Delta_{\text{bridge}} \ge 0$, Jury Small-Gain stability $g < (1-a)/b$, and provenance gating $g_{\text{unverified}} = 0$), and `PrimeObservabilityEstimator` (unimodular $M_5$ inversion with corrected $\exp(-v)$ sign, epoch-alignment flagging, and unconfounded direct $(\mathcal{M}_{\text{res}}^{\text{CI}}, \mathcal{J}_{\text{res}}^{\text{CI}}, \mathcal{M}_{\text{act}}^{\text{DC}})$ diagnostics).
+- **Wire Protocol & Model Integration (`dynamic_mercy_mode="active"` Default):**
+  - Added optional `RoleMeasurementTelemetry` across `PrimeConfigEvolutionDelta`, `L4FrictionEvent`, `CuratedTurnPush`, and `MaskedInferenceResult` in [`src/prime_bus/schemas.py`](src/prime_bus/schemas.py) with complete `_reconstruct_payload` parity across `InProcessBus`, `MultiprocessIPCBus`, and `HTTPJSONBus`.
+  - Wired per-domain `OK_living` telemetry and opt-in `enforce_per_domain_monotonicity: bool = False` in `OpenGIEngine` / `DynamicPrimeEvolutionEngine`; `LivingOrderResult` tracking in `OpenDIEngine`; stratified `ExogenousNatureMetricResult` in `OpenCIClient`; and `DynamicMercyController` + exclusive `PrimeObservabilityEstimator` inside `OpenDCGovernor` and `AirGapFirewall`.
+  - Promoted `DynamicMercyController`, `AirGapFirewall`, and `OpenDCGovernor` default `dynamic_mercy_mode` from `"shadow"` to **`"active"`** after clearing all `11/11` Go/No-Go gates in [`benchmarks/benchmark_v220_standard_comparison.py`](benchmarks/benchmark_v220_standard_comparison.py) (while retaining `"shadow"` as an opt-in `v2.1.0` static-`0.25` equivalence mode), alongside a `>13×` observability hot-path optimization (`0.1138 ms/event` telemetry overhead via cached $M_5$ invariants, flat `to_dict()`, and $O(1)$ firewall counters).
+- **Gate 8 Verification Suite, Standard 4-Arm Benchmark & Colab Option 3 Notebook:**
+  - [Gate 8 (`7` tests)](tests/test_gate8_four_model_prime_roles_and_dynamic_mercy.py): Verifies the Non-Commutativity Rank Theorem, unimodular $M_5$ $\exp(-v)$ recovery & $\ker(M_4) = \operatorname{span}\{\mathbf{e}_P\}$, $\Delta_{\text{JDC}}$ feasibility & $\mathcal{J}$ idempotence, dual-regime contractive Mercy tempering, analytical Jury Small-Gain stability + two-sided Pareto dominance over static `0.05` / `0.25` / `0.55` baselines, Landauer Bridge action justification + `"active"` default / opt-in `"shadow"` equivalence, `OpenGI` per-domain monotonicity escalation, and `HTTPJSONBus` wire parity.
+  - [Standard 4-Arm Comparative Benchmark (`11/11` Go/No-Go PASS)](benchmarks/results/v220_standard_comparison_report.md): Head-to-head offline benchmark (`gpt2`, `Qwen/Qwen2.5-0.5B`, `HyenaDNA-tiny-1k`, Pillar-8 Economics) plus [Colab T4 Option 3 External Comparison Notebook](notebooks/PBI_v220_Colab_T4_Option3_Comparison.ipynb) for `Qwen/Qwen2.5-3B-Instruct`.
+
+---
+
 ## [2.1.0] - 2026-12-30
 
 ### Added — Air-Gapped Consilience Judge & Closed-Loop `OpenCI -> OpenDC -> OpenDI -> OpenGI` Promotion Pipeline
