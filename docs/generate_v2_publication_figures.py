@@ -1,9 +1,9 @@
 """
-generate_v2_publication_figures.py — Generate PBI v2.0.0 Publication Figures (PNG + SVG)
+generate_v2_publication_figures.py — Generate PBI v2.2.0 Publication Figures (PNG + SVG)
 ========================================================================================
 Syncs existing Phase 4 Gate 5 dashboards (`v100k_k32`, `genomics`, `economics`) and
-generates two release figures from verified live benchmark JSON artifacts:
-  1. `pbi_v2_4model_architecture.{png,svg}` — Four-Model Air-Gap Cognitive OS schematic
+generates release figures from verified live benchmark JSON artifacts:
+  1. `pbi_v2_4model_architecture.{png,svg}` — PBI v2.2.0 Four-Model Air-Gap Cognitive OS schematic
   2. `pbi_v2_colab_t4_summary.{png,svg}` — Live Colab Tesla T4 GPU scaling & compliance chart
 
 Outputs written symmetrically to:
@@ -151,45 +151,45 @@ def _draw_box(
         zorder=4,
     )
 
-    body_top = y + h - hh - 0.18
-    step = (h - hh - 0.28) / max(1, len(bullets))
+    body_top = y + h - hh - 0.14
+    step = (h - hh - 0.22) / max(1, len(bullets))
     for i, line in enumerate(bullets):
         ax.text(
             x + 0.16,
-            body_top - (i + 0.45) * step,
+            body_top - (i + 0.48) * step,
             line,
             ha="left",
             va="center",
             color="#0F172A",
-            fontsize=7.5,
+            fontsize=7.2,
             zorder=4,
         )
 
 
 def generate_architecture_diagram() -> None:
-    """Render Four-Model Air-Gap Cognitive OS schematic (TeX mathtext only, no unsupported glyphs)."""
-    fig, ax = plt.subplots(figsize=(12.2, 7.6))
-    ax.set_xlim(0.0, 12.6)
-    ax.set_ylim(0.0, 8.4)
+    """Render PBI v2.2.0 Four-Model Air-Gap Cognitive OS schematic (TeX mathtext only, no unsupported glyphs)."""
+    fig, ax = plt.subplots(figsize=(13.2, 8.2))
+    ax.set_xlim(0.0, 13.6)
+    ax.set_ylim(0.0, 9.0)
     ax.axis("off")
 
     ax.text(
-        6.3,
-        8.08,
-        "Prime-Base Intelligence (PBI v2.0.0) — Four-Model Air-Gap Cognitive OS",
+        6.8,
+        8.68,
+        "Prime-Base Intelligence (PBI v2.2.0) — Four-Model Air-Gap Cognitive OS",
         ha="center",
         va="center",
-        fontsize=12.4,
+        fontsize=12.6,
         fontweight="bold",
         color=NAVY,
     )
     ax.text(
-        6.3,
-        7.74,
-        r"Canonical $[O,J,K,M,P]$ $\cdot$ $8\times 11$ Consilience v1.4 ($v_\infty = 0.8929$, $U_{\mathrm{strict}} = 0.9841$) $\cdot$ Zero Direct $\mathrm{CI}\to\mathrm{DI/GI}$ Writes",
+        6.8,
+        8.32,
+        r"Canonical $[O,J,K,M,P]$ $\cdot$ $8\times 11$ Consilience v1.4 ($v_\infty = 0.8929$, $U_{\mathrm{strict}} = 0.9841$) $\cdot$ Unimodular $M_5$ ($\kappa=\phi^2$) $\cdot$ Zero Direct $\mathrm{CI}\to\mathrm{DI/GI}$ Writes",
         ha="center",
         va="center",
-        fontsize=8.8,
+        fontsize=8.6,
         color=SLATE,
     )
 
@@ -197,83 +197,91 @@ def generate_architecture_diagram() -> None:
     _draw_box(
         ax,
         x=0.35,
-        y=5.05,
-        w=4.35,
-        h=2.22,
+        y=5.30,
+        w=4.95,
+        h=2.55,
         title="OpenCI  (Tier 4 — Nature* Friction)",
-        subtitle="REQUIREMENT_SCOPED · FastAPI / CLI",
+        subtitle=r"$\mathcal{J}_t[O] + K \mid P \;\to\; (\mathcal{M}_{\mathrm{res}}^{\mathrm{CI}},\,\mathcal{J}_{\mathrm{res}}^{\mathrm{CI}})$ at $t+\Delta t$",
         bullets=(
-            "- Search-First read-only lookup (< 1 ms confirm)",
-            "- RequirementProfile scope (0% Tier 2/3 rigidity)",
-            "- Pillar-8 WisdomMarketplace (CoEx <= 0.8929)",
-            "- Emits provenance-tagged L4FrictionEvent",
+            "- Mercy-Nature* Resolution & Perspective Depth (t+dt > t)",
+            "- Search-First L2-L3 lookup (< 0.04 ms confirm, 0 HF calls)",
+            "- RequirementProfile scope (0% Tier 2/3 rigidity; FastAPI/CLI)",
+            "- Pillar-8 WisdomMarketplace (CoEx <= 0.8929, P_wisdom)",
+            "- promote_observation() -> L4FrictionEvent + < 1 ms cache sync",
         ),
         edge_color=BLUE,
         face_color="#EFF6FF",
+        header_frac=0.28,
     )
 
     # Executive OpenDC (Top Right)
     _draw_box(
         ax,
-        x=7.45,
-        y=5.05,
-        w=4.80,
-        h=2.22,
+        x=8.05,
+        y=5.30,
+        w=5.20,
+        h=2.55,
         title="OpenDC  (Executive Governor — Entropy e)",
-        subtitle="Air-Gap Firewall · Dual-Layer HF Mask",
+        subtitle=r"$\mathcal{J}[P] + O \mid K \;\to\; \mathcal{M}_{\mathrm{act}}^{\mathrm{DC}}$ (Mercy-Time-Power Bridge)",
         bullets=(
-            "- Theorem 7B synthetic loop rejection (100%)",
-            "- Corollary 4.1 quarantine + P-19/P-20 branching",
-            "- Inner Token Mask: QCA + FDSA + CH + PGSA + Actualizer",
-            r"- Sole Human $\hat{E}$ Sign-Off SSOT ($\breve{E}$ vs $\hat{E}$ partition)",
+            r"- DynamicMercy Active default: Small-Gain $g < (1-a)/b$, $g_{\mathrm{unver}}=0$",
+            r"- Landauer Bridge: $\Delta_{\mathrm{bridge}} = (P_{\mathrm{eff}}\Delta t)/c_0 - \ln(1/\varepsilon) \geq 0$",
+            r"- Unimodular $M_5$ $\exp(-v)$ Observability + Thm 7B / Cor 4.1 Air-Gap",
+            "- Background Consilience Judge (OS worker) + Dual HF Mask",
+            r"- Sole Human $\hat{E}$ Sign-Off SSOT ($\breve{E}$ vs $\hat{E}$ partition; P-19/P-20)",
         ),
         edge_color=CRIMSON,
         face_color="#FEF2F2",
+        header_frac=0.28,
     )
 
     # Tier 1 OpenGI (Bottom Left)
     _draw_box(
         ax,
         x=0.35,
-        y=0.68,
-        w=4.35,
-        h=2.22,
+        y=0.72,
+        w=4.95,
+        h=2.55,
         title="OpenGI  (Tier 1 — Complexity c)",
-        subtitle="STRICT Deduction · Dynamic Primes v0 -> vk",
+        subtitle=r"$\mathcal{J}[J] + M \mid P \;\to\; OK_{\mathrm{living}}$ (Living Ordered Knowledge)",
         bullets=(
-            "- 8-Pillar L0-L1 immutable cold-start seed (v0)",
-            "- Deterministic symbolic deduction + Z3/SymPy",
-            "- VerifiedKnowledgeOracle stop / missing-info",
-            r"- Evolves $W_D$, $\Delta_{\mathrm{JDC}} \geq 0.05$ with $\chi_{\mathrm{contra}} = 0$",
+            "- 8-Pillar L0-L1 immutable cold-start seed (v0) & ProofTerms",
+            "- Deterministic symbolic deduction + VerifiedKnowledgeOracle",
+            "- Per-domain OK_living telemetry (opt-in monotonicity gate)",
+            "- Verifies L4 -> L3 promotion packets & Reg residual closure",
+            r"- Evolves $W_D$, $\Delta_{\mathrm{JDC}} \geq 0.05$ ($v_0 \to v_k$) with $\chi_{\mathrm{contra}} = 0$",
         ),
         edge_color=NAVY,
         face_color="#F1F5F9",
+        header_frac=0.28,
     )
 
     # Tiers 2-3 OpenDI (Bottom Right)
     _draw_box(
         ax,
-        x=7.45,
-        y=0.68,
-        w=4.80,
-        h=2.22,
+        x=8.05,
+        y=0.72,
+        w=5.20,
+        h=2.55,
         title="OpenDI  (Tiers 2-3 — Mass m)",
-        subtitle="11-Q Synthesis · Immutable L2-L3 Mass Store",
+        subtitle=r"$\mathcal{J}[K] + P \mid M \;\to\; O_{\mathrm{living}}$ (Living Order, Thm 4.4)",
         bullets=(
-            "- Solves 11 Q_omega queries + L4 synthesis ledger",
-            "- O(K) SuperPositionMCETrainer for new knowledge",
-            "- TwoSpeedConfirm + 100% scalar-collision block",
+            r"- Dual-regime Mercy $\tau_M^{\mathrm{disc}}$ (preserves $\varepsilon=0$ exact proofs)",
+            "- 11-Q_omega synthesis + judged L4 ledger (0/11 -> 11/11)",
+            "- Crystallizes immutable L3 anchors & archives superseded L3",
+            "- O(K) SuperPositionMCETrainer + 100% scalar-collision block",
             "- All masked HF inference routed strictly via OpenDC",
         ),
         edge_color=TEAL,
         face_color="#F0FDFA",
+        header_frac=0.28,
     )
 
-    # Center-Left PrimeAnalogyBus Pill (leaves OpenDC <-> OpenDI corridor x=7.45..12.25 completely unobstructed)
+    # Center-Left PrimeAnalogyBus Pill (leaves OpenDC <-> OpenDI corridor x=8.05..13.25 unobstructed)
     bus_box = patches.FancyBboxPatch(
-        (0.35, 3.45),
-        6.95,
-        0.78,
+        (0.35, 3.62),
+        7.55,
+        0.86,
         boxstyle="round,pad=0.06,rounding_size=0.14",
         linewidth=1.5,
         edgecolor="#0F172A",
@@ -282,8 +290,8 @@ def generate_architecture_diagram() -> None:
     )
     ax.add_patch(bus_box)
     ax.text(
-        3.82,
-        3.97,
+        4.12,
+        4.18,
         "prime_bus  (Conceptual Prime Cross-Domain Analogy Bus · ACL-Enforced)",
         ha="center",
         va="center",
@@ -293,40 +301,40 @@ def generate_architecture_diagram() -> None:
         zorder=4,
     )
     ax.text(
-        3.82,
-        3.67,
-        r"PrimeAnalogyPacket ($\varphi$ + Reg residuals) · Delta-Only · InProcess / MultiprocessIPC / HTTPJSON",
+        4.12,
+        3.86,
+        r"PrimeAnalogyPacket ($\varphi$ + Reg) · RoleMeasurementTelemetry · CuratedTurnPush · InProcess / IPC / HTTPJSON",
         ha="center",
         va="center",
-        fontsize=7.5,
+        fontsize=7.3,
         color="#78350F",
         zorder=4,
     )
 
-    # Arrow: OpenCI -> OpenDC (Air-Gap)
+    # Arrow: OpenCI -> OpenDC (Air-Gap & Judge)
     ax.annotate(
         "",
-        xy=(7.35, 6.20),
-        xytext=(4.80, 6.20),
+        xy=(7.95, 6.55),
+        xytext=(5.38, 6.55),
         arrowprops=dict(arrowstyle="->,head_width=0.30,head_length=0.35", lw=2.0, color=CRIMSON),
         zorder=5,
     )
     ax.text(
-        6.07,
-        6.56,
-        "L4FrictionEvent\n(Air-Gap Filter)",
+        6.67,
+        7.02,
+        "L4FrictionEvent +\nRoleTelemetry\n(Air-Gap & Judge)",
         ha="center",
         va="center",
-        fontsize=7.8,
+        fontsize=7.6,
         fontweight="bold",
         color=CRIMSON,
     )
 
     # Blocked Direct Write bar above prime_bus in clear open space
-    ax.plot([2.55, 7.35], [4.95, 2.98], linestyle="--", linewidth=1.2, color="#94A3B8", alpha=0.65, zorder=1)
+    ax.plot([2.75, 7.95], [5.22, 3.35], linestyle="--", linewidth=1.2, color="#94A3B8", alpha=0.65, zorder=1)
     ax.text(
-        3.82,
-        4.60,
+        4.12,
+        4.86,
         "X  BLOCKED: Direct CI -> DI/GI Writes (100% ACL Reject)",
         ha="center",
         va="center",
@@ -339,22 +347,22 @@ def generate_architecture_diagram() -> None:
 
     # Bus vertical connector stubs into OpenCI / OpenGI / OpenDI corridor
     for bx in (1.50,):
-        ax.plot([bx, bx], [4.31, 4.97], linestyle=":", linewidth=1.4, color=BLUE, zorder=2)
-        ax.plot([bx, bx], [2.98, 3.37], linestyle=":", linewidth=1.4, color=NAVY, zorder=2)
-    ax.plot([7.38, 7.80], [3.84, 3.84], linestyle=":", linewidth=1.4, color="#78350F", zorder=2)
+        ax.plot([bx, bx], [4.54, 5.22], linestyle=":", linewidth=1.4, color=BLUE, zorder=2)
+        ax.plot([bx, bx], [3.35, 3.56], linestyle=":", linewidth=1.4, color=NAVY, zorder=2)
+    ax.plot([7.96, 8.35], [4.05, 4.05], linestyle=":", linewidth=1.4, color="#78350F", zorder=2)
 
-    # OpenDC <-> OpenDI vertical bidirectional arrows (clear right corridor x=8.60 & x=11.00)
+    # OpenDC <-> OpenDI vertical bidirectional arrows (clear right corridor)
     ax.annotate(
         "",
-        xy=(8.65, 3.00),
-        xytext=(8.65, 4.95),
+        xy=(8.95, 3.35),
+        xytext=(8.95, 5.22),
         arrowprops=dict(arrowstyle="<->,head_width=0.28,head_length=0.32", lw=1.9, color=TEAL),
         zorder=5,
     )
     ax.text(
-        8.80,
-        3.98,
-        "Curated Exogenous\nUpdates & HF Mask",
+        9.12,
+        4.28,
+        "CuratedTurnPush,\nHF Mask & L3 Read",
         ha="left",
         va="center",
         fontsize=7.4,
@@ -364,14 +372,14 @@ def generate_architecture_diagram() -> None:
     )
     ax.annotate(
         "",
-        xy=(11.15, 4.95),
-        xytext=(11.15, 3.00),
+        xy=(11.95, 5.22),
+        xytext=(11.95, 3.35),
         arrowprops=dict(arrowstyle="->,head_width=0.28,head_length=0.32", lw=1.9, color=CRIMSON),
         zorder=5,
     )
     ax.text(
-        11.28,
-        3.98,
+        12.10,
+        4.28,
         "L4 -> L3 &\nTier-3 Gate",
         ha="left",
         va="center",
@@ -382,47 +390,47 @@ def generate_architecture_diagram() -> None:
         zorder=5,
     )
 
-    # OpenGI <-> OpenDI horizontal bidirectional arrows (wide 2.55-unit corridor)
+    # OpenGI <-> OpenDI horizontal bidirectional arrows
     ax.annotate(
         "",
-        xy=(7.35, 2.25),
-        xytext=(4.80, 2.25),
+        xy=(7.95, 2.45),
+        xytext=(5.38, 2.45),
         arrowprops=dict(arrowstyle="->,head_width=0.28,head_length=0.32", lw=1.9, color=NAVY),
         zorder=5,
     )
     ax.text(
-        6.07,
-        2.56,
-        "Prime Config (vk) & Proof Terms",
+        6.67,
+        2.84,
+        "Prime Config (vk), ProofTerms\n& Promotion Verification",
         ha="center",
         va="center",
-        fontsize=7.4,
+        fontsize=7.3,
         fontweight="bold",
         color=NAVY,
     )
     ax.annotate(
         "",
-        xy=(4.80, 1.35),
-        xytext=(7.35, 1.35),
+        xy=(5.38, 1.42),
+        xytext=(7.95, 1.42),
         arrowprops=dict(arrowstyle="->,head_width=0.28,head_length=0.32", lw=1.9, color=TEAL),
         zorder=5,
     )
     ax.text(
-        6.07,
-        0.98,
+        6.67,
+        1.00,
         "Stratified Read ONLY:\nL2-L3 Snapshot (Epoch <= t-1)",
         ha="center",
         va="center",
-        fontsize=7.3,
+        fontsize=7.2,
         fontweight="bold",
         color=TEAL,
     )
 
     # Footer bar
     ax.text(
-        6.3,
-        0.24,
-        "Bottom-up Build DAG: pbi_kernel -> prime_bus -> {opengi, opendi, openci} -> opendc -> domains (OpenCI-only)",
+        6.8,
+        0.25,
+        "Bottom-up AST DAG: pbi_kernel (role_metrics) -> prime_bus -> {opengi, opendi, openci} -> opendc -> domains (OpenCI-only)",
         ha="center",
         va="center",
         fontsize=8.2,
